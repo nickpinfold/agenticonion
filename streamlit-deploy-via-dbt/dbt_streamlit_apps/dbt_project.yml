@@ -1,0 +1,69 @@
+name: 'dbt_streamlit_apps'
+version: '1.0.0'
+profile: 'dbt_streamlit_apps'
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+test-paths: ["tests"]
+
+# ====================STREAMLIT_APP_DEFAULTS====================
+# Parameter contract for the `streamlit` materialisation. A model's own `meta`
+# overrides these, and these override the macro defaults.
+vars:
+  app_deploy_method: procedure          # procedure | native | queue_only | none
+  app_deploy_table: dbt_streamlit_deploy
+  app_deploy_procedure: sp_deploy_streamlit
+  app_stage: '@DBT_REPO'
+  app_render_mode: none
+  # Warehouse runtime by default: it works on every account, trial included.
+  # For the container runtime set app_runtime: container, app_compute_pool and,
+  # outside a trial account, app_external_access: PYPI_ACCESS_INTEGRATION.
+  app_runtime: warehouse
+  app_query_warehouse: COMPUTE_WH
+  app_runtime_name: SYSTEM$ST_CONTAINER_RUNTIME_PY3_11
+  # The extract timestamp of the RAW snapshot: "now" for open-ticket ages and backlog.
+  extract_at: '2026-11-30 18:00:00'
+  calendar_start: '2025-07-01'
+  calendar_end: '2027-01-01'      # exclusive
+  business_open_hour: 8
+  business_close_hour: 18
+  # Seed columns land as text. T-SQL has no `string` type (and Fabric Warehouse no
+  # nvarchar), so Fabric gets varchar(256); every other adapter keeps `string`.
+  seed_text_type: &seed_text "{{ 'varchar(256)' if target.type == 'fabric' else 'string' }}"
+
+# ====================RAW====================
+# RAW lands as text (`string`, a type on all four adapters), exactly as the source sent it. Staging does the typing.
+seeds:
+  dbt_streamlit_apps:
+    raw:
+      +quote_columns: false
+      +schema: raw                # layer name; mapped to a schema per adapter in macros/generate_schema_name.sql
+      raw_public_holidays:
+        +column_types: {holiday_date: *seed_text, holiday_name: *seed_text, is_mondayised: *seed_text}
+      raw_sla_policies:
+        +column_types: {priority: *seed_text, clock: *seed_text, first_response_minutes: *seed_text, resolution_minutes: *seed_text}
+      raw_customers:
+        +column_types: {customer_id: *seed_text, customer_name: *seed_text, segment: *seed_text, region: *seed_text, customer_since: *seed_text}
+      raw_agents:
+        +column_types: {agent_id: *seed_text, agent_name: *seed_text, team: *seed_text, started_on: *seed_text, left_on: *seed_text}
+      raw_tickets:
+        +column_types: {ticket_id: *seed_text, customer_id: *seed_text, created_at: *seed_text, channel: *seed_text, priority: *seed_text, category: *seed_text, subject_code: *seed_text}
+      raw_ticket_events:
+        +column_types: {event_id: *seed_text, ticket_id: *seed_text, event_at: *seed_text, event_type: *seed_text, new_status: *seed_text, agent_id: *seed_text}
+      raw_csat_responses:
+        +column_types: {ticket_id: *seed_text, responded_at: *seed_text, score: *seed_text}
+      raw_ticket_locations:
+        +column_types: {ticket_id: *seed_text, suburb: *seed_text, latitude: *seed_text, longitude: *seed_text, h3_res_8: *seed_text, h3_res_9: *seed_text, h3_res_10: *seed_text, h3_res_11: *seed_text, h3_res_12: *seed_text}
+
+models:
+  dbt_streamlit_apps:
+    staging:
+      +materialized: view
+      +schema: staging            # layer name; mapped to a schema per adapter in macros/generate_schema_name.sql
+    intermediate:
+      +materialized: view
+    marts:
+      +materialized: table
+    apps:
+      +materialized: streamlit

@@ -1,0 +1,8 @@
+$ dbt ls -s state:modified --state ../state --resource-type model
+05:34:05  Running with dbt=1.12.7
+05:34:06  Registered adapter: duckdb=1.11.1
+05:34:06  Unable to do partial parsing because config vars, config profile, or config target have changed
+05:34:08  Found 19 models, 41 data tests, 7 seeds, 543 macros
+05:34:08  [WARNING]: Found a seed (dbt_streamlit_apps.raw_ticket_events) >1MiB in size at the same path, dbt cannot tell if it has changed: assuming they are the same
+dbt_streamlit_apps.apps.app_service_desk
+exit=0

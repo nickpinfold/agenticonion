@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Proof on stock dbt Core 1.12.7: no engine change — Agentic Onion</title>
+  <meta name="description" content="dbt Core 1.x asks the materialisation macro which languages it supports, so a custom materialisation that declares python runs a .py model with no engine change.">
+  <meta name="author" content="Nick Pinfold">
+  <link rel="canonical" href="https://agenticonion.com/streamlit-deploy-via-dbt/proof-on-dbt-core.html">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="license" href="https://creativecommons.org/licenses/by/4.0/">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Proof on stock dbt Core 1.12.7: no engine change",
+      "description": "dbt Core 1.x asks the materialisation macro which languages it supports, so a custom materialisation that declares python runs a .py model with no engine change.",
+      "author": {
+        "@type": "Person",
+        "name": "Nick Pinfold",
+        "url": "https://agenticonion.com/about.html"
+      },
+      "datePublished": "2026-12-31",
+      "dateModified": "2026-12-31",
+      "mainEntityOfPage": "https://agenticonion.com/streamlit-deploy-via-dbt/proof-on-dbt-core.html",
+      "creativeWorkStatus": "Draft",
+      "copyrightHolder": {
+        "@type": "Person",
+        "name": "Nick Pinfold"
+      },
+      "copyrightYear": 2026,
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "creditText": "Nick Pinfold, Agentic Onion, https://agenticonion.com/",
+      "isAccessibleForFree": true
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://agenticonion.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Sections",
+          "item": "https://agenticonion.com/sections.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Streamlit deploy via dbt Core/Fusion",
+          "item": "https://agenticonion.com/streamlit-deploy-via-dbt/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Proof on stock dbt Core 1.12.7: no engine change",
+          "item": "https://agenticonion.com/streamlit-deploy-via-dbt/proof-on-dbt-core.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <header><a href="../index.html">Home</a> · <a href="../sections.html">Sections</a> · <a href="../about.html">About</a> · <a href="../licence.html">Licence</a><br>
+  Previous: <a rel="prev" href="how-an-app-becomes-a-dbt-model.html">How an app becomes a dbt model</a> · Next: <a rel="next" href="the-v2-engine-patch.html">The dbt v2 engine patch</a></header>
+  <main>
+    <article>
+      <h1>Proof on stock dbt Core 1.12.7: no engine change</h1>
+<p><strong>EXECUTED, 4 December 2026</strong>, on a scratch copy of the service desk repository. Windows 11,
+Python 3.13, <code>dbt-core 1.12.7</code>, <code>dbt-duckdb 1.11.1</code>, DuckDB target. Evidence: the <code>v1_*.log</code> files in the
+<a href="https://github.com/nickpinfold/agenticonion/tree/main/streamlit-deploy-via-dbt/engine_patch/evidence">engine evidence folder</a>.</p>
+<h2 id="why-1x-accepts-what-fusion-rejects">Why 1.x accepts what Fusion rejects</h2>
+<p>dbt Core 1.x has no fixed list of materialisations for python models. It resolves the
+materialisation macro, then asks it:</p>
+<pre><code class="language-python"># dbt-core 1.12.7, core/dbt/task/run.py:463-467
+supported_languages = getattr(materialization_macro, &quot;supported_languages&quot;, None)
+if supported_languages is not None:
+    if model.language not in supported_languages:
+        str_langs = [str(lang) for lang in supported_languages]
+        raise DbtValidationError(
+            f'Materialization &quot;{materialization_macro.name}&quot; only supports languages {str_langs}; '
+            f'got &quot;{model.language}&quot;'
+        )
+</code></pre>
+<p>dbt Labs even tests this exact shape. In <code>tests/functional/materializations/test_supported_languages.py</code>,
+the class <code>TestSupportedLanguages_SuppotsPython_UsingPython</code> asserts <code>expect_pass = True</code> for a
+<strong>custom</strong> materialisation declaring <code>supported_languages=['python']</code> on a <code>.py</code> model. Its body
+runs a plain SQL <code>statement('main')</code>. That is the Streamlit materialisation in miniature.</p>
+<h2 id="the-three-control-runs-on-app_service_desk">The three control runs, on <code>app_service_desk</code></h2>
+<table>
+<thead>
+<tr>
+<th>Control</th>
+<th>The materialisation</th>
+<th>Result</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>is removed</td>
+<td><code>No materialization 'streamlit' was found for adapter duckdb!</code></td>
+<td><code>v1_01_control_no_macro.log</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td>declares <code>supported_languages=['sql']</code></td>
+<td><code>Materialization "materialization_streamlit_default" only supports languages ['sql']; got "python"</code></td>
+<td><code>v1_02_control_sql_only.log</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td>declares <code>supported_languages=['python']</code>, as committed</td>
+<td><strong>Deployed</strong>: 19,336 bytes, hash <code>a9fed971…</code>, routine returned <code>DEPLOYED</code></td>
+<td><code>v1_03_control_python_ok.log</code></td>
+</tr>
+</tbody>
+</table>
+<p>Controls 2 and 3 differ by one word in one declaration, so the mechanism is load-bearing, not
+incidental.</p>
+<figure>
+<a href="../images/sdbt-term-v1-controls.png"><img src="../images/sdbt-term-v1-controls.png" alt="Terminal output of the three control runs on dbt Core 1.12.7: no materialisation found, sql-only rejected, python declared and deployed."></a>
+<figcaption>The three control runs on stock dbt Core 1.12.7.</figcaption>
+</figure>
+
+<p>Two further controls ran on the first test project on 1 December. A materialisation that
+declares <strong>no</strong> languages is SQL-only: a <code>.py</code> model on it fails with the control 2 message,
+while a <code>.sql</code> model on it passes. The v2 patch copies that rule.</p>
+<h2 id="the-full-build-and-the-deploy-row">The full build, and the deploy row</h2>
+<p><code>dbt build</code> on a fresh DuckDB file: <strong>67 of 67</strong>. That is 7 seeds, 18 models, 41 tests and the
+app (<code>v1_04_build_all.log</code>).</p>
+<p>The deploy row (<code>v1_09_raw_vs_compiled_and_row.log</code>, read after the change test in 4.5):</p>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>app_name</code>, <code>model_name</code></td>
+<td><code>app_service_desk</code></td>
+</tr>
+<tr>
+<td><code>target_name</code></td>
+<td><code>duckdb</code></td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td><code>DEPLOYED</code>, written back from the routine's result</td>
+</tr>
+<tr>
+<td><code>stage_path</code></td>
+<td><code>@DBT_REPO/app_service_desk/app_service_desk.py</code></td>
+</tr>
+<tr>
+<td><code>app_files</code></td>
+<td><code>.streamlit/config.toml</code>, <code>environment.yml</code>, <code>pyproject.toml</code>, <code>requirements.txt</code></td>
+</tr>
+<tr>
+<td><code>app_source</code> against the file</td>
+<td><strong>Byte-identical</strong>, 19,369 = 19,369 characters</td>
+</tr>
+</tbody>
+</table>
+<h2 id="five-execution-questions">Five execution questions</h2>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Answer, EXECUTED on dbt 1.12.7</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Is the node in the manifest with its <code>dbt.ref()</code> edges and <code>meta</code>?</td>
+<td><strong>Yes.</strong> <code>language: python</code>, <code>materialized: streamlit</code>; <code>depends_on</code> = <code>mart_sla_daily</code>, <code>mart_backlog_daily</code>, <code>mart_agent_monthly</code>, <code>fct_ticket</code>; <code>meta</code> keys <code>app_main_file</code>, <code>app_packages</code>, <code>app_stage_folder</code>, <code>app_title</code></td>
+<td><code>v1_09</code></td>
+</tr>
+<tr>
+<td>What is in <code>compiled_code</code>?</td>
+<td><strong>The raw file plus 1,789 characters of dbt python boilerplate</strong> (<code>def ref(...)</code>, <code>config_dict</code>, <code>dbtObj</code>). So the materialisation uses <code>model.raw_code</code>, the file as written</td>
+<td><code>v1_09</code></td>
+</tr>
+<tr>
+<td>Does the Jinja materialisation run, or python job submission?</td>
+<td><strong>The Jinja materialisation.</strong> <code>logs/dbt.log</code> has 0 matches for <code>submit_python_job</code>, <code>py_write_table</code> or <code>Writing runtime python</code>. No relation named <code>app_service_desk</code> exists</td>
+<td><code>v1_10</code></td>
+</tr>
+<tr>
+<td>Does <code>state:modified</code> pick up a <code>.py</code> edit?</td>
+<td><strong>Yes.</strong> After one comment line was appended, <code>dbt ls -s state:modified</code> selects <code>dbt_streamlit_apps.apps.app_service_desk</code></td>
+<td><code>v1_07</code></td>
+</tr>
+<tr>
+<td>Can the materialisation return an empty relations list?</td>
+<td><strong>Yes</strong>, on every path</td>
+<td>all runs</td>
+</tr>
+</tbody>
+</table>
+<p><code>statement(..., language='sql')</code> works inside a python node's materialisation. <code>statement</code>
+branches on its own <code>language</code> argument, not the node's
+(<code>dbt/include/global_project/macros/etc/statement.sql:12-17</code>). REASONED from source, consistent
+with every run.</p>
+<h2 id="idempotency">Idempotency</h2>
+<table>
+<thead>
+<tr>
+<th>Run</th>
+<th>Condition</th>
+<th>Outcome</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>first build</td>
+<td>deployed, hash <code>a9fed971…</code></td>
+<td><code>v1_04</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td>source unchanged</td>
+<td><strong>no-op</strong>: <code>source unchanged (a9fed971…), skipping deploy</code></td>
+<td><code>v1_05</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>--vars '{force_deploy: true}'</code></td>
+<td>deployed again, same hash</td>
+<td><code>v1_06</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td>one comment line appended to the <code>.py</code></td>
+<td>deployed, <strong>new</strong> hash <code>5674abc2…</code>, 19,369 bytes</td>
+<td><code>v1_08</code></td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>app_deploy_method: queue_only</code></td>
+<td>row written, status <code>QUEUED</code>, no routine called</td>
+<td><code>v1_10</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="the-limit-of-the-duckdb-proof">The limit of the DuckDB proof</h2>
+<p>DuckDB has no stored procedures. The deploy routine is a DuckDB <strong>table macro</strong>
+(<code>duckdb_functions()</code> returns <code>('sp_deploy_streamlit', 'table_macro')</code>): a real, parameterised,
+database-side routine that returns a result set (<code>v1_10</code>).</p>
+<p>That proves the dbt side of the contract:</p>
+<blockquote>
+<p><code>.py</code> source → row in a database table → routine called with (app, hash, target) → its result
+returned to dbt and recorded.</p>
+</blockquote>
+<p>The side effects (staging files, creating the app, publishing it) belong to the real hosts.
+<a href="five-hosts-one-project.html">Five hosts, one project</a> shows them executed on Snowflake and on Databricks.</p>
+    </article>
+    <nav class="prevnext">Previous: <a rel="prev" href="how-an-app-becomes-a-dbt-model.html">How an app becomes a dbt model</a> · Next: <a rel="next" href="the-v2-engine-patch.html">The dbt v2 engine patch</a></nav>
+  </main>
+  <footer>
+    <p>© Nick Pinfold published 31Dec26. Licensed under <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International (CC BY 4.0)</a>. You may share, reuse and adapt this work, including in AI systems, as long as you credit Nick Pinfold. <a href="../licence.html">Licence details</a>.</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How an app becomes a dbt model — Agentic Onion</title>
+  <meta name="description" content="The app is a .py model with an inert model() stub. The streamlit materialisation stores its source, commits, calls a deploy routine and records the result.">
+  <meta name="author" content="Nick Pinfold">
+  <link rel="canonical" href="https://agenticonion.com/streamlit-deploy-via-dbt/how-an-app-becomes-a-dbt-model.html">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="license" href="https://creativecommons.org/licenses/by/4.0/">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "How an app becomes a dbt model",
+      "description": "The app is a .py model with an inert model() stub. The streamlit materialisation stores its source, commits, calls a deploy routine and records the result.",
+      "author": {
+        "@type": "Person",
+        "name": "Nick Pinfold",
+        "url": "https://agenticonion.com/about.html"
+      },
+      "datePublished": "2026-12-31",
+      "dateModified": "2026-12-31",
+      "mainEntityOfPage": "https://agenticonion.com/streamlit-deploy-via-dbt/how-an-app-becomes-a-dbt-model.html",
+      "creativeWorkStatus": "Draft",
+      "copyrightHolder": {
+        "@type": "Person",
+        "name": "Nick Pinfold"
+      },
+      "copyrightYear": 2026,
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "creditText": "Nick Pinfold, Agentic Onion, https://agenticonion.com/",
+      "isAccessibleForFree": true
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://agenticonion.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Sections",
+          "item": "https://agenticonion.com/sections.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Streamlit deploy via dbt Core/Fusion",
+          "item": "https://agenticonion.com/streamlit-deploy-via-dbt/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "How an app becomes a dbt model",
+          "item": "https://agenticonion.com/streamlit-deploy-via-dbt/how-an-app-becomes-a-dbt-model.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <header><a href="../index.html">Home</a> · <a href="../sections.html">Sections</a> · <a href="../about.html">About</a> · <a href="../licence.html">Licence</a><br>
+  Previous: <a rel="prev" href="the-service-desk.html">The scenario: the Kōwhai Cloud service desk</a> · Next: <a rel="next" href="proof-on-dbt-core.html">Proof on stock dbt Core 1.12.7: no engine change</a></header>
+  <main>
+    <article>
+      <h1>How an app becomes a dbt model</h1>
+<p><code>app_service_desk.py</code> starts with an inert <code>model()</code> stub. dbt reads two things from it:</p>
+<ul>
+<li>its <code>dbt.ref()</code> calls, for lineage: <code>mart_sla_daily</code>, <code>mart_backlog_daily</code>,
+  <code>mart_agent_monthly</code>, <code>fct_ticket</code> and
+  <code>mart_ticket_location_monthly</code>;</li>
+<li><code>dbt.config(materialized="streamlit", meta={...})</code>: the app's title, main file, stage folder
+  and the one package list, <code>app_packages</code>.</li>
+</ul>
+<p>Streamlit never calls <code>model()</code>. The rest of the file is an ordinary Streamlit app using
+<code>st.connection("snowflake")</code>. On Databricks it detects <code>DATABRICKS_APP_NAME</code> and queries the
+SQL warehouse instead.</p>
+<p>The <code>streamlit</code> materialisation (<code>macros/streamlit/</code>) then:</p>
+<ol>
+<li>Takes <code>model.raw_code</code>, the file exactly as written, and generates four manifests from the
+   model's settings: <code>.streamlit/config.toml</code>, <code>requirements.txt</code>, <code>pyproject.toml</code> and
+   <code>environment.yml</code>. All three dependency files come from the one <code>app_packages</code> list, so they
+   cannot drift apart.</li>
+<li>Hashes the bundle: the main file plus all four manifests. If the hash matches the last
+   deploy, it stops: a no-op. A dependency or theme change redeploys, just as a code change does.</li>
+<li>Writes the source, the manifests and the settings as one row in <code>DBT_STREAMLIT_DEPLOY</code>, and
+   <strong>commits</strong>.</li>
+<li>Calls the adapter's deploy routine with (app name, hash, target).</li>
+<li>Records the routine's returned status, message and URL on the row.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Host</th>
+<th>Deploy routine</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DuckDB</td>
+<td>A DuckDB table macro, <code>sp_deploy_streamlit</code>, standing in for a procedure</td>
+<td><code>DEPLOYED</code></td>
+</tr>
+<tr>
+<td>Snowflake</td>
+<td><code>CALL SP_DEPLOY_STREAMLIT</code>: stages the five files, <code>CREATE OR REPLACE STREAMLIT</code> with an explicit runtime, <code>ADD LIVE VERSION FROM LAST</code></td>
+<td><code>DEPLOYED</code>, with the Snowsight URL</td>
+</tr>
+<tr>
+<td>Databricks</td>
+<td>None: an App cannot be created from SQL. The row is left <code>QUEUED</code>, and <code>scripts/deploy_databricks_app.py</code> publishes it</td>
+<td><code>QUEUED</code>, then <code>DEPLOYED</code> with the App URL</td>
+</tr>
+<tr>
+<td>BigQuery</td>
+<td>None. The row is left <code>QUEUED</code>, and <code>scripts/deploy_cloud_run_app.py</code> builds the container and runs <code>gcloud run deploy</code></td>
+<td><code>QUEUED</code>, then <code>DEPLOYED</code> with the service URL</td>
+</tr>
+<tr>
+<td>Microsoft Fabric</td>
+<td>None. The row is left <code>QUEUED</code>, and <code>scripts/build_stlite_bundle.py</code> builds a static bundle with a snapshot of the marts; the Rayfin CLI publishes it</td>
+<td><code>QUEUED</code>, then <code>DEPLOYED</code> with the URL</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The commit in step 3 must come before the call in step 4.</strong> The routine reads the row in its
+own session. The first version of the materialisation had no commit: every statement ran and dbt
+reported success, but the writes were rolled back. It now commits twice, after writing the row
+and after recording the result (EXECUTED, found on the first test project on 30 Nov).</p>
+<p>The materialisation returns <code>{'relations': []}</code> on every path. A Streamlit app is not a
+relation and must stay out of dbt's relation cache.</p>
+<h2 id="the-model-stub">The model stub</h2>
+<p>The top of <a href="https://github.com/nickpinfold/agenticonion/blob/main/streamlit-deploy-via-dbt/dbt_streamlit_apps/models/apps/app_service_desk.py"><code>models/apps/app_service_desk.py</code></a>:</p>
+<pre><code class="language-python"># ====================DBT_MODEL_STUB====================
+# Inert in Streamlit, load-bearing in dbt. dbt reads the dbt.ref() calls below for
+# lineage, so `dbt build` builds every mart this app reads before deploying it, and
+# dbt.config() for the materialisation and the app settings. Streamlit never calls
+# model(), so none of this runs in the app.
+#
+# app_packages is the single dependency list. The streamlit materialisation writes
+# it into requirements.txt and pyproject.toml as given, and into environment.yml
+# with == turned into conda's =. Exact pins only: the warehouse runtime's Snowflake
+# Anaconda channel rejects ranges such as &gt;=.
+
+
+def model(dbt, session):
+    dbt.config(
+        materialized=&quot;streamlit&quot;,
+        meta={
+            &quot;app_title&quot;: &quot;Service Desk&quot;,
+            &quot;app_main_file&quot;: &quot;app_service_desk.py&quot;,
+            &quot;app_stage_folder&quot;: &quot;app_service_desk&quot;,
+            &quot;app_packages&quot;: [
+                # Pinned so every host runs the same Streamlit: 1.52.2 is the newest on
+                # Snowflake's warehouse channel, and Databricks Apps otherwise keep their
+                # preinstalled 1.38.0, which predates width=&quot;stretch&quot;.
+                &quot;streamlit==1.52.2&quot;,
+                &quot;pandas==2.3.3&quot;,
+                &quot;plotly==7.1.0&quot;,
+                &quot;pydeck==0.9.3&quot;,
+                &quot;snowflake-snowpark-python&quot;,
+            ],
+        },
+    )
+    dbt.ref(&quot;mart_sla_daily&quot;)
+    dbt.ref(&quot;mart_backlog_daily&quot;)
+    dbt.ref(&quot;mart_agent_monthly&quot;)
+    dbt.ref(&quot;fct_ticket&quot;)
+    dbt.ref(&quot;mart_ticket_location_monthly&quot;)
+    return None
+</code></pre>
+<h2 id="the-materialisation">The materialisation</h2>
+<p><a href="https://github.com/nickpinfold/agenticonion/blob/main/streamlit-deploy-via-dbt/dbt_streamlit_apps/macros/streamlit/streamlit.sql"><code>macros/streamlit/streamlit.sql</code></a> holds the materialisation. It declares that it supports python, takes the file as written and hashes the bundle:</p>
+<pre><code class="language-jinja">{% materialization streamlit, default, supported_languages=['python'] %}
+
+    {%- set params = streamlit__resolve_params() -%}
+
+    {#- raw_code is the file as written. compiled_code would carry dbt's appended
+        python boilerplate (def ref(), config_dict, dbtObj...), which Streamlit
+        must never see. dbt strips the file's trailing newline from raw_code, so
+        put exactly one back for a faithful stage file. -#}
+    {%- set app_source = model.raw_code.rstrip('\n') ~ '\n' -%}
+    {#- requirements.txt, pyproject.toml, environment.yml and .streamlit/config.toml,
+        generated from the model's settings and staged beside the main file. -#}
+    {%- set app_files = streamlit__app_files(params) -%}
+    {%- set source_hash = streamlit__source_hash(streamlit__bundle_text(params, app_source, app_files)) -%}
+</code></pre>
+<p>It writes the row, commits, calls the deploy routine, records the result and returns no relations:</p>
+<pre><code class="language-jinja">        where app_name = {{ streamlit__sql_literal(params['app_name']) }}
+          and target_name = {{ streamlit__sql_literal(params['target_name']) }}
+    {%- endcall %}
+
+    {% call statement('write_app_source', language='sql') -%}
+        {{ streamlit__insert_deploy_row(deploy_table, params, app_source, app_files, source_hash, stage_path) }}
+    {%- endcall %}
+
+    {#- The deploy procedure reads this row in its own session, so the write must be
+        committed before the call, not merely at the end of the materialisation. -#}
+    {% do adapter.commit() %}
+
+    {{ log(&quot;streamlit: wrote &quot; ~ app_source | length ~ &quot; bytes of app source for &quot;
+           ~ params['app_name'] ~ &quot; (hash &quot; ~ source_hash ~ &quot;) to &quot; ~ deploy_table, info=True) }}
+    {{ log(&quot;streamlit: with &quot; ~ (app_files.keys() | sort | join(', ')) ~ &quot; from &quot;
+           ~ (params['app_packages'] | length) ~ &quot; packages&quot;, info=True) }}
+
+    {#- ====================CALL_THE_DEPLOY_ROUTINE==================== -#}
+    {#- Adapter-dispatched. On Snowflake with method 'procedure' this is a CALL of
+        the deploy procedure, which reads the row, writes the stage file, creates
+        or replaces the app and applies grants. -#}
+    {%- set deploy_result = streamlit__deploy(params, source_hash, stage_path) -%}
+
+    {{ log(&quot;streamlit: deploy routine returned &quot; ~ deploy_result, info=True) }}
+
+    {#- ====================RECORD_THE_RESULT==================== -#}
+    {% call statement('main', language='sql') -%}
+        update {{ deploy_table }}
+        set status      = {{ streamlit__sql_literal(deploy_result['status']) }},
+            message     = {{ streamlit__sql_literal(deploy_result['message']) }},
+            app_url     = {{ streamlit__sql_literal(deploy_result['app_url']) }},
+            deployed_at = {{ dbt.current_timestamp() }}
+        where app_name = {{ streamlit__sql_literal(params['app_name']) }}
+          and target_name = {{ streamlit__sql_literal(params['target_name']) }}
+    {%- endcall %}
+
+    {% do adapter.commit() %}
+
+    {#- A Streamlit app is not a relation. Nothing to add to the dbt cache. -#}
+</code></pre>
+<p>The deploy routine is dispatched by adapter. Each host has its own file in <a href="https://github.com/nickpinfold/agenticonion/tree/main/streamlit-deploy-via-dbt/dbt_streamlit_apps/macros/streamlit"><code>macros/streamlit/</code></a>: <code>deploy_duckdb.sql</code>, <code>deploy_snowflake.sql</code>, <code>deploy_databricks.sql</code>, <code>deploy_bigquery.sql</code> and <code>deploy_fabric.sql</code>. <code>helpers.sql</code> resolves the settings, generates the manifests and builds the hash.</p>
+    </article>
+    <nav class="prevnext">Previous: <a rel="prev" href="the-service-desk.html">The scenario: the Kōwhai Cloud service desk</a> · Next: <a rel="next" href="proof-on-dbt-core.html">Proof on stock dbt Core 1.12.7: no engine change</a></nav>
+  </main>
+  <footer>
+    <p>© Nick Pinfold published 31Dec26. Licensed under <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International (CC BY 4.0)</a>. You may share, reuse and adapt this work, including in AI systems, as long as you credit Nick Pinfold. <a href="../licence.html">Licence details</a>.</p>
+  </footer>
+</body>
+</html>

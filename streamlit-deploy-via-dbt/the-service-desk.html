@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The scenario: the Kōwhai Cloud service desk — Agentic Onion</title>
+  <meta name="description" content="A complete, synthetic dbt project: a service desk for a fictional company, with RAW seeds, staging, intermediate and marts, and the Streamlit app that reads them.">
+  <meta name="author" content="Nick Pinfold">
+  <link rel="canonical" href="https://agenticonion.com/streamlit-deploy-via-dbt/the-service-desk.html">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="license" href="https://creativecommons.org/licenses/by/4.0/">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "The scenario: the Kōwhai Cloud service desk",
+      "description": "A complete, synthetic dbt project: a service desk for a fictional company, with RAW seeds, staging, intermediate and marts, and the Streamlit app that reads them.",
+      "author": {
+        "@type": "Person",
+        "name": "Nick Pinfold",
+        "url": "https://agenticonion.com/about.html"
+      },
+      "datePublished": "2026-12-31",
+      "dateModified": "2026-12-31",
+      "mainEntityOfPage": "https://agenticonion.com/streamlit-deploy-via-dbt/the-service-desk.html",
+      "creativeWorkStatus": "Draft",
+      "copyrightHolder": {
+        "@type": "Person",
+        "name": "Nick Pinfold"
+      },
+      "copyrightYear": 2026,
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "creditText": "Nick Pinfold, Agentic Onion, https://agenticonion.com/",
+      "isAccessibleForFree": true
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://agenticonion.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Sections",
+          "item": "https://agenticonion.com/sections.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Streamlit deploy via dbt Core/Fusion",
+          "item": "https://agenticonion.com/streamlit-deploy-via-dbt/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "The scenario: the Kōwhai Cloud service desk",
+          "item": "https://agenticonion.com/streamlit-deploy-via-dbt/the-service-desk.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <header><a href="../index.html">Home</a> · <a href="../sections.html">Sections</a> · <a href="../about.html">About</a> · <a href="../licence.html">Licence</a><br>
+  Previous: <a rel="prev" href="index.html">Streamlit deploy via dbt Core/Fusion</a> · Next: <a rel="next" href="how-an-app-becomes-a-dbt-model.html">How an app becomes a dbt model</a></header>
+  <main>
+    <article>
+      <h1>The scenario: the Kōwhai Cloud service desk</h1>
+<h2 id="what-is-real-and-what-is-not">What is real and what is not</h2>
+<p><strong>Kōwhai Cloud is a fictional software company. Its customers, agents, tickets, ticket events
+and satisfaction answers are synthetic.</strong> No record represents a real person, organisation or
+call. Categories and subjects are codes; there is no free text.</p>
+<p><strong>One thing is real: New Zealand's national public holidays</strong>, from 1 July 2025 to 31 December
+2026, with Mondayisation. They shape the flow. Demand falls on a holiday (about 7 tickets,
+against 35 on a normal weekday) and catches up the day after. The business-hours SLA clock does
+not run on them.</p>
+<p><code>scripts/generate_raw.py</code> writes the RAW layer with a fixed seed (20261203), so two runs give
+byte-identical CSVs (EXECUTED). The ticket locations, added on 7 December, come from a separate
+random stream and use <code>h3</code> for the cells, so the other seven files stayed byte-identical.</p>
+<table>
+<thead>
+<tr>
+<th>RAW seed</th>
+<th>Rows</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>raw_tickets</code></td>
+<td>13,456</td>
+<td>One per ticket raised, 1 Jul 2025 to 30 Nov 2026</td>
+</tr>
+<tr>
+<td><code>raw_ticket_events</code></td>
+<td>78,216</td>
+<td>Created, assigned, responded, and every status change</td>
+</tr>
+<tr>
+<td><code>raw_csat_responses</code></td>
+<td>3,921</td>
+<td>Satisfaction survey answers, 1 to 5</td>
+</tr>
+<tr>
+<td><code>raw_customers</code></td>
+<td>120</td>
+<td>Customers in three segments across 13 regions</td>
+</tr>
+<tr>
+<td><code>raw_agents</code></td>
+<td>32</td>
+<td>Agents in three teams, including leavers and joiners</td>
+</tr>
+<tr>
+<td><code>raw_sla_policies</code></td>
+<td>4</td>
+<td>Targets by priority</td>
+</tr>
+<tr>
+<td><code>raw_public_holidays</code></td>
+<td>14</td>
+<td><strong>Real</strong> New Zealand public holidays</td>
+</tr>
+<tr>
+<td><code>raw_ticket_locations</code></td>
+<td>13,456</td>
+<td>A synthetic site per ticket around 20 Wellington suburbs, with H3 cells at resolutions 8 to 12</td>
+</tr>
+</tbody>
+</table>
+<p>The RAW layer is deliberately dirty, so staging has real work to do:</p>
+<ul>
+<li><code>channel</code> arrives in mixed case with stray spaces, in 2,774 tickets;</li>
+<li><code>priority</code> arrives as <code>P2</code>, <code>p2</code> or <code>2</code>, in 2,467 tickets;</li>
+<li>209 events arrive twice with the same <code>event_id</code>;</li>
+<li>auto-routed assignments have an empty <code>agent_id</code>;</li>
+<li>some customer names carry stray spaces.</li>
+</ul>
+<p>The landing snapshot is taken at <strong>30 Nov 2026 18:00</strong> (<code>var('extract_at')</code>). At that moment
+177 tickets are still open.</p>
+<table>
+<thead>
+<tr>
+<th>Priority</th>
+<th>Clock</th>
+<th>First response</th>
+<th>Resolution</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P1</td>
+<td>24x7</td>
+<td>30 minutes</td>
+<td>4 hours</td>
+</tr>
+<tr>
+<td>P2</td>
+<td>Business hours</td>
+<td>2 hours</td>
+<td>2 business days</td>
+</tr>
+<tr>
+<td>P3</td>
+<td>Business hours</td>
+<td>8 hours</td>
+<td>5 business days</td>
+</tr>
+<tr>
+<td>P4</td>
+<td>Business hours</td>
+<td>20 hours</td>
+<td>10 business days</td>
+</tr>
+</tbody>
+</table>
+<p>Business hours are 08:00 to 18:00 on weekdays that are not public holidays. Time waiting on the
+customer does not count towards resolution.</p>
+<h2 id="the-layers">The layers</h2>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Models</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RAW</td>
+<td>8 seeds, landed as text</td>
+<td>As a source would deliver them</td>
+</tr>
+<tr>
+<td>staging</td>
+<td><code>stg_tickets</code>, <code>stg_ticket_events</code>, <code>stg_customers</code>, <code>stg_agents</code>, <code>stg_sla_policies</code>, <code>stg_public_holidays</code>, <code>stg_csat_responses</code>, <code>stg_ticket_locations</code></td>
+<td>One per source: typed, trimmed, deduplicated</td>
+</tr>
+<tr>
+<td>intermediate</td>
+<td><code>int_calendar_days</code>, <code>int_ticket_status_intervals</code>, <code>int_ticket_milestones</code>, <code>int_ticket_clock_minutes</code></td>
+<td>Status intervals, milestones, and the business-hours clock. Each interval is cut into the calendar days it touches</td>
+</tr>
+<tr>
+<td>marts</td>
+<td><code>dim_date</code>, <code>dim_customer</code>, <code>dim_agent</code>, <code>fct_ticket</code>, <code>mart_sla_daily</code>, <code>mart_backlog_daily</code>, <code>mart_agent_monthly</code>, <code>mart_ticket_location_monthly</code></td>
+<td>One row per ticket with SLA outcomes (true, false, or null if not yet due); daily SLA and backlog; monthly agent work; tickets by month and H3 hexagon (resolutions 8 to 10)</td>
+</tr>
+<tr>
+<td>apps</td>
+<td><code>app_service_desk.py</code></td>
+<td>The Streamlit app, <code>materialized='streamlit'</code></td>
+</tr>
+</tbody>
+</table>
+<p>There are 51 tests: keys, accepted values and relationships, plus four singular tests:</p>
+<ul>
+<li>business minutes never exceed calendar minutes;</li>
+<li>every ticket has exactly one created event;</li>
+<li>no business minutes accrue on a public holiday;</li>
+<li>every ticket location falls inside Wellington.</li>
+</ul>
+<p>The cross-database work uses dbt's own macros (<code>date_spine</code>, <code>datediff</code>, <code>dateadd</code>,
+<code>date_trunc</code>) and three custom dispatched macros, <code>day_of_week_iso</code>, <code>median_over</code> and
+<code>type_double</code>, so the same SQL runs on DuckDB, Snowflake, Databricks and BigQuery. Fabric adds
+<code>bool_expr</code>, <code>is_true</code>, <code>is_false</code>, <code>bool_literal</code>, <code>type_ts</code>, <code>calendar_spine</code> and <code>week_start</code>
+(see <a href="what-the-hosts-taught.html">What the hosts taught</a>); their default branches compile to the SQL the other hosts ran before.</p>
+<p>The dbt docs lineage graph shows the app as an
+ordinary node downstream of the marts. <code>dbt build --select +app_service_desk</code> builds the data
+and then deploys the app.</p>
+<figure>
+<a href="../images/sdbt-lineage.png"><img src="../images/sdbt-lineage.png" alt="The dbt docs lineage graph: seeds, staging, intermediate and mart models flow into the node app_service_desk on the right."></a>
+<figcaption>The dbt docs lineage graph. The app, <code>app_service_desk</code>, is the last node on the right.</figcaption>
+</figure>
+
+<h2 id="the-app">The app</h2>
+<p>The app has six tabs:</p>
+<ul>
+<li><strong>SLA:</strong> tickets raised, first response and resolution in SLA, satisfaction, a weekly trend,
+  and breaches by priority;</li>
+<li><strong>Backlog:</strong> open tickets at the end of each day, with holidays marked, and daily flow;</li>
+<li><strong>Agents:</strong> resolution work by agent and month, with a CSV download;</li>
+<li><strong>Open tickets:</strong> the 177 tickets open at extract, of which 42 are already past an SLA and 17
+  are waiting on the customer, with a CSV download;</li>
+<li><strong>Map</strong> (added 7 Dec): tickets by H3 hexagon around Wellington, at resolution 8, 9 or 10,
+  coloured by tickets, open at extract or resolution late. A pydeck <code>H3HexagonLayer</code> on the
+  CartoDB Voyager basemap, which needs no map token;</li>
+<li><strong>About the data:</strong> what is synthetic and what is real.</li>
+</ul>
+<p>Filters cover the date raised, priority and customer segment.</p>
+<p>Run locally from the source dbt stored (EXECUTED, 4 and 7 Dec, Playwright), the SLA tab reads
+13,456 tickets, 82.0% first response in SLA, 80.2% resolved in SLA and satisfaction 3.83. The
+Databricks App (3 Dec) and Cloud Run (7 Dec) show the same four figures. At resolution 9 the map
+puts 13,456 tickets in 116 hexagons, the busiest holding 1,109, locally and on Cloud Run. No tab
+raised an exception.</p>
+<figure>
+<a href="../images/sdbt-app-sla.png"><img src="../images/sdbt-app-sla.png" alt="The Service Desk Streamlit app on its SLA tab: 13,456 tickets raised, 82.0% first response in SLA, 80.2% resolved in SLA, satisfaction 3.83, and a weekly trend chart."></a>
+<figcaption>The SLA tab, run locally from the source dbt stored.</figcaption>
+</figure>
+
+<figure>
+<a href="../images/sdbt-app-map.png"><img src="../images/sdbt-app-map.png" alt="The Map tab: 13,456 tickets in 116 hexagons around Wellington, the busiest holding 1,109 tickets."></a>
+<figcaption>The Map tab at H3 resolution 9. The locations are synthetic.</figcaption>
+</figure>
+    </article>
+    <nav class="prevnext">Previous: <a rel="prev" href="index.html">Streamlit deploy via dbt Core/Fusion</a> · Next: <a rel="next" href="how-an-app-becomes-a-dbt-model.html">How an app becomes a dbt model</a></nav>
+  </main>
+  <footer>
+    <p>© Nick Pinfold published 31Dec26. Licensed under <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International (CC BY 4.0)</a>. You may share, reuse and adapt this work, including in AI systems, as long as you credit Nick Pinfold. <a href="../licence.html">Licence details</a>.</p>
+  </footer>
+</body>
+</html>

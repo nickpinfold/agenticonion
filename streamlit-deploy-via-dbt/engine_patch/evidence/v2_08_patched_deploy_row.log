@@ -1,0 +1,6 @@
+$ deploy row written by the patched v2 engine (DuckDB file copied out of WSL)
+app_name=app_service_desk target=duckdb status=DEPLOYED
+source_hash=5674abc239c0834c25b13c393b492dc2
+app_source chars=19,369  file chars=19,369
+BYTE IDENTICAL True
+app_files: .streamlit/config.toml, environment.yml, pyproject.toml, requirements.txt

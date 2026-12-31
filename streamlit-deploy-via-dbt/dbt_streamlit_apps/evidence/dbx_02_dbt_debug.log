@@ -1,0 +1,29 @@
+07:30:33  Running with dbt=1.12.7
+07:30:33  dbt version: 1.12.7
+07:30:33  python version: 3.13.15
+07:30:33  python path: C:\claude_hot\Claude_desktop\dbt_streamlit_apps\.venv\Scripts\python.exe
+07:30:33  os info: Windows-11-10.0.26300-SP0
+07:30:35  Using profiles dir at .
+07:30:35  Using profiles.yml file at .\profiles.yml
+07:30:35  Using dbt_project.yml file at C:\claude_hot\Claude_desktop\dbt_streamlit_apps\dbt_project.yml
+07:30:35  adapter type: databricks
+07:30:35  adapter version: 1.13.1
+07:30:35  Configuration:
+07:30:35    profiles.yml file [OK found and valid]
+07:30:35    dbt_project.yml file [OK found and valid]
+07:30:35  Required dependencies:
+07:30:35   - git [OK found]
+
+07:30:35  Connection:
+07:30:35    host: <workspace_host>.cloud.databricks.com
+07:30:35    http_path: /sql/1.0/warehouses/<warehouse_id>
+07:30:35    catalog: workspace
+07:30:35    schema: poc
+07:30:35  Registered adapter: databricks=1.13.1
+07:30:37  Databricks adapter:   SPOG host (host_type='workspace'): no
+07:30:37  Databricks adapter:   workspace_id (from ?o= in http_path): None
+07:30:37  Databricks adapter:   databricks-sql-connector version: 4.9.0 (supported)
+07:30:37  Databricks adapter:   databricks-sdk version: 0.157.0 (supported)
+07:30:42    Connection test: [OK connection ok]
+
+07:30:42  All checks passed!

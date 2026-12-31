@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Upstream drafts, recommendation and open risks — Agentic Onion</title>
+  <meta name="description" content="The draft issue and pull request for dbt-labs/dbt-core, not submitted; the usage recommendation; and the open risks.">
+  <meta name="author" content="Nick Pinfold">
+  <link rel="canonical" href="https://agenticonion.com/streamlit-deploy-via-dbt/upstream-and-recommendation.html">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="license" href="https://creativecommons.org/licenses/by/4.0/">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Upstream drafts, recommendation and open risks",
+      "description": "The draft issue and pull request for dbt-labs/dbt-core, not submitted; the usage recommendation; and the open risks.",
+      "author": {
+        "@type": "Person",
+        "name": "Nick Pinfold",
+        "url": "https://agenticonion.com/about.html"
+      },
+      "datePublished": "2026-12-31",
+      "dateModified": "2026-12-31",
+      "mainEntityOfPage": "https://agenticonion.com/streamlit-deploy-via-dbt/upstream-and-recommendation.html",
+      "creativeWorkStatus": "Draft",
+      "copyrightHolder": {
+        "@type": "Person",
+        "name": "Nick Pinfold"
+      },
+      "copyrightYear": 2026,
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "creditText": "Nick Pinfold, Agentic Onion, https://agenticonion.com/",
+      "isAccessibleForFree": true
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://agenticonion.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Sections",
+          "item": "https://agenticonion.com/sections.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Streamlit deploy via dbt Core/Fusion",
+          "item": "https://agenticonion.com/streamlit-deploy-via-dbt/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Upstream drafts, recommendation and open risks",
+          "item": "https://agenticonion.com/streamlit-deploy-via-dbt/upstream-and-recommendation.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <header><a href="../index.html">Home</a> · <a href="../sections.html">Sections</a> · <a href="../about.html">About</a> · <a href="../licence.html">Licence</a><br>
+  Previous: <a rel="prev" href="test-matrix-and-isolation.html">Test matrix and isolation</a> · Next: <a rel="next" href="the-code.html">The code</a></header>
+  <main>
+    <article>
+      <h1>Upstream drafts, recommendation and open risks</h1>
+<h2 id="upstream-drafts-not-submitted">Upstream drafts — not submitted</h2>
+<h3 id="issue-for-dbt-labsdbt-core">Issue for <code>dbt-labs/dbt-core</code></h3>
+<blockquote>
+<p><strong>Title:</strong> Python models cannot use custom materializations that declare
+<code>supported_languages=['python']</code> (v1 parity)</p>
+<p><strong>Describe the bug</strong>
+A Python model whose materialization is a custom one declaring Python support fails at parse:</p>
+<pre><code>[InvalidConfig (dbt1005)]: Invalid materialization 'streamlit' for Python model.
+Only 'table' or 'incremental' are allowed.
+</code></pre>
+<p>dbt Core v1 allows this. It resolves the materialization macro and checks the macro's
+<code>supported_languages</code> (<code>core/dbt/task/run.py</code>), and its own functional test
+<code>TestSupportedLanguages_SuppotsPython_UsingPython</code> in
+<code>tests/functional/materializations/test_supported_languages.py</code> asserts that a custom
+materialization with <code>supported_languages=['python']</code> runs a Python model.</p>
+<p>In v2 the check is a fixed allowlist in <code>merge_python_config</code>
+(<code>crates/dbt-parser/src/resolve/resolve_models.rs</code>), so the declared <code>supported_languages</code>,
+which v2 already parses and stores on the macro, is never consulted.</p>
+<p><strong>To reproduce</strong></p>
+<p><code>macros/custom.sql</code>:</p>
+<pre><code class="language-sql">{% materialization custom_py, default, supported_languages=['python'] %}
+  {% call statement('main') %} select 1 {% endcall %}
+  {{ return({'relations': []}) }}
+{% endmaterialization %}
+</code></pre>
+<p><code>models/my_model.py</code>:</p>
+<pre><code class="language-python">def model(dbt, session):
+    dbt.config(materialized=&quot;custom_py&quot;)
+    return None
+</code></pre>
+<p><code>dbt parse</code> → dbt1005. The same project runs on dbt Core 1.12.7.</p>
+<p><strong>Expected</strong>
+A Python model may use any materialization whose macro declares <code>python</code> in
+<code>supported_languages</code>; others fail with v1's message:
+<code>Materialization "..." only supports languages ['sql']; got "python"</code>.</p>
+<p><strong>Why it matters</strong>
+Custom Python materializations are how projects treat a <code>.py</code> file as an artefact rather than a
+dataframe job — deploying apps, notebooks or UDF bundles — while keeping it in the DAG with real
+<code>ref()</code> lineage. Reproduced on 2.0.9 and 2.0.12; the guard is unchanged on <code>main</code> at 2.0.11.</p>
+</blockquote>
+<h3 id="pr-description-for-the-engine-patch-alone">PR description, for the engine patch alone</h3>
+<blockquote>
+<p><strong>Allow Python models to use custom materializations that declare python</strong></p>
+<p>Resolves #&lt;issue&gt;.</p>
+<p>Python models were limited to <code>table</code> and <code>incremental</code> by a fixed parse-time check. dbt Core v1
+instead checks the materialization macro's <code>supported_languages</code>. This restores that behaviour
+without changing anything for existing projects.</p>
+<ul>
+<li><strong>Parse</strong>: admit custom (<code>Unknown</code>) materializations for Python models. Other built-ins are
+  still rejected, now with a message that says why. The predicate is a small pure function.</li>
+<li><strong>Run</strong>: for a Python model on a custom materialization, require the dispatched macro to
+  declare <code>python</code>. A macro with no <code>supported_languages</code> is SQL-only, as in v1.</li>
+<li><strong>Resolver</strong>: add <code>MaterializationResolver::supported_languages_for</code>.</li>
+</ul>
+<p><strong>Not changed</strong>: <code>table</code>, <code>incremental</code> and SQL models get no new check, so a user's <code>table</code>
+override without <code>supported_languages</code> keeps working for Python models. Extending the check to
+every materialization would be full v1 parity, but would break such overrides; left for a
+separate decision.</p>
+<p><strong>Tests</strong>: parse predicate (table/incremental unchanged, custom admitted, other built-ins
+rejected); resolver language lookup (python declared, SQL-only, undeclared defaults to SQL,
+unresolvable name errors); python-only declaration survives macro parsing.</p>
+<p>🤖 Generated with <a href="https://claude.com/claude-code">Claude Code</a></p>
+</blockquote>
+<p>Already done locally:</p>
+<ul>
+<li><code>cargo nextest run</code> on the two crates;</li>
+<li><code>cargo clippy -D warnings</code> and <code>cargo fmt --check</code> on the three crates;</li>
+<li>end-to-end runs on a 67-node project on DuckDB and Snowflake.</li>
+</ul>
+<p>Before submission it still needs a <code>changie new</code> entry and an end-to-end test in the
+repository's own style, such as an adapter record/replay test (<code>crates/dbt-sa-adapter-tests</code>).</p>
+<h3 id="is-the-streamlit-materialisation-itself-an-upstream-contribution">Is the Streamlit materialisation itself an upstream contribution?</h3>
+<p><strong>No. It belongs in a package.</strong> It is deployment policy, not engine behaviour. Deploy tables,
+procedure names, stage layout, grants and the Databricks deployer are platform choices.
+Everything in <code>macros/streamlit/</code> already works as ordinary project macros. It can ship as a dbt
+package with no engine change on v1, and only <a href="the-v2-engine-patch.html">the v2 engine patch</a> on v2. If upstream takes that
+patch, the fork disappears and only the package remains.</p>
+<h2 id="usage-recommendation">Usage recommendation</h2>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>What it means</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(a) Local development binary only</td>
+<td>Patched v2 on developer machines</td>
+<td>Useful for proving, not for operating</td>
+</tr>
+<tr>
+<td>(b) A runner you control for app nodes, patched v2</td>
+<td>CI or a container builds app models; the managed runtime builds the rest, with app files hidden (see <a href="test-matrix-and-isolation.html">Test matrix and isolation</a>)</td>
+<td>Workable, but carries a fork</td>
+</tr>
+<tr>
+<td>(c) Wait for upstream</td>
+<td>Raise the issue and PR; Snowflake ships a version containing it</td>
+<td>The end state in every case</td>
+</tr>
+<tr>
+<td>(d) A runner you control for app nodes, <strong>stock dbt 1.12.7</strong></td>
+<td>As (b), but with no fork: 1.12.7 already supports this, as <a href="proof-on-dbt-core.html">Proof on dbt Core 1.12.7</a> shows on the full project</td>
+<td><strong>Recommended now</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>The recommendation: (d) now, (c) in parallel.</strong> Run the app models on stock dbt Core 1.12.7 in
+a runner you control, and raise the upstream issue, with dbt Labs' own 1.x test as evidence.
+Keep the v2 patch on its branch to back the upstream PR. Package the materialisation and the
+deployers as a dbt package, not an engine change.</p>
+<p>If a patched v2 binary is ever run anywhere, stamp it at build time so nobody mistakes it for
+stock:</p>
+<pre><code class="language-bash">DBT_VERSION=2.0.11+pyapp-1 cargo build --release -p dbt-sa-cli
+</code></pre>
+<p><strong>The stamp is necessary, not cosmetic.</strong> Unstamped, <code>--version</code> prints the same
+<code>dbt-oss 2.0.11</code> for both binaries (<code>v2_01_versions.log</code>). Only the run banner carries the source
+commit, and nobody reads that.</p>
+<p>A stamped debug build was EXECUTED on 1 December, with a local label of this form: it reported
+the label and rebuilt in 31 s. <code>crates/dbt-common/src/version.rs</code> keeps a <code>+</code> local label, so
+package <code>require-dbt-version</code> checks should still pass. That last part is REASONED, not tested.</p>
+<p><strong>Rebase routine</strong> for following upstream (REASONED):</p>
+<pre><code class="language-bash">git fetch https://github.com/dbt-labs/dbt-core.git main
+git rebase FETCH_HEAD
+cargo fmt -p dbt-parser -p dbt-schemas -p dbt-tasks-sa -- --check
+cargo nextest run -p dbt-parser -p dbt-schemas
+DBT_VERSION=&lt;new upstream version&gt;+pyapp-1 cargo build --release -p dbt-sa-cli
+</code></pre>
+<p>Then run the service desk with the new binary (<code>wsl/run_v2.sh</code> in its repository). The likely
+conflict points are the end of <code>merge_python_config</code> and the start of <code>materialize_model</code>, both
+small. If lines move, find the guard by its error string.</p>
+<h2 id="open-risks">Open risks</h2>
+<ol>
+<li><strong>Proven on a trial account, Free Edition, a free-tier project and a small paid Fabric capacity, not on a production estate.</strong> Grants to a
+   consumer role, the Snowflake container runtime in use, and external access were not
+   exercised.</li>
+<li><strong>The managed runtime is unchanged.</strong> dbt Projects on Snowflake runs Snowflake's managed
+   build, and no fork reaches it. Only upstream plus a Snowflake release does.</li>
+<li><strong>Commit before the deploy call.</strong> Any port of this materialisation must keep the commit
+   between writing the deploy row and calling the routine (see <a href="how-an-app-becomes-a-dbt-model.html">How an app becomes a dbt model</a>).</li>
+<li><strong>Databricks, BigQuery and Fabric only queue the app.</strong> The deployer has to run after every
+   <code>dbt build</code> that changes the app. On Fabric the app shows data only as fresh as its last bundle.</li>
+</ol>
+    </article>
+    <nav class="prevnext">Previous: <a rel="prev" href="test-matrix-and-isolation.html">Test matrix and isolation</a> · Next: <a rel="next" href="the-code.html">The code</a></nav>
+  </main>
+  <footer>
+    <p>© Nick Pinfold published 31Dec26. Licensed under <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International (CC BY 4.0)</a>. You may share, reuse and adapt this work, including in AI systems, as long as you credit Nick Pinfold. <a href="../licence.html">Licence details</a>.</p>
+  </footer>
+</body>
+</html>

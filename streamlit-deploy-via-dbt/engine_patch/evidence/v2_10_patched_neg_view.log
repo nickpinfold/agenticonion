@@ -1,0 +1,16 @@
+$ cat models/apps/zz_probe_view.py
+def model(dbt, session):
+    dbt.config(materialized="view")
+    return dbt.ref("fct_ticket")
+$ dbt-patched parse
+   dbt-oss 2.0.11 (5e2fc6c 2026-12-01 15:21:06)
+   Loading profiles.yml
+     Using 4 threads (target: duckdb)
+
+=================== Errors and Warnings ====================
+[error] [InvalidConfig (dbt1005)]: Invalid materialization 'view' for Python model. Built-in materializations other than 'table' or 'incremental' do not support Python; a custom materialization must declare supported_languages=['python'].
+  --> models/apps/zz_probe_view.py
+
+==================== Execution Summary =====================
+Finished 'parse' with 1 error for target 'duckdb' [958ms]
+exit=1

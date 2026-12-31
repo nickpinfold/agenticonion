@@ -1,0 +1,18 @@
+$ dbt run -s app_service_desk --vars {force_deploy: true}   (fresh logs/dbt.log)
+05:38:11  Done. PASS=1 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=1
+submit_python_job / py_write_table / Writing runtime python matches: 0
+Writing runtime sql for app_service_desk matches: 1
+
+$ dbt run -s app_service_desk --vars {app_deploy_method: queue_only, force_deploy: true}
+streamlit: wrote 19336 bytes of app source for app_service_desk (hash a9fed97147492be451aecbf26f80c789) to "dbt_streamlit_apps"."main"."dbt_streamlit_deploy"
+streamlit: with .streamlit/config.toml, environment.yml, pyproject.toml, requirements.txt from 4 packages
+streamlit: method 'queue_only' - row left in deploy table for an external deployer.
+streamlit: deploy routine returned {'status': 'QUEUED', 'message': 'row queued for external deployer', 'app_url': None}
+Done. PASS=1 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=1
+deploy row status: ('QUEUED', 'row queued for external deployer')
+deploy routine: [('sp_deploy_streamlit', 'table_macro')]
+python-created relation named app_service_desk: 0
+
+$ dbt run -s app_service_desk   (back to the procedure method)
+streamlit: deploy routine returned {'status': 'DEPLOYED', 'message': 'streamlit app app_service_desk created or replaced from hash a9fed97147492be451aecbf26f80c789', 'app_url': 'duckdb://streamlit/duckdb/app_service_desk'}
+Done. PASS=1 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=1

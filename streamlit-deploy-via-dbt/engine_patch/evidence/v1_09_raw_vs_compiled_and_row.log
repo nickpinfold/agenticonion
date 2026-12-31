@@ -1,0 +1,25 @@
+$ deploy table rows: 1
+app_name=app_service_desk model_name=app_service_desk target=duckdb status=DEPLOYED
+source_hash=5674abc239c0834c25b13c393b492dc2
+stage_path=@DBT_REPO/app_service_desk/app_service_desk.py
+message=streamlit app app_service_desk created or replaced from hash 5674abc239c0834c25b13c393b492dc2
+app_source chars=19,369  file chars=19,369
+BYTE IDENTICAL True
+app_files: .streamlit/config.toml, environment.yml, pyproject.toml, requirements.txt
+
+$ raw file 19,369 chars; compiled_code 21,158 chars (+1,789 of dbt python boilerplate)
+compiled_code starts with the raw file: True
+first lines dbt appends:
+    # This part is user provided model code
+    # you will need to copy the next section to run the code
+    # COMMAND ----------
+    # this part is dbt logic for get ref work, do not modify
+    
+    def ref(*args, **kwargs):
+        refs = {"fct_ticket": "\"dbt_streamlit_apps\".\"main\".\"fct_ticket\"", "mart_agent_monthly": "\"dbt_streamlit_apps\".\"main\".\"mart_agent_monthly\"", "mart_backlog_daily": "\"dbt_streamlit_apps\".\"main\".\"mart_backlog_daily\"", "mart_sla_daily": "\"dbt_streamlit_apps\".\"main\".\"mart_sla_daily\""}
+        key = '.'.join(args)
+
+$ manifest node model.dbt_streamlit_apps.app_service_desk
+language: python  materialized: streamlit
+depends_on.nodes: mart_sla_daily, mart_backlog_daily, mart_agent_monthly, fct_ticket
+meta keys: app_main_file, app_packages, app_stage_folder, app_title

@@ -1,0 +1,48 @@
+07:12:29  Running with dbt=1.12.7
+07:12:30  Registered adapter: snowflake=1.12.5
+07:12:30  Unable to do partial parsing because config vars, config profile, or config target have changed
+07:12:33  Found 19 models, 41 data tests, 7 seeds, 594 macros
+07:12:33  
+07:12:33  Concurrency: 4 threads (target='snowflake')
+07:12:33  
+C:\claude_hot\Claude_desktop\dbt_streamlit_apps\.venv\Lib\site-packages\snowflake\connector\connection\_connection.py:137: FutureWarning: enable_server_session_keep_alive_auto_detection was not set and defaults to True. In a future version, the default will change to None. Please provide an explicit value: True = check for running async queries before logout (queries are preserved); False/None = always send logout on close (async queries may be terminated by server). Logout behavior can also be overridden with server_session_keep_alive. See the connection parameter docs for more info.
+  options = self.config.to_proto_options(
+C:\claude_hot\Claude_desktop\dbt_streamlit_apps\.venv\Lib\site-packages\snowflake\connector\_internal\decorators.py:459: UserWarning: Unknown parameter 'reuse_connections'
+  result = func(self, *args, **kwargs)
+C:\claude_hot\Claude_desktop\dbt_streamlit_apps\.venv\Lib\site-packages\snowflake\connector\_internal\decorators.py:459: UserWarning: Unknown parameter 'insecure_mode'
+  result = func(self, *args, **kwargs)
+C:\claude_hot\Claude_desktop\dbt_streamlit_apps\.venv\Lib\site-packages\snowflake\connector\_internal\decorators.py:459: UserWarning: Unknown parameter 'ocsp_root_certs_dict_lock_timeout'
+  result = func(self, *args, **kwargs)
+C:\claude_hot\Claude_desktop\dbt_streamlit_apps\.venv\Lib\site-packages\snowflake\connector\connection\_connection.py:137: FutureWarning: enable_server_session_keep_alive_auto_detection was not set and defaults to True. In a future version, the default will change to None. Please provide an explicit value: True = check for running async queries before logout (queries are preserved); False/None = always send logout on close (async queries may be terminated by server). Logout behavior can also be overridden with server_session_keep_alive. See the connection parameter docs for more info.
+  options = self.config.to_proto_options(
+C:\claude_hot\Claude_desktop\dbt_streamlit_apps\.venv\Lib\site-packages\snowflake\connector\_internal\decorators.py:459: UserWarning: Unknown parameter 'insecure_mode'
+  result = func(self, *args, **kwargs)
+C:\claude_hot\Claude_desktop\dbt_streamlit_apps\.venv\Lib\site-packages\snowflake\connector\_internal\decorators.py:459: UserWarning: Unknown parameter 'reuse_connections'
+  result = func(self, *args, **kwargs)
+C:\claude_hot\Claude_desktop\dbt_streamlit_apps\.venv\Lib\site-packages\snowflake\connector\_internal\decorators.py:459: UserWarning: Unknown parameter 'ocsp_root_certs_dict_lock_timeout'
+  result = func(self, *args, **kwargs)
+07:12:34  1 of 1 START python streamlit model DEV_NICKP.app_service_desk ................. [RUN]
+C:\claude_hot\Claude_desktop\dbt_streamlit_apps\.venv\Lib\site-packages\snowflake\connector\connection\_connection.py:137: FutureWarning: enable_server_session_keep_alive_auto_detection was not set and defaults to True. In a future version, the default will change to None. Please provide an explicit value: True = check for running async queries before logout (queries are preserved); False/None = always send logout on close (async queries may be terminated by server). Logout behavior can also be overridden with server_session_keep_alive. See the connection parameter docs for more info.
+  options = self.config.to_proto_options(
+C:\claude_hot\Claude_desktop\dbt_streamlit_apps\.venv\Lib\site-packages\snowflake\connector\_internal\decorators.py:459: UserWarning: Unknown parameter 'reuse_connections'
+  result = func(self, *args, **kwargs)
+C:\claude_hot\Claude_desktop\dbt_streamlit_apps\.venv\Lib\site-packages\snowflake\connector\_internal\decorators.py:459: UserWarning: Unknown parameter 'ocsp_root_certs_dict_lock_timeout'
+  result = func(self, *args, **kwargs)
+C:\claude_hot\Claude_desktop\dbt_streamlit_apps\.venv\Lib\site-packages\snowflake\connector\_internal\decorators.py:459: UserWarning: Unknown parameter 'insecure_mode'
+  result = func(self, *args, **kwargs)
+07:12:36  streamlit: wrote 16985 bytes of app source for app_service_desk (hash db8004ced453d0f9b4a6cd829b1df475) to DBT_STREAMLIT_APPS.DEV_NICKP.dbt_streamlit_deploy
+07:12:36  streamlit: with .streamlit/config.toml, environment.yml, pyproject.toml, requirements.txt from 4 packages
+07:12:36  streamlit: calling sp_deploy_streamlit(app_service_desk, db8004ced453d0f9b4a6cd829b1df475, snowflake)
+07:12:45  streamlit: deploy routine returned {'status': 'DEPLOYED', 'message': 'streamlit app_service_desk created or replaced from hash db8004ced453d0f9b4a6cd829b1df475 on the warehouse runtime with 5 files: .streamlit/config.toml, app_service_desk.py, environment.yml, pyproject.toml, requirements.txt', 'app_url': 'https://app.snowflake.com/<org>/<account>/#/streamlit-apps/DBT_STREAMLIT_APPS.DEV_NICKP.APP_SERVICE_DESK'}
+07:12:46  1 of 1 OK created python streamlit model DEV_NICKP.app_service_desk ............ [SUCCESS 1 in 11.86s]
+07:12:46  
+07:12:46  Finished running 1 streamlit model in 0 hours 0 minutes and 13.84 seconds (13.84s).
+07:12:46  
+07:12:46  Completed successfully
+07:12:46  
+07:12:46  Done. PASS=1 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=1
+>>> runtime_name = 'SYSTEM$WAREHOUSE_RUNTIME'
+>>> compute_pool = None
+>>> query_warehouse = 'COMPUTE_WH'
+>>> user_packages = 'streamlit,pandas==2.3.3,plotly==7.1.0,snowflake-snowpark-python'
+>>> comment = 'Deployed by dbt from hash db8004ced453d0f9b4a6cd829b1df475'

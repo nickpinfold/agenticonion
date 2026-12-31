@@ -1,0 +1,5 @@
+priority,clock,first_response_minutes,resolution_minutes
+P1,24x7,30,240
+P2,business_hours,120,1200
+P3,business_hours,480,3000
+P4,business_hours,1200,6000

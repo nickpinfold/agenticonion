@@ -1,0 +1,43 @@
+C:\claude_hot\Claude_desktop\dbt_streamlit_apps\.venv\Lib\site-packages\snowflake\connector\connection\_connection.py:137: FutureWarning: enable_server_session_keep_alive_auto_detection was not set and defaults to True. In a future version, the default will change to None. Please provide an explicit value: True = check for running async queries before logout (queries are preserved); False/None = always send logout on close (async queries may be terminated by server). Logout behavior can also be overridden with server_session_keep_alive. See the connection parameter docs for more info.
+  options = self.config.to_proto_options(
+C:\claude_hot\Claude_desktop\dbt_streamlit_apps\.venv\Lib\site-packages\snowflake\connector\_internal\connection_config_mixin.py:734: FutureWarning: server_session_keep_alive=False currently respects auto-detection (async query registry is checked before logout). In a future version, False will mean 'always logout' without registry check. To keep current behavior, use server_session_keep_alive=None with enable_server_session_keep_alive_auto_detection=True.
+  for key, value in self.to_options(options_modifiers).items():
+
+>>> select current_account(), current_user(), current_role(), current_version()
+     ('<account_locator>', '<user>', 'ACCOUNTADMIN', '10.43.102')
+
+>>> create database if not exists DBT_STREAMLIT_APPS
+     ('Database DBT_STREAMLIT_APPS successfully created.',)
+
+>>> create schema if not exists DBT_STREAMLIT_APPS.DEV_NICKP
+     ('Schema DEV_NICKP successfully created.',)
+
+>>> use schema DBT_STREAMLIT_APPS.DEV_NICKP
+     ('Statement executed successfully.',)
+
+>>> create stage if not exists DBT_REPO directory = (enable = true) comment = 'Streamlit app files written by SP_DEPLOY_STRE
+     ('Stage area DBT_REPO successfully created.',)
+
+>>> [01_dbt_streamlit_deploy_table.sql] create table if not exists DBT_STREAMLIT_DEPLOY (
+     [('Table DBT_STREAMLIT_DEPLOY successfully created.',)]
+
+>>> [01_dbt_streamlit_deploy_table.sql] comment on table DBT_STREAMLIT_DEPLOY is
+     [('Statement executed successfully.',)]
+
+>>> [02_sp_deploy_streamlit.sql] create or replace procedure SP_DEPLOY_STREAMLIT(
+     [('Function SP_DEPLOY_STREAMLIT successfully created.',)]
+
+>>> [02_sp_deploy_streamlit.sql] comment on procedure SP_DEPLOY_STREAMLIT(varchar, varchar, varchar) is
+     [('Statement executed successfully.',)]
+
+>>> show procedures like 'SP_DEPLOY_STREAMLIT'
+     (datetime.datetime(2026, 12, 2, 23, 7, 43, 333000, tzinfo=<DstTzInfo 'America/Los_Angeles' PST-1 day, 16:00:00 STD>), 'SP_DEPLOY_STREAMLIT', 'DEV_NICKP', 'N', 'N', 'N', 3, 3, 'SP_DEPLOY_STREAMLIT(VARCHAR, VARCHAR, VARCHAR) RETURN VARIANT', 'Deploys a Streamlit app from its DBT_STREAMLIT_DEPLOY row. Called by the dbt streamlit materialisation.', 'DBT_STREAMLIT_APPS', 'N', 'N', 'N', '', '')
+
+>>> describe table DBT_STREAMLIT_DEPLOY
+     ('APP_NAME', 'VARCHAR(255)', 'COLUMN', 'N', None, 'Y', 'N', None, None, None, None, None, None)
+     ('MODEL_NAME', 'VARCHAR(255)', 'COLUMN', 'N', None, 'N', 'N', None, None, None, None, None, None)
+     ('APP_SOURCE', 'VARCHAR(16777216)', 'COLUMN', 'N', None, 'N', 'N', None, None, None, None, None, None)
+     ('SOURCE_HASH', 'VARCHAR(64)', 'COLUMN', 'N', None, 'N', 'N', None, None, None, None, None, None)
+     ('TARGET_NAME', 'VARCHAR(64)', 'COLUMN', 'N', None, 'Y', 'N', None, None, None, None, None, None)
+
+BOOTSTRAP OK

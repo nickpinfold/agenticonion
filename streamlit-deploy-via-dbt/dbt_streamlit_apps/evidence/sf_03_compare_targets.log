@@ -1,0 +1,13 @@
+  options = self.config.to_proto_options(
+  for key, value in self.to_options(options_modifiers).items():
+SAME  fct_ticket rows              duckdb=      13,456  snowflake=      13,456
+SAME  response minutes, total      duckdb=   5,606,256  snowflake=   5,606,256
+SAME  resolution minutes, total    duckdb=  34,400,975  snowflake=  34,400,975
+SAME  response SLA met             duckdb=      11,011  snowflake=      11,011
+SAME  resolution SLA met           duckdb=      10,668  snowflake=      10,668
+SAME  open at extract              duckdb=         177  snowflake=         177
+SAME  backlog ticket-days          duckdb=      92,540  snowflake=      92,540
+SAME  business days                duckdb=         379  snowflake=         379
+SAME  agent-months                 duckdb=         501  snowflake=         501
+SAME  sla_daily tickets            duckdb=      13,456  snowflake=      13,456
+ALL SAME

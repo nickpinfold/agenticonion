@@ -1,0 +1,9 @@
+# Local development: dbt on both targets, plus the app's own packages at the
+# versions the Snowflake warehouse runtime serves, so a local preview matches.
+dbt-core==1.12.7
+dbt-duckdb==1.11.1
+dbt-snowflake==1.12.5
+duckdb==2.0.1
+streamlit==1.52.2
+pandas==2.3.3
+plotly==7.1.0

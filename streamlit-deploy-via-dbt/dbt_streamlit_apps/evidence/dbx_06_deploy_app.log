@@ -1,0 +1,12 @@
+app_service_desk -> Databricks App app-service-desk, hash eae850b0b8456d20192267e1d6e5df79
+    uploaded .streamlit/config.toml (204 bytes)
+    uploaded app.yaml (266 bytes)
+    uploaded app_service_desk.py (18,798 bytes)
+    uploaded requirements.txt (78 bytes)
+    creating app app-service-desk (this starts its compute; a few minutes)
+    grant use catalog on catalog `workspace` to `<app_service_principal>`
+    grant use schema on schema `workspace`.`poc` to `<app_service_principal>`
+    grant select on schema `workspace`.`poc` to `<app_service_principal>`
+    deploying
+    deployment 01f1eeec2dd71166bcb05a567d8df199: SUCCEEDED App started successfully
+    DEPLOYED https://app-service-desk-<workspace_id>.aws.databricksapps.com

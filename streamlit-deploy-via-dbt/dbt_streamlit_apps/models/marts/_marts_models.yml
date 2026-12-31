@@ -1,0 +1,42 @@
+version: 2
+
+models:
+  - name: fct_ticket
+    description: One row per ticket, with milestones, SLA clock minutes and SLA outcomes.
+    columns:
+      - name: ticket_id
+        data_tests: [unique, not_null]
+      - name: response_minutes
+        data_tests: [not_null]
+      - name: resolution_minutes
+        data_tests: [not_null]
+      - name: current_status
+        data_tests:
+          - accepted_values: {arguments: {values: ['new', 'open', 'pending_customer', 'resolved', 'closed']}}
+  - name: dim_date
+    columns:
+      - name: calendar_date
+        data_tests: [unique, not_null]
+  - name: dim_customer
+    columns:
+      - name: customer_id
+        data_tests: [unique, not_null]
+  - name: dim_agent
+    columns:
+      - name: agent_id
+        data_tests: [unique, not_null]
+  - name: mart_sla_daily
+    description: SLA counts by day raised, priority and customer segment.
+  - name: mart_backlog_daily
+    description: Raised, resolved and open-at-end-of-day ticket counts by day and priority.
+  - name: mart_agent_monthly
+    description: Resolution work by agent and month.
+  - name: mart_ticket_location_monthly
+    description: Tickets by H3 cell (resolutions 8, 9 and 10), month raised, priority and customer segment. Feeds the app's map.
+    columns:
+      - name: h3_resolution
+        data_tests:
+          - not_null
+          - accepted_values: {arguments: {values: [8, 9, 10], quote: false}}
+      - name: h3_index
+        data_tests: [not_null]

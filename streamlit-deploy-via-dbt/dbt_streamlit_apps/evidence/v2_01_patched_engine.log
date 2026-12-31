@@ -1,0 +1,172 @@
+﻿dbt-oss 2.0.11
+##### duckdb: build #####
+   dbt-oss 2.0.11 (5e2fc6c 2026-12-01 15:21:06)
+   Loading profiles.yml
+     Using 4 threads (target: duckdb)
+ Succeeded seed  main.raw_sla_policies (table) [2 of 67 in 0.07s, 4 rows]
+ Succeeded seed  main.raw_customers (table) [3 of 67 in 0.07s, 120 rows]
+ Succeeded seed  main.raw_csat_responses (table) [4 of 67 in 0.08s, 3921 rows]
+ Succeeded seed  main.raw_tickets (table) [1 of 67 in 0.12s, 13456 rows]
+ Succeeded seed  main.raw_public_holidays (table) [6 of 67 in 0.12s, 14 rows]
+ Succeeded seed  main.raw_agents (table) [7 of 67 in 0.11s, 32 rows]
+ Succeeded model main.stg_customers (view) [9 of 67 in 0.11s]
+ Succeeded model main.stg_sla_policies (view) [8 of 67 in 0.11s]
+ Succeeded model main.stg_csat_responses (view) [10 of 67 in 0.10s]
+ Succeeded model main.stg_tickets (view) [11 of 67 in 0.10s]
+ Succeeded model main.stg_public_holidays (view) [12 of 67 in 0.10s]
+ Succeeded model main.stg_agents (view) [13 of 67 in 0.10s]
+    Passed test  unique_stg_customers_customer_id [16 of 67 in 0.06s]
+    Passed test  not_null_stg_customers_customer_id [15 of 67 in 0.06s]
+    Passed test  not_null_stg_sla_policies_priority [18 of 67 in 0.06s]
+    Passed test  accepted_values_stg_customers_segment__Enterprise__Business__Starter [17 of 67 in 0.06s]
+    Passed test  unique_stg_sla_policies_priority [19 of 67 in 0.07s]
+    Passed test  accepted_values_stg_sla_policies_sla_clock__24x7__business_hours [20 of 67 in 0.07s]
+    Passed test  not_null_stg_csat_responses_ticket_id [21 of 67 in 0.08s]
+    Passed test  accepted_values_stg_csat_responses_csat_score__False__1__2__3__4__5 [22 of 67 in 0.08s]
+    Passed test  unique_stg_csat_responses_ticket_id [23 of 67 in 0.08s]
+    Passed test  relationships_stg_tickets_customer_id__customer_id__ref_stg_customers_ [24 of 67 in 0.06s]
+    Passed test  unique_stg_tickets_ticket_id [25 of 67 in 0.07s]
+    Passed test  accepted_values_stg_tickets_priority__P1__P2__P3__P4 [27 of 67 in 0.07s]
+    Passed test  relationships_stg_tickets_priority__priority__ref_stg_sla_policies_ [26 of 67 in 0.08s]
+    Passed test  accepted_values_stg_tickets_channel__portal__email__chat__phone [28 of 67 in 0.08s]
+    Passed test  not_null_stg_tickets_ticket_id [29 of 67 in 0.09s]
+    Passed test  not_null_stg_tickets_customer_id [30 of 67 in 0.09s]
+    Passed test  not_null_stg_public_holidays_holiday_date [31 of 67 in 0.08s]
+    Passed test  unique_stg_public_holidays_holiday_date [33 of 67 in 0.09s]
+    Passed test  not_null_stg_agents_agent_id [34 of 67 in 0.10s]
+ Succeeded seed  main.raw_ticket_events (table) [5 of 67 in 0.34s, 78216 rows]
+    Passed test  unique_stg_agents_agent_id [35 of 67 in 0.11s]
+ Succeeded model main.dim_customer (table) [14 of 67 in 0.11s, 120 rows]
+    Passed test  not_null_dim_customer_customer_id [38 of 67 in 0.03s]
+ Succeeded model main.int_calendar_days (view) [32 of 67 in 0.10s]
+    Passed test  unique_dim_customer_customer_id [39 of 67 in 0.04s]
+ Succeeded model main.stg_ticket_events (view) [37 of 67 in 0.05s]
+ Succeeded model main.dim_agent (table) [36 of 67 in 0.08s, 32 rows]
+    Passed test  not_null_stg_ticket_events_ticket_id [44 of 67 in 0.02s]
+ Succeeded model main.dim_date (table) [40 of 67 in 0.04s, 549 rows]
+    Passed test  not_null_stg_ticket_events_event_id [45 of 67 in 0.05s]
+    Passed test  relationships_stg_ticket_events_agent_id__agent_id__ref_stg_agents_ [43 of 67 in 0.06s]
+    Passed test  assert_one_created_event_per_ticket [42 of 67 in 0.06s]
+    Passed test  accepted_values_stg_ticket_events_event_type__created__assigned__responded__status_changed [46 of 67 in 0.06s]
+    Passed test  relationships_stg_ticket_events_ticket_id__ticket_id__ref_stg_tickets_ [47 of 67 in 0.07s]
+    Passed test  unique_dim_agent_agent_id [50 of 67 in 0.07s]
+    Passed test  not_null_dim_agent_agent_id [51 of 67 in 0.07s]
+    Passed test  unique_stg_ticket_events_event_id [48 of 67 in 0.09s]
+    Passed test  unique_dim_date_calendar_date [52 of 67 in 0.06s]
+    Passed test  not_null_dim_date_calendar_date [53 of 67 in 0.06s]
+    Passed test  accepted_values_stg_ticket_events_new_status__new__open__pending_customer__resolved__closed [49 of 67 in 0.09s]
+ Succeeded model main.int_ticket_status_intervals (view) [41 of 67 in 0.03s]
+ Succeeded model main.int_ticket_milestones (view) [55 of 67 in 0.04s]
+ Succeeded model main.int_ticket_clock_minutes (view) [54 of 67 in 0.05s]
+    Passed test  assert_clock_minutes_not_negative [56 of 67 in 0.09s]
+ Succeeded model main.fct_ticket (table) [57 of 67 in 0.20s, 13456 rows]
+    Passed test  not_null_fct_ticket_resolution_minutes [61 of 67 in 0.01s]
+    Passed test  accepted_values_fct_ticket_current_status__new__open__pending_customer__resolved__closed [58 of 67 in 0.01s]
+    Passed test  not_null_fct_ticket_ticket_id [59 of 67 in 0.01s]
+    Passed test  assert_no_business_minutes_on_holidays [65 of 67 in 0.01s]
+    Passed test  not_null_fct_ticket_response_minutes [62 of 67 in 0.02s]
+    Passed test  unique_fct_ticket_ticket_id [64 of 67 in 0.02s]
+ Succeeded model main.mart_agent_monthly (table) [60 of 67 in 0.05s, 501 rows]
+ Succeeded model main.mart_sla_daily (table) [63 of 67 in 0.06s, 3793 rows]
+ Succeeded model main.mart_backlog_daily (table) [66 of 67 in 0.12s, 2072 rows]
+streamlit: wrote 17170 bytes of app source for app_service_desk (hash 073f2154a27c9391c52e441dd0334007) to "dbt_streamlit_apps"."main"."dbt_streamlit_deploy"
+streamlit: with .streamlit/config.toml, environment.yml, pyproject.toml, requirements.txt from 4 packages
+streamlit: calling deploy routine main.sp_deploy_streamlit(app_service_desk, 073f2154a27c9391c52e441dd0334007, duckdb)
+streamlit: deploy routine returned {'status': 'DEPLOYED', 'message': 'streamlit app app_service_desk created or replaced from hash 073f2154a27c9391c52e441dd0334007', 'app_url': 'duckdb://streamlit/duckdb/app_service_desk'}
+ Succeeded model main.app_service_desk (streamlit) [67 of 67 in 0.07s, 1 row]
+
+==================== Execution Summary =====================
+Finished 'build' successfully for target 'duckdb' [3.6s]
+Processed: 19 models | 41 tests | 7 seeds
+Summary: 67 total | 67 success
+exit=0
+##### duckdb: build again #####
+   dbt-oss 2.0.11 (5e2fc6c 2026-12-01 15:21:06)
+   Loading profiles.yml
+     Using 4 threads (target: duckdb)
+streamlit: app_service_desk source unchanged (073f2154a27c9391c52e441dd0334007), skipping deploy. Set meta.force_deploy to override.
+ Succeeded model main.app_service_desk (streamlit) [1 of 1 in 0.03s]
+
+==================== Execution Summary =====================
+Finished 'build' successfully for target 'duckdb' [1.9s]
+Processed: 1 model
+Summary: 1 total | 1 success
+exit=0
+##### snowflake: build #####
+   dbt-oss 2.0.11 (5e2fc6c 2026-12-01 15:21:06)
+   Loading profiles.yml
+     Using 4 threads (target: snowflake)
+ Succeeded seed  DEV_NICKP.raw_customers (table) [3 of 67 in 1.23s, 120 rows]
+ Succeeded seed  DEV_NICKP.raw_sla_policies (table) [2 of 67 in 1.31s, 4 rows]
+ Succeeded seed  DEV_NICKP.raw_csat_responses (table) [4 of 67 in 1.72s, 3921 rows]
+ Succeeded seed  DEV_NICKP.raw_public_holidays (table) [6 of 67 in 0.77s, 14 rows]
+ Succeeded model DEV_NICKP.stg_customers (view) [8 of 67 in 0.32s]
+ Succeeded seed  DEV_NICKP.raw_agents (table) [7 of 67 in 0.76s, 32 rows]
+ Succeeded model DEV_NICKP.stg_sla_policies (view) [9 of 67 in 0.33s]
+ Succeeded model DEV_NICKP.stg_csat_responses (view) [10 of 67 in 0.35s]
+ Succeeded model DEV_NICKP.stg_public_holidays (view) [11 of 67 in 0.30s]
+    Passed test  accepted_values_stg_customers_segment__Enterprise__Business__Starter [12 of 67 in 0.30s]
+    Passed test  not_null_stg_customers_customer_id [14 of 67 in 0.41s]
+    Passed test  unique_stg_customers_customer_id [15 of 67 in 0.28s]
+    Passed test  unique_stg_sla_policies_priority [17 of 67 in 0.33s]
+ Succeeded model DEV_NICKP.stg_agents (view) [16 of 67 in 0.36s]
+    Passed test  not_null_stg_sla_policies_priority [18 of 67 in 0.23s]
+    Passed test  accepted_values_stg_sla_policies_sla_clock__24x7__business_hours [19 of 67 in 0.33s]
+    Passed test  not_null_stg_csat_responses_ticket_id [20 of 67 in 0.30s]
+    Passed test  accepted_values_stg_csat_responses_csat_score__False__1__2__3__4__5 [21 of 67 in 0.23s]
+    Passed test  unique_stg_csat_responses_ticket_id [22 of 67 in 0.25s]
+    Passed test  unique_stg_public_holidays_holiday_date [23 of 67 in 0.33s]
+    Passed test  not_null_stg_public_holidays_holiday_date [24 of 67 in 0.32s]
+ Succeeded model DEV_NICKP.dim_customer (table) [13 of 67 in 0.70s]
+    Passed test  not_null_stg_agents_agent_id [26 of 67 in 0.30s]
+    Passed test  unique_stg_agents_agent_id [27 of 67 in 0.28s]
+ Succeeded model DEV_NICKP.int_calendar_days (view) [25 of 67 in 0.46s]
+    Passed test  not_null_dim_customer_customer_id [29 of 67 in 0.57s]
+    Passed test  unique_dim_customer_customer_id [30 of 67 in 0.31s]
+ Succeeded model DEV_NICKP.dim_agent (table) [28 of 67 in 1.18s]
+    Passed test  unique_dim_agent_agent_id [32 of 67 in 0.27s]
+    Passed test  not_null_dim_agent_agent_id [33 of 67 in 0.26s]
+ Succeeded model DEV_NICKP.dim_date (table) [31 of 67 in 1.23s]
+    Passed test  unique_dim_date_calendar_date [34 of 67 in 0.21s]
+    Passed test  not_null_dim_date_calendar_date [35 of 67 in 0.33s]
+ Succeeded seed  DEV_NICKP.raw_tickets (table) [1 of 67 in 8.36s, 13456 rows]
+ Succeeded model DEV_NICKP.stg_tickets (view) [36 of 67 in 0.36s]
+    Passed test  unique_stg_tickets_ticket_id [38 of 67 in 0.23s]
+    Passed test  relationships_stg_tickets_customer_id__customer_id__ref_stg_customers_ [37 of 67 in 0.31s]
+    Passed test  relationships_stg_tickets_priority__priority__ref_stg_sla_policies_ [39 of 67 in 0.33s]
+    Passed test  not_null_stg_tickets_customer_id [41 of 67 in 0.33s]
+    Passed test  not_null_stg_tickets_ticket_id [40 of 67 in 0.23s]
+    Passed test  accepted_values_stg_tickets_priority__P1__P2__P3__P4 [43 of 67 in 0.20s]
+    Passed test  accepted_values_stg_tickets_channel__portal__email__chat__phone [42 of 67 in 0.93s]
+ Succeeded seed  DEV_NICKP.raw_ticket_events (table) [5 of 67 in 41.91s, 78216 rows]
+ Succeeded model DEV_NICKP.stg_ticket_events (view) [44 of 67 in 0.29s]
+    Passed test  accepted_values_stg_ticket_events_new_status__new__open__pending_customer__resolved__closed [45 of 67 in 0.25s]
+    Passed test  not_null_stg_ticket_events_event_id [48 of 67 in 0.53s]
+    Passed test  unique_stg_ticket_events_event_id [46 of 67 in 0.64s]
+    Passed test  not_null_stg_ticket_events_ticket_id [49 of 67 in 0.19s]
+    Passed test  assert_one_created_event_per_ticket [51 of 67 in 0.51s]
+    Passed test  relationships_stg_ticket_events_agent_id__agent_id__ref_stg_agents_ [47 of 67 in 0.73s]
+    Passed test  accepted_values_stg_ticket_events_event_type__created__assigned__responded__status_changed [50 of 67 in 0.28s]
+    Passed test  relationships_stg_ticket_events_ticket_id__ticket_id__ref_stg_tickets_ [52 of 67 in 0.39s]
+ Succeeded model DEV_NICKP.int_ticket_status_intervals (view) [53 of 67 in 0.29s]
+ Succeeded model DEV_NICKP.int_ticket_milestones (view) [55 of 67 in 0.36s]
+ Succeeded model DEV_NICKP.int_ticket_clock_minutes (view) [54 of 67 in 0.53s]
+    Passed test  assert_clock_minutes_not_negative [56 of 67 in 3.23s]
+ Succeeded model DEV_NICKP.fct_ticket (table) [57 of 67 in 4.14s]
+    Passed test  not_null_fct_ticket_resolution_minutes [63 of 67 in 0.24s]
+    Passed test  unique_fct_ticket_ticket_id [59 of 67 in 0.24s]
+    Passed test  not_null_fct_ticket_response_minutes [61 of 67 in 0.24s]
+    Passed test  assert_no_business_minutes_on_holidays [62 of 67 in 0.34s]
+    Passed test  not_null_fct_ticket_ticket_id [64 of 67 in 0.16s]
+    Passed test  accepted_values_fct_ticket_current_status__new__open__pending_customer__resolved__closed [65 of 67 in 0.17s]
+ Succeeded model DEV_NICKP.mart_sla_daily (table) [66 of 67 in 0.80s]
+ Succeeded model DEV_NICKP.mart_agent_monthly (table) [60 of 67 in 1.01s]
+ Succeeded model DEV_NICKP.mart_backlog_daily (table) [58 of 67 in 1.25s]
+streamlit: app_service_desk source unchanged (073f2154a27c9391c52e441dd0334007), skipping deploy. Set meta.force_deploy to override.
+ Succeeded model DEV_NICKP.app_service_desk (streamlit) [67 of 67 in 0.18s]
+
+==================== Execution Summary =====================
+Finished 'build' successfully for target 'snowflake' [57.4s]
+Processed: 19 models | 41 tests | 7 seeds
+Summary: 67 total | 67 success
+exit=0

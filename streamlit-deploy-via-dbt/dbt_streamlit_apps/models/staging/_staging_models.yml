@@ -1,0 +1,80 @@
+version: 2
+
+models:
+  - name: stg_tickets
+    description: One row per ticket as raised, with channel and priority normalised.
+    columns:
+      - name: ticket_id
+        data_tests: [unique, not_null]
+      - name: customer_id
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('stg_customers'), field: customer_id}}
+      - name: channel
+        data_tests:
+          - accepted_values: {arguments: {values: ['portal', 'email', 'chat', 'phone']}}
+      - name: priority
+        data_tests:
+          - accepted_values: {arguments: {values: ['P1', 'P2', 'P3', 'P4']}}
+          - relationships: {arguments: {to: ref('stg_sla_policies'), field: priority}}
+  - name: stg_ticket_events
+    description: One row per lifecycle event, duplicates removed.
+    columns:
+      - name: event_id
+        data_tests: [unique, not_null]
+      - name: ticket_id
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('stg_tickets'), field: ticket_id}}
+      - name: event_type
+        data_tests:
+          - accepted_values: {arguments: {values: ['created', 'assigned', 'responded', 'status_changed']}}
+      - name: new_status
+        data_tests:
+          - accepted_values: {arguments: {values: ['new', 'open', 'pending_customer', 'resolved', 'closed']}}
+      - name: agent_id
+        data_tests:
+          - relationships: {arguments: {to: ref('stg_agents'), field: agent_id}}
+  - name: stg_customers
+    columns:
+      - name: customer_id
+        data_tests: [unique, not_null]
+      - name: segment
+        data_tests:
+          - accepted_values: {arguments: {values: ['Enterprise', 'Business', 'Starter']}}
+  - name: stg_agents
+    columns:
+      - name: agent_id
+        data_tests: [unique, not_null]
+  - name: stg_sla_policies
+    columns:
+      - name: priority
+        data_tests: [unique, not_null]
+      - name: sla_clock
+        data_tests:
+          - accepted_values: {arguments: {values: ['24x7', 'business_hours']}}
+  - name: stg_public_holidays
+    columns:
+      - name: holiday_date
+        data_tests: [unique, not_null]
+  - name: stg_csat_responses
+    columns:
+      - name: ticket_id
+        data_tests: [unique, not_null]
+      - name: csat_score
+        data_tests:
+          - accepted_values: {arguments: {values: [1, 2, 3, 4, 5], quote: false}}
+  - name: stg_ticket_locations
+    description: One row per ticket, the synthetic Wellington site it was raised from, with H3 cells at resolutions 8 to 12.
+    columns:
+      - name: ticket_id
+        data_tests:
+          - unique
+          - not_null
+          - relationships: {arguments: {to: ref('stg_tickets'), field: ticket_id}}
+      - name: latitude
+        data_tests: [not_null]
+      - name: longitude
+        data_tests: [not_null]
+      - name: h3_res_8
+        data_tests: [not_null]

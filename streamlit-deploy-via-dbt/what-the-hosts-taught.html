@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What the hosts taught — Agentic Onion</title>
+  <meta name="description" content="Findings from Snowflake, Databricks, BigQuery and Microsoft Fabric, and what changed in the project because of each.">
+  <meta name="author" content="Nick Pinfold">
+  <link rel="canonical" href="https://agenticonion.com/streamlit-deploy-via-dbt/what-the-hosts-taught.html">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="license" href="https://creativecommons.org/licenses/by/4.0/">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "What the hosts taught",
+      "description": "Findings from Snowflake, Databricks, BigQuery and Microsoft Fabric, and what changed in the project because of each.",
+      "author": {
+        "@type": "Person",
+        "name": "Nick Pinfold",
+        "url": "https://agenticonion.com/about.html"
+      },
+      "datePublished": "2026-12-31",
+      "dateModified": "2026-12-31",
+      "mainEntityOfPage": "https://agenticonion.com/streamlit-deploy-via-dbt/what-the-hosts-taught.html",
+      "creativeWorkStatus": "Draft",
+      "copyrightHolder": {
+        "@type": "Person",
+        "name": "Nick Pinfold"
+      },
+      "copyrightYear": 2026,
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "creditText": "Nick Pinfold, Agentic Onion, https://agenticonion.com/",
+      "isAccessibleForFree": true
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://agenticonion.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Sections",
+          "item": "https://agenticonion.com/sections.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Streamlit deploy via dbt Core/Fusion",
+          "item": "https://agenticonion.com/streamlit-deploy-via-dbt/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "What the hosts taught",
+          "item": "https://agenticonion.com/streamlit-deploy-via-dbt/what-the-hosts-taught.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <header><a href="../index.html">Home</a> · <a href="../sections.html">Sections</a> · <a href="../about.html">About</a> · <a href="../licence.html">Licence</a><br>
+  Previous: <a rel="prev" href="five-hosts-one-project.html">Five hosts, one project</a> · Next: <a rel="next" href="test-matrix-and-isolation.html">Test matrix and isolation</a></header>
+  <main>
+    <article>
+      <h1>What the hosts taught</h1>
+<h2 id="snowflake">Snowflake</h2>
+<table>
+<thead>
+<tr>
+<th>Finding</th>
+<th>What changed</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A new app created with no <code>RUNTIME_NAME</code> lands on the container runtime</strong>, on the account's <code>DEFAULT_STREAMLIT_COMPUTE_POOL</code>. That runtime installs from PyPI, so on an account without PyPI egress the app fails at load</td>
+<td>The procedure and the <code>native</code> method now always name the runtime: <code>SYSTEM$WAREHOUSE_RUNTIME</code> for the warehouse runtime. This was probed on a throwaway app first</td>
+<td>EXECUTED, 3 Dec</td>
+</tr>
+<tr>
+<td><strong>The warehouse channel's newest Streamlit is 1.52.2</strong>, so a pin such as <code>streamlit&gt;=1.54.0</code> can never resolve there</td>
+<td><code>app_packages</code> pins <code>streamlit==1.52.2</code></td>
+<td>EXECUTED</td>
+</tr>
+<tr>
+<td><strong>Version ranges are rejected at app load.</strong> <code>pandas&gt;=2.0.0</code> failed with "pandas&gt; does not match this spec". Exact pins load</td>
+<td>The materialisation fails <code>dbt run</code> early if a warehouse-runtime package has a range, naming the package and the fix</td>
+<td>EXECUTED</td>
+</tr>
+<tr>
+<td><strong><code>python=3.11</code> in <code>environment.yml</code> fails at app load</strong>: "Packages not found: python==3.11". <code>python=3.11.*</code> loads; <strong>no python line</strong> loads too, because the runtime default is already 3.11</td>
+<td><code>environment.yml</code> carries no python line; <code>pyproject.toml</code> keeps <code>requires-python = "&gt;=3.11,&lt;3.12"</code></td>
+<td>EXECUTED</td>
+</tr>
+</tbody>
+</table>
+<p>Findings from the first test project (1 December), all kept in the materialisation and the
+procedure that the service desk uses:</p>
+<ul>
+<li><strong>Deploy row type mismatch.</strong> <code>DEPLOYED_AT</code> was declared as one timestamp type and written as
+  another, so the deploy row failed to write. It is now declared <code>timestamp_tz</code>.</li>
+<li><strong>No <code>SYSTEM$GET_STREAMLIT_URL</code>.</strong> That function does not exist, so the procedure builds the
+  URL from <code>SHOW STREAMLITS</code> and the organisation and account names.</li>
+<li><strong>Backslash escapes.</strong> Snowflake reads backslash escapes in string literals, so
+  <code>streamlit__sql_literal</code> doubles backslashes on Snowflake.</li>
+<li><strong>The <code>native</code> method works.</strong> It writes the stage files with <code>COPY INTO</code> from the deploy row,
+  and they came out byte-identical.</li>
+<li><strong><code>LIST</code> sizes are not file sizes.</strong> <code>LIST @stage</code> reports the encrypted, padded size; <code>GET</code>
+  returns the exact bytes.</li>
+<li><strong>Container runtime not opened.</strong> An app was created on the container runtime and its files
+  verified, but never opened: a trial account cannot run container apps or create an external
+  access integration.</li>
+</ul>
+<h2 id="databricks">Databricks</h2>
+<table>
+<thead>
+<tr>
+<th>Finding</th>
+<th>What changed</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Spark string literals.</strong> Spark SQL reads backslash escapes, and <code>''</code> is not an escaped quote: adjacent literals are joined, so <code>'it''s'</code> arrives as <code>its</code></td>
+<td><code>streamlit__sql_literal</code> escapes both quote and backslash with a backslash on Databricks. The stored source came back byte-identical with its 21 quotes; the backslash branch was not exercised, as the source has none</td>
+<td>EXECUTED</td>
+</tr>
+<tr>
+<td><strong>Timestamps arrive UTC-aware</strong> through Arrow; Snowflake and DuckDB return naive ones. The Agents tab failed comparing them</td>
+<td><code>read_table</code> drops the zone on read, keeping the clock time</td>
+<td>EXECUTED</td>
+</tr>
+<tr>
+<td><strong>A Databricks App keeps its preinstalled Streamlit 1.38.0</strong> unless <code>requirements.txt</code> pins a version. 1.38 predates <code>width="stretch"</code>, so tables failed</td>
+<td><code>streamlit==1.52.2</code> pinned, so every host runs the same Streamlit</td>
+<td>EXECUTED</td>
+</tr>
+<tr>
+<td><strong>A bare <code>varchar</code> is not a Delta column type</strong></td>
+<td>RAW seeds are typed <code>string</code>, which all three adapters accept; the deploy table has a Databricks DDL</td>
+<td>EXECUTED</td>
+</tr>
+<tr>
+<td><strong>Git Bash rewrites <code>/sql/1.0/...</code></strong> environment values when starting Windows programs, so the warehouse answered HTTP 404</td>
+<td>Set <code>MSYS2_ENV_CONV_EXCL=DBX_HTTP_PATH</code> in Git Bash. PowerShell does not do this</td>
+<td>EXECUTED</td>
+</tr>
+<tr>
+<td><strong>The Databricks SDK reads the CLI's OAuth token</strong>, so the CLI must be on <code>PATH</code> for the deployer</td>
+<td>Documented in the README</td>
+<td>EXECUTED</td>
+</tr>
+<tr>
+<td><strong>Starting a stopped App re-runs its last deployment</strong>, and a new one is refused until that ends</td>
+<td>The deployer retries every 20 s for up to 15 minutes</td>
+<td>EXECUTED, 7 Dec</td>
+</tr>
+</tbody>
+</table>
+<h2 id="bigquery">BigQuery</h2>
+<table>
+<thead>
+<tr>
+<th>Finding</th>
+<th>What changed</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong><code>dbt.dateadd</code> returns <code>DATETIME</code></strong>, and <code>least</code> against a <code>TIMESTAMP</code> fails</td>
+<td>The result is cast back to <code>timestamp</code> in <code>int_calendar_days</code> and <code>mart_backlog_daily</code>, on every host</td>
+<td>EXECUTED</td>
+</tr>
+<tr>
+<td><strong>No <code>MEDIAN</code> aggregate</strong>; BigQuery's exact median is a window function only</td>
+<td><code>median_over</code> macro: <code>percentile_cont(x, 0.5) over (...)</code> on BigQuery, taken into the aggregate with <code>max()</code>. Identical on DuckDB for all 501 agent-months</td>
+<td>EXECUTED</td>
+</tr>
+<tr>
+<td><strong><code>dayofweek</code> counts Sunday as 1</strong></td>
+<td><code>bigquery__day_of_week_iso</code></td>
+<td>EXECUTED</td>
+</tr>
+<tr>
+<td><strong>String literals</strong> have no <code>''</code> escape and cannot hold a raw newline</td>
+<td><code>streamlit__sql_literal</code> backslash-escapes <code>\</code>, <code>'</code>, newline and carriage return on BigQuery; the stored source came back byte-identical</td>
+<td>EXECUTED</td>
+</tr>
+<tr>
+<td><strong>Table names are case-sensitive</strong>, and project ids contain hyphens</td>
+<td>The app reads lower-case table names and quotes the project id in backticks</td>
+<td>EXECUTED</td>
+</tr>
+<tr>
+<td><strong>A cached result bills 0 bytes, so <code>maximum_bytes_billed</code> never applies to it</strong></td>
+<td>The daily query quota is the real guard; <code>BQ_USE_QUERY_CACHE=false</code> exists to test the cap</td>
+<td>EXECUTED</td>
+</tr>
+<tr>
+<td><strong>A <code>.py</code> model with CRLF endings fails parse</strong> ("No jinja in python model code is allowed")</td>
+<td><code>.gitattributes</code> keeps <code>*.py</code> on LF (<code>7399d6a</code>)</td>
+<td>EXECUTED</td>
+</tr>
+</tbody>
+</table>
+<h2 id="microsoft-fabric">Microsoft Fabric</h2>
+<p>Each construct was probed on the Warehouse before any model changed.</p>
+<table>
+<thead>
+<tr>
+<th>Finding</th>
+<th>What changed</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>No boolean type.</strong> A comparison cannot be a column, a bit column cannot stand alone as a predicate, and there are no <code>true</code>/<code>false</code> literals</td>
+<td><code>macros/booleans.sql</code>: <code>bool_expr</code>, <code>is_true</code>, <code>is_false</code>, <code>bool_literal</code>. Nulls stay null</td>
+<td>EXECUTED</td>
+</tr>
+<tr>
+<td><strong><code>cast(x as timestamp)</code> does not fail:</strong> in T-SQL <code>timestamp</code> is rowversion, so the cast quietly returns bytes</td>
+<td><code>type_ts()</code> gives <code>datetime2(6)</code> on Fabric</td>
+<td>EXECUTED</td>
+</tr>
+<tr>
+<td><strong>No nested <code>WITH</code>.</strong> dbt-fabric's <code>date_spine</code> opens with its own <code>WITH</code>, which T-SQL cannot nest inside a CTE</td>
+<td><code>calendar_spine()</code> gives Fabric a flat 10,000-row numbers subquery</td>
+<td>EXECUTED</td>
+</tr>
+<tr>
+<td><strong>Sunday weeks.</strong> dbt-fabric's <code>date_trunc('week')</code> counts week boundaries with <code>DATEDIFF</code>, which break at Sunday</td>
+<td><code>week_start()</code> gives Monday starts; <code>day_of_week_iso</code> counts from Monday 1900-01-01; no <code>EXTRACT</code> in T-SQL</td>
+<td>EXECUTED</td>
+</tr>
+<tr>
+<td><strong>Works unchanged:</strong> <code>GROUP BY ALL</code>, <code>QUALIFY</code>, <code>\|\|</code>, <code>MEDIAN</code>, <code>GREATEST</code>/<code>LEAST</code></td>
+<td>Nothing: the house style carries over</td>
+<td>EXECUTED</td>
+</tr>
+<tr>
+<td><strong>No <code>string</code> type</strong> for seed columns, and no <code>nvarchar</code></td>
+<td><code>varchar(256)</code> on Fabric only, through a YAML anchor</td>
+<td>EXECUTED</td>
+</tr>
+<tr>
+<td><strong>The deploy table</strong> needs <code>if object_id(...) is null</code> instead of <code>if not exists</code></td>
+<td><code>fabric__streamlit_create_deploy_table</code>, <code>varchar(max)</code>; Fabric <code>varchar</code> is UTF-8</td>
+<td>EXECUTED</td>
+</tr>
+<tr>
+<td><strong>The Fabric App is a snapshot</strong>, and the browser still fetches Pyodide 314.0.3 from jsDelivr and the plotly and pydeck wheels from PyPI (about 50 MB)</td>
+<td>Recorded. Live data through GraphQL and self-hosting the runtime are next</td>
+<td>EXECUTED</td>
+</tr>
+<tr>
+<td><strong>Download buttons</strong> render in stlite but fail to fetch their files</td>
+<td>Recorded</td>
+<td>EXECUTED</td>
+</tr>
+</tbody>
+</table>
+    </article>
+    <nav class="prevnext">Previous: <a rel="prev" href="five-hosts-one-project.html">Five hosts, one project</a> · Next: <a rel="next" href="test-matrix-and-isolation.html">Test matrix and isolation</a></nav>
+  </main>
+  <footer>
+    <p>© Nick Pinfold published 31Dec26. Licensed under <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International (CC BY 4.0)</a>. You may share, reuse and adapt this work, including in AI systems, as long as you credit Nick Pinfold. <a href="../licence.html">Licence details</a>.</p>
+  </footer>
+</body>
+</html>

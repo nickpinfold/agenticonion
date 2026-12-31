@@ -1,0 +1,6 @@
+OK   CREATE SCHEMA IF NOT EXISTS workspace.poc_raw COMMENT 'Landed files and RAW seed
+OK   CREATE SCHEMA IF NOT EXISTS workspace.poc_staging COMMENT 'dbt stg_ models'
+OK   CREATE SCHEMA IF NOT EXISTS workspace.poc COMMENT 'dbt int, mart models and the 
+OK   CREATE VOLUME IF NOT EXISTS workspace.poc_raw.landing COMMENT 'Parquet/CSV lande
+[{'current_catalog': 'workspace', 'dbsql': '2026.46'}]
+['poc', 'poc_raw', 'poc_staging']

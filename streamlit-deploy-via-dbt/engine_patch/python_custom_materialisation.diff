@@ -1,0 +1,253 @@
+diff --git a/crates/dbt-parser/src/resolve/resolve_models.rs b/crates/dbt-parser/src/resolve/resolve_models.rs
+index 93926a5..c443dc8 100644
+--- a/crates/dbt-parser/src/resolve/resolve_models.rs
++++ b/crates/dbt-parser/src/resolve/resolve_models.rs
+@@ -1858,6 +1858,22 @@ fn check_config_get_on_meta_keys(config: &ResolvedModelConfig, path: &Path) {
+     }
+ }
+ 
++/// Whether a Python model may parse with this materialization.
++///
++/// Built-in materializations other than `table` and `incremental` cannot run a
++/// Python model. A custom materialization (`Unknown`) may: whether it supports
++/// Python is declared by its macro's `supported_languages`, which is not
++/// resolvable at parse time, so that check runs where the macro is dispatched
++/// (`materialize_model`), matching dbt Core v1.
++fn python_model_materialization_allowed(mat: &DbtMaterialization) -> bool {
++    matches!(
++        mat,
++        DbtMaterialization::Table
++            | DbtMaterialization::Incremental
++            | DbtMaterialization::Unknown(_)
++    )
++}
++
+ /// Merge Python model config with project config and schema.yml properties
+ ///
+ /// Python models collect config from dbt.config() calls during AST analysis.
+@@ -1949,11 +1965,11 @@ fn merge_python_config(
+     check_config_get_on_meta_keys(&merged_config, &python_asset.path);
+ 
+     let mat = merged_config.materialized.clone();
+-    if mat != DbtMaterialization::Table && mat != DbtMaterialization::Incremental {
++    if !python_model_materialization_allowed(&mat) {
+         let err = fs_err!(
+             code => ErrorCode::InvalidConfig,
+             loc => python_asset.path.to_path_buf(),
+-            "Invalid materialization '{}' for Python model. Only 'table' or 'incremental' are allowed.",
++            "Invalid materialization '{}' for Python model. Built-in materializations other than 'table' or 'incremental' do not support Python; a custom materialization must declare supported_languages=['python'].",
+             mat,
+         );
+         return Err(err);
+@@ -2060,7 +2076,8 @@ fn apply_model_freshness_loaded_at_override(
+ mod tests {
+     use super::{
+         apply_model_freshness_loaded_at_override, parse_ref_from_constraint,
+-        parse_source_from_constraint, validate_database_not_catalog, validate_model_freshness_sla,
++        parse_source_from_constraint, python_model_materialization_allowed,
++        validate_database_not_catalog, validate_model_freshness_sla,
+     };
+     use dbt_adapter_core::AdapterType;
+     use dbt_common::{ErrorCode, FsResult};
+@@ -2089,6 +2106,39 @@ mod tests {
+         validate_model_freshness_sla(freshness, &materialized, Path::new("models/m.sql"))
+     }
+ 
++    #[test]
++    fn python_model_table_and_incremental_still_allowed() {
++        assert!(python_model_materialization_allowed(
++            &DbtMaterialization::Table
++        ));
++        assert!(python_model_materialization_allowed(
++            &DbtMaterialization::Incremental
++        ));
++    }
++
++    #[test]
++    fn python_model_custom_materialization_allowed_at_parse() {
++        let custom = DbtMaterialization::Unknown("streamlit".to_string());
++        assert!(python_model_materialization_allowed(&custom));
++    }
++
++    #[test]
++    fn python_model_other_builtins_still_rejected() {
++        for mat in [
++            DbtMaterialization::View,
++            DbtMaterialization::Seed,
++            DbtMaterialization::Snapshot,
++            DbtMaterialization::Ephemeral,
++            DbtMaterialization::MaterializedView,
++            DbtMaterialization::DynamicTable,
++        ] {
++            assert!(
++                !python_model_materialization_allowed(&mat),
++                "{mat} must remain rejected for Python models"
++            );
++        }
++    }
++
+     #[test]
+     fn ephemeral_model_with_sla_is_rejected() {
+         let err = validate_sla(Some(&sla_freshness()), DbtMaterialization::Ephemeral)
+diff --git a/crates/dbt-parser/src/tests.rs b/crates/dbt-parser/src/tests.rs
+index 6ebb7cd..79e717b 100644
+--- a/crates/dbt-parser/src/tests.rs
++++ b/crates/dbt-parser/src/tests.rs
+@@ -1045,6 +1045,27 @@ mod tests {
+                 }
+             )]
+         );
++
++        // A Python-only custom materialization keeps its declaration through parsing.
++        let python_only = r#"
++        {% materialization streamlit, default, supported_languages=['python'] %}
++
++        {% endmaterialization %}
++    "#;
++
++        let resources = parse_macro_statements(
++            python_only,
++            &PathBuf::from("test.sql"),
++            &["materialization"],
++        )?;
++        match resources.as_slice() {
++            [SqlResource::Materialization(name, adapter, languages, _, _)] => {
++                assert_eq!(name, "materialization_streamlit_default");
++                assert_eq!(adapter, "default");
++                assert_eq!(languages, &Some(vec!["python".to_string()]));
++            }
++            other => panic!("expected one materialization, got {other:?}"),
++        }
+         Ok(())
+     }
+ 
+diff --git a/crates/dbt-schemas/src/materialization_resolver.rs b/crates/dbt-schemas/src/materialization_resolver.rs
+index 5c617b0..95c01da 100644
+--- a/crates/dbt-schemas/src/materialization_resolver.rs
++++ b/crates/dbt-schemas/src/materialization_resolver.rs
+@@ -325,6 +325,25 @@ impl MaterializationResolver {
+             Err(_) => false,
+         }
+     }
++
++    /// Returns the languages declared by the materialization macro that will be
++    /// dispatched for `materialization_name`, defaulting to `["sql"]` when the
++    /// macro declares no `supported_languages` (dbt Core v1 behaviour).
++    ///
++    /// A name that resolves to no macro returns the resolution error.
++    pub fn supported_languages_for(
++        &self,
++        materialization_name: &str,
++        adapter_type: AdapterType,
++    ) -> FsResult<Vec<String>> {
++        let qualified =
++            self.find_materialization_macro_by_name(materialization_name, adapter_type)?;
++        let declared = self
++            .materialization_macros
++            .get(&format!("macro.{qualified}"))
++            .and_then(|m| m.supported_languages.clone());
++        Ok(declared.unwrap_or_else(|| vec!["sql".to_string()]))
++    }
+ }
+ 
+ #[cfg(test)]
+@@ -386,6 +405,71 @@ mod tests {
+         MaterializationResolver::new(&map, root_project_name)
+     }
+ 
++    fn build_macro_with_languages(name: &str, package: &str, langs: &[&str]) -> DbtMacro {
++        let mut m = build_macro(name, package);
++        m.supported_languages = Some(langs.iter().map(|l| l.to_string()).collect());
++        m
++    }
++
++    #[test]
++    fn custom_materialization_declaring_python_supports_python() {
++        let root = "my_root";
++        let resolver = resolver_with(
++            vec![build_macro_with_languages(
++                "materialization_streamlit_default",
++                root,
++                &["python"],
++            )],
++            root,
++        );
++        let langs = resolver
++            .supported_languages_for("streamlit", AdapterType::Snowflake)
++            .expect("should resolve");
++        assert_eq!(langs, vec!["python".to_string()]);
++    }
++
++    #[test]
++    fn custom_materialization_declaring_sql_only_lacks_python() {
++        let root = "my_root";
++        let resolver = resolver_with(
++            vec![build_macro_with_languages(
++                "materialization_streamlit_default",
++                root,
++                &["sql"],
++            )],
++            root,
++        );
++        let langs = resolver
++            .supported_languages_for("streamlit", AdapterType::Snowflake)
++            .expect("should resolve");
++        assert!(!langs.iter().any(|l| l == "python"));
++    }
++
++    #[test]
++    fn undeclared_supported_languages_default_to_sql() {
++        // dbt Core v1 treats a materialization with no supported_languages as SQL-only.
++        let root = "my_root";
++        let resolver = resolver_with(
++            vec![build_macro("materialization_streamlit_default", root)],
++            root,
++        );
++        let langs = resolver
++            .supported_languages_for("streamlit", AdapterType::Snowflake)
++            .expect("should resolve");
++        assert_eq!(langs, vec!["sql".to_string()]);
++    }
++
++    #[test]
++    fn supported_languages_for_unknown_materialization_errors() {
++        let root = "my_root";
++        let resolver = resolver_with(vec![], root);
++        assert!(
++            resolver
++                .supported_languages_for("streamlit", AdapterType::Snowflake)
++                .is_err()
++        );
++    }
++
+     #[test]
+     fn local_plugin_specific_beats_local_default() {
+         // Root project defines both plugin-specific and default for "view"
+diff --git a/crates/dbt-tasks-sa/src/materialize.rs b/crates/dbt-tasks-sa/src/materialize.rs
+index eaff60a..844a03f 100644
+--- a/crates/dbt-tasks-sa/src/materialize.rs
++++ b/crates/dbt-tasks-sa/src/materialize.rs
+@@ -866,6 +866,23 @@ pub fn materialize_model(
+     let macro_name = materialization_resolver
+         .find_materialization_macro_by_name(&materialization.to_string(), adapter_type)?;
+ 
++    // Parsing admits a Python model on a custom materialization; the macro must
++    // declare that it supports Python. Built-ins are validated at parse time, and
++    // SQL models are left exactly as before.
++    if let DbtMaterialization::Unknown(name) = &materialization
++        && model.__common_attr__.language.as_deref() == Some("python")
++    {
++        let supported = materialization_resolver.supported_languages_for(name, adapter_type)?;
++        if !supported.iter().any(|l| l == "python") {
++            return Err(fs_err!(
++                ErrorCode::InvalidConfig,
++                "Materialization \"{}\" only supports languages {:?}; got \"python\"",
++                macro_name,
++                supported,
++            ));
++        }
++    }
++
+     let sql = body_for_materialization(
+         sql,
+         model.__common_attr__.language.as_deref(),

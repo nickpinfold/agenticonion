@@ -1,0 +1,16 @@
+$ dbt-stock --version
+dbt-oss 2.0.11
+$ dbt-patched --version
+dbt-oss 2.0.11
+$ sha256sum
+793c866e1ff01d330be1aa2ef501b24c960938125471cac205c0536644628e63  /root/bin/dbt-stock
+bddaf6bee7aba97afbccd41697bd44ff1f6c0461ec9f6a49a13b537a5727cc98  /root/bin/dbt-patched
+$ git -C dbt-core-rs log --oneline -2
+5e2fc6c Allow Python models to use custom materializations that declare python
+ef88177 feat: export incremental Jinja render traces to Parquet
+$ git -C dbt-core-rs diff --stat ef88177 5e2fc6c
+ crates/dbt-parser/src/resolve/resolve_models.rs    | 56 ++++++++++++++-
+ crates/dbt-parser/src/tests.rs                     | 21 ++++++
+ crates/dbt-schemas/src/materialization_resolver.rs | 84 ++++++++++++++++++++++
+ crates/dbt-tasks-sa/src/materialize.rs             | 17 +++++
+ 4 files changed, 175 insertions(+), 3 deletions(-)

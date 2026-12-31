@@ -1,0 +1,4 @@
+stored  18,798 bytes md5 c83cfcd541961cad37452203d64a5fa2
+on disk 18,798 bytes md5 c83cfcd541961cad37452203d64a5fa2
+byte-identical: True | quotes in source: 21 | backslashes: 0 | status: QUEUED
+schemas: {'raw_agents': 'poc_raw', 'raw_csat_responses': 'poc_raw', 'raw_customers': 'poc_raw', 'raw_public_holidays': 'poc_raw', 'raw_sla_policies': 'poc_raw', 'raw_ticket_events': 'poc_raw', 'raw_tickets': 'poc_raw'}

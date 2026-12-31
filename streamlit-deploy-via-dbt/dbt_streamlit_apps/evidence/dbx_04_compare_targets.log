@@ -1,0 +1,11 @@
+SAME  fct_ticket rows              duckdb=      13,456  databricks=      13,456
+SAME  response minutes, total      duckdb=   5,606,256  databricks=   5,606,256
+SAME  resolution minutes, total    duckdb=  34,400,975  databricks=  34,400,975
+SAME  response SLA met             duckdb=      11,011  databricks=      11,011
+SAME  resolution SLA met           duckdb=      10,668  databricks=      10,668
+SAME  open at extract              duckdb=         177  databricks=         177
+SAME  backlog ticket-days          duckdb=      92,540  databricks=      92,540
+SAME  business days                duckdb=         379  databricks=         379
+SAME  agent-months                 duckdb=         501  databricks=         501
+SAME  sla_daily tickets            duckdb=      13,456  databricks=      13,456
+ALL SAME

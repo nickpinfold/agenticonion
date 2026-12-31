@@ -1,0 +1,64 @@
+# DuckDB, Snowflake, Databricks, BigQuery and Fabric targets. No secrets in this file: Snowflake settings come from environment
+# variables and authentication is key-pair only (see README, "Snowflake").
+dbt_streamlit_apps:
+  target: duckdb
+  outputs:
+    duckdb:
+      type: duckdb
+      path: dbt_streamlit_apps.duckdb
+      schema: main
+      threads: 4
+    snowflake:
+      type: snowflake
+      account: "{{ env_var('SNOWFLAKE_ACCOUNT') }}"
+      user: "{{ env_var('SNOWFLAKE_USER') }}"
+      role: "{{ env_var('SNOWFLAKE_ROLE', 'SYSADMIN') }}"
+      private_key_path: "{{ env_var('SNOWFLAKE_PRIVATE_KEY_PATH') }}"
+      database: "{{ env_var('SNOWFLAKE_DATABASE', 'DBT_STREAMLIT_APPS') }}"
+      warehouse: "{{ env_var('SNOWFLAKE_WAREHOUSE', 'COMPUTE_WH') }}"
+      schema: "{{ env_var('SNOWFLAKE_SCHEMA', 'DEV') }}"
+      threads: 4
+    # Databricks: OAuth in the browser (U2M), no token on disk or in the environment.
+    databricks:
+      type: databricks
+      host: "{{ env_var('DBX_HOST') }}"
+      http_path: "{{ env_var('DBX_HTTP_PATH') }}"
+      catalog: "{{ env_var('DBX_CATALOG', 'workspace') }}"
+      schema: "{{ env_var('DBX_SCHEMA', 'poc') }}"
+      auth_type: oauth
+      threads: 4
+    # Databricks with a personal access token you set yourself in DBX_TOKEN.
+    databricks_token:
+      type: databricks
+      host: "{{ env_var('DBX_HOST') }}"
+      http_path: "{{ env_var('DBX_HTTP_PATH') }}"
+      catalog: "{{ env_var('DBX_CATALOG', 'workspace') }}"
+      schema: "{{ env_var('DBX_SCHEMA', 'poc') }}"
+      token: "{{ env_var('DBX_TOKEN') }}"
+      threads: 4
+    # BigQuery: your own Google login through Application Default Credentials
+    # (gcloud auth application-default login); no key file. Every job carries a
+    # 1 GB byte cap. Seeds land in dataset raw, staging in dp_staging, the rest in dp.
+    bigquery:
+      type: bigquery
+      method: oauth
+      project: "{{ env_var('PROJECT_ID') }}"
+      dataset: dp
+      location: US
+      threads: 4
+      priority: interactive
+      maximum_bytes_billed: 1000000000
+      job_execution_timeout_seconds: 300
+    # Microsoft Fabric Warehouse: your own Entra sign-in through the Azure CLI
+    # (az login --tenant <tenant> --allow-no-subscriptions); no secret, no service
+    # principal. The SQL endpoint comes from FABRIC_SQL_ENDPOINT so it stays out of
+    # the repository. threads 2: an F2 capacity has 2 capacity units.
+    fabric:
+      type: fabric
+      driver: "ODBC Driver 18 for SQL Server"
+      server: "{{ env_var('FABRIC_SQL_ENDPOINT') }}"
+      port: 1433
+      database: "{{ env_var('FABRIC_WAREHOUSE', 'poc_wh') }}"
+      schema: dp
+      authentication: CLI
+      threads: 2

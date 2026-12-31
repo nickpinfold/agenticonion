@@ -1,0 +1,15 @@
+12:{% materialization streamlit, default, supported_languages=['sql'] %}
+$ dbt-patched run -s app_service_desk
+   dbt-oss 2.0.11 (5e2fc6c 2026-12-01 15:21:06)
+   Loading profiles.yml
+     Using 4 threads (target: duckdb)
+    Failed model main.app_service_desk (streamlit) [1 of 1 in 0.01s]
+
+=================== Errors and Warnings ====================
+[error] [InvalidConfig (dbt1005)]: Materialization "dbt_streamlit_apps.materialization_streamlit_default" only supports languages ["sql"]; got "python"
+
+==================== Execution Summary =====================
+Finished 'run' with 1 error for target 'duckdb' [1.7s]
+Processed: 1 model
+Summary: 1 total | 1 error
+exit=1

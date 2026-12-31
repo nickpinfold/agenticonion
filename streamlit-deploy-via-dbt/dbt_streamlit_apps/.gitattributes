@@ -1,0 +1,5 @@
+# Shell scripts run in WSL bash, which cannot read CRLF line endings.
+*.sh text eol=lf
+
+# dbt python models fail to parse with CRLF ("No jinja in python model code is allowed").
+*.py text eol=lf

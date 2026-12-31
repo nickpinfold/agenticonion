@@ -1,0 +1,10 @@
+$ dbt-patched ls -s state:modified --state ../sd_v2_state --resource-type model
+   dbt-oss 2.0.11 (5e2fc6c 2026-12-01 15:21:06)
+   Loading profiles.yml
+     Using 4 threads (target: duckdb)
+=======================Selected nodes=======================
+dbt_streamlit_apps.apps.app_service_desk
+
+==================== Execution Summary =====================
+Finished 'list' successfully for target 'duckdb' [1.0s]
+exit=0

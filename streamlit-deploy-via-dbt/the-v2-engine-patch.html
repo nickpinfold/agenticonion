@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The dbt v2 engine patch — Agentic Onion</title>
+  <meta name="description" content="The v2 engine, the Fusion lineage, rejects the app at parse with a fixed allowlist. The patch is about 54 lines of production code across three files.">
+  <meta name="author" content="Nick Pinfold">
+  <link rel="canonical" href="https://agenticonion.com/streamlit-deploy-via-dbt/the-v2-engine-patch.html">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="license" href="https://creativecommons.org/licenses/by/4.0/">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "The dbt v2 engine patch",
+      "description": "The v2 engine, the Fusion lineage, rejects the app at parse with a fixed allowlist. The patch is about 54 lines of production code across three files.",
+      "author": {
+        "@type": "Person",
+        "name": "Nick Pinfold",
+        "url": "https://agenticonion.com/about.html"
+      },
+      "datePublished": "2026-12-31",
+      "dateModified": "2026-12-31",
+      "mainEntityOfPage": "https://agenticonion.com/streamlit-deploy-via-dbt/the-v2-engine-patch.html",
+      "creativeWorkStatus": "Draft",
+      "copyrightHolder": {
+        "@type": "Person",
+        "name": "Nick Pinfold"
+      },
+      "copyrightYear": 2026,
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "creditText": "Nick Pinfold, Agentic Onion, https://agenticonion.com/",
+      "isAccessibleForFree": true
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://agenticonion.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Sections",
+          "item": "https://agenticonion.com/sections.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Streamlit deploy via dbt Core/Fusion",
+          "item": "https://agenticonion.com/streamlit-deploy-via-dbt/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "The dbt v2 engine patch",
+          "item": "https://agenticonion.com/streamlit-deploy-via-dbt/the-v2-engine-patch.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <header><a href="../index.html">Home</a> · <a href="../sections.html">Sections</a> · <a href="../about.html">About</a> · <a href="../licence.html">Licence</a><br>
+  Previous: <a rel="prev" href="proof-on-dbt-core.html">Proof on stock dbt Core 1.12.7: no engine change</a> · Next: <a rel="next" href="five-hosts-one-project.html">Five hosts, one project</a></header>
+  <main>
+    <article>
+      <h1>The dbt v2 engine patch</h1>
+<h2 id="licensing-is-fusion-locked-out">Licensing: is Fusion locked out?</h2>
+<p><strong>REASONED, from the repository itself.</strong></p>
+<p>No. There is also no need to choose between "Fusion" and "Core", because they are the same
+repository:</p>
+<ul>
+<li><code>dbt-labs/dbt-fusion</code> was archived. The Rust engine now lives in <strong><code>dbt-labs/dbt-core</code></strong>.</li>
+<li>That repository carries <strong>both</strong> lineages: Python branches <code>1.9.latest</code> to <code>1.13.latest</code>, and
+  the Rust v2 engine on <code>main</code> and <code>2.0.latest</code>. EXECUTED via <code>git ls-remote</code>.</li>
+<li>Its <code>LICENSE</code> is <strong>Apache 2.0</strong>, covering the Rust engine crates.</li>
+</ul>
+<p>A build from this source can lawfully be forked. Fusion's proprietary additions are not in the
+repository; they live in a private repo. So a fork build is dbt Core v2, not the Fusion binary,
+and anything Fusion-only is absent from it.</p>
+<h2 id="the-patch">The patch</h2>
+<p><strong>EXECUTED.</strong> The patch was written, built and tested on 1 December 2026, in WSL2 Ubuntu 24.04
+(the reason for WSL is below). The end-to-end runs were repeated on the service
+desk on 4 December. Evidence: the <code>v2_*.log</code> files in the
+<a href="https://github.com/nickpinfold/agenticonion/tree/main/streamlit-deploy-via-dbt/engine_patch/evidence">engine evidence folder</a>.</p>
+<h2 id="facts">Facts</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Value</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Repository</td>
+<td><code>dbt-labs/dbt-core</code>, <code>main</code></td>
+<td>EXECUTED</td>
+</tr>
+<tr>
+<td>Upstream commit</td>
+<td><code>ef88177667f151d3085184d8c25b4e797f0f7030</code> (30 Nov 2026, "feat: export incremental Jinja render traces to Parquet")</td>
+<td>EXECUTED</td>
+</tr>
+<tr>
+<td>Workspace version</td>
+<td><code>2.0.11</code></td>
+<td>EXECUTED</td>
+</tr>
+<tr>
+<td>Branch</td>
+<td><code>nickp.2026.11.30.2038.dbt_python_app_materialisation</code></td>
+<td>EXECUTED</td>
+</tr>
+<tr>
+<td>Local commit</td>
+<td><code>5e2fc6c7434d9e0d8116baf7541fe319b05c3d9f</code>, not pushed</td>
+<td>EXECUTED</td>
+</tr>
+<tr>
+<td>Diff</td>
+<td>4 files, 175 insertions, 3 deletions, tests included (<code>v2_01_versions.log</code>)</td>
+<td>EXECUTED, 4 Dec</td>
+</tr>
+<tr>
+<td>Build host</td>
+<td>WSL2 Ubuntu 24.04.5, 16 cores, 31 GB RAM; gcc 13.3, protoc 3.21.12, cmake 3.28</td>
+<td>EXECUTED</td>
+</tr>
+<tr>
+<td>Toolchain</td>
+<td><code>rustc 1.96.1</code>, from the repository's <code>rust-toolchain.toml</code></td>
+<td>EXECUTED</td>
+</tr>
+<tr>
+<td>Unmodified build</td>
+<td><code>cargo build -p dbt-sa-cli</code>: 7 min 24 s, 12 GB <code>target/</code></td>
+<td>EXECUTED</td>
+</tr>
+<tr>
+<td>Patched build</td>
+<td>Incremental: 28.7 s, 20 GB <code>target/</code></td>
+<td>EXECUTED</td>
+</tr>
+<tr>
+<td>Binaries</td>
+<td><code>dbt-stock</code> and <code>dbt-patched</code>. Both report <code>dbt-oss 2.0.11</code>. Their sha256 values differ, and the run banner shows <code>(ef88177 …)</code> against <code>(5e2fc6c …)</code></td>
+<td>EXECUTED, 4 Dec</td>
+</tr>
+</tbody>
+</table>
+<h2 id="where-the-block-is-and-why-it-cannot-simply-consult-the-macro">Where the block is, and why it cannot simply consult the macro</h2>
+<p>The guard was ten lines at the end of <code>merge_python_config</code> in
+<code>crates/dbt-parser/src/resolve/resolve_models.rs</code>. It is a plain allowlist: anything other than
+<code>Table</code> or <code>Incremental</code> fails with dbt1005, before any macro is looked at.</p>
+<p>It cannot consult the macro there. <code>merge_python_config</code> receives no macro registry, so the
+materialisation macro cannot be resolved at that point. The check has to move to where the macro
+is dispatched.</p>
+<p>Three things in the source make the move cheap:</p>
+<ul>
+<li><code>DbtMaterialization::Unknown(String)</code> already exists with <code>#[serde(untagged)]</code>
+  (<code>crates/dbt-schemas/src/schemas/common.rs:404-430</code>), so a custom name already deserialises.</li>
+<li><code>supported_languages</code> is already parsed off every materialisation macro and stored on
+  <code>DbtMacro</code> (<code>crates/dbt-jinja/minijinja/src/compiler/parser.rs:1697-1717</code>,
+  <code>crates/dbt-schemas/src/schemas/macros.rs:69</code>). It is just never enforced.</li>
+<li>The run path is already language-agnostic. <code>materialize_model</code> resolves the macro by name for a
+  python node exactly as for SQL, and hands the python body over verbatim. This was reasoned from
+  source, then <strong>confirmed by execution</strong>: the patched engine ran the Jinja materialisation for
+  the service desk app.</li>
+</ul>
+<h2 id="design-parse-admits-run-checks">Design: parse admits, run checks</h2>
+<table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Change</th>
+<th>Existing projects</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Parse (<code>merge_python_config</code>)</td>
+<td>Admit <code>Unknown(_)</code> (custom) alongside <code>Table</code> and <code>Incremental</code>. Every other built-in still fails, with a message that says why</td>
+<td>Unchanged</td>
+</tr>
+<tr>
+<td>Run (<code>materialize_model</code>)</td>
+<td>For a <strong>python</strong> node on a <strong>custom</strong> materialisation only, require the dispatched macro to declare <code>python</code>. No declaration means SQL-only, as in dbt 1.x</td>
+<td>Unchanged</td>
+</tr>
+<tr>
+<td>Resolver</td>
+<td>New <code>MaterializationResolver::supported_languages_for</code></td>
+<td>Additive</td>
+</tr>
+</tbody>
+</table>
+<p>Two deliberate limits keep existing behaviour identical:</p>
+<ol>
+<li><strong>The run check covers custom materialisations only.</strong> Full v1 parity would also check
+   <code>table</code> and <code>incremental</code>. Every bundled <code>table</code> and <code>incremental</code> already declares
+   <code>['sql','python']</code> (EXECUTED, <code>grep</code> of <code>crates/dbt-loader/src/dbt_macro_assets</code>). But a
+   user's own <code>table</code> override with no declaration would start failing for python models. That
+   is upstream's call, not a fork's.</li>
+<li><strong>SQL models are not checked.</strong> So the patch can only turn a dbt1005 into a success or a
+   clearer error, never break a working project.</li>
+</ol>
+<h2 id="the-engine-diff">The engine diff</h2>
+<p>Production code is about 54 lines across three files; the rest is tests. The full patch,
+including tests, is in
+<a href="https://github.com/nickpinfold/agenticonion/blob/main/streamlit-deploy-via-dbt/engine_patch/python_custom_materialisation.diff"><code>engine_patch/python_custom_materialisation.diff</code></a>.</p>
+<pre><code class="language-diff">--- a/crates/dbt-parser/src/resolve/resolve_models.rs
++++ b/crates/dbt-parser/src/resolve/resolve_models.rs
+@@ -1858,6 +1858,22 @@ fn check_config_get_on_meta_keys(config: &amp;ResolvedModelConfig, path: &amp;Path) {
++/// Whether a Python model may parse with this materialization.
++///
++/// Built-in materializations other than `table` and `incremental` cannot run a
++/// Python model. A custom materialization (`Unknown`) may: whether it supports
++/// Python is declared by its macro's `supported_languages`, which is not
++/// resolvable at parse time, so that check runs where the macro is dispatched
++/// (`materialize_model`), matching dbt Core v1.
++fn python_model_materialization_allowed(mat: &amp;DbtMaterialization) -&gt; bool {
++    matches!(
++        mat,
++        DbtMaterialization::Table
++            | DbtMaterialization::Incremental
++            | DbtMaterialization::Unknown(_)
++    )
++}
++
+@@ -1949,11 +1965,11 @@ fn merge_python_config(
+     let mat = merged_config.materialized.clone();
+-    if mat != DbtMaterialization::Table &amp;&amp; mat != DbtMaterialization::Incremental {
++    if !python_model_materialization_allowed(&amp;mat) {
+         let err = fs_err!(
+             code =&gt; ErrorCode::InvalidConfig,
+             loc =&gt; python_asset.path.to_path_buf(),
+-            &quot;Invalid materialization '{}' for Python model. Only 'table' or 'incremental' are allowed.&quot;,
++            &quot;Invalid materialization '{}' for Python model. Built-in materializations other than 'table' or 'incremental' do not support Python; a custom materialization must declare supported_languages=['python'].&quot;,
+             mat,
+         );
+
+--- a/crates/dbt-schemas/src/materialization_resolver.rs
++++ b/crates/dbt-schemas/src/materialization_resolver.rs
+@@ -325,6 +325,25 @@ impl MaterializationResolver {
++
++    /// Returns the languages declared by the materialization macro that will be
++    /// dispatched for `materialization_name`, defaulting to `[&quot;sql&quot;]` when the
++    /// macro declares no `supported_languages` (dbt Core v1 behaviour).
++    ///
++    /// A name that resolves to no macro returns the resolution error.
++    pub fn supported_languages_for(
++        &amp;self,
++        materialization_name: &amp;str,
++        adapter_type: AdapterType,
++    ) -&gt; FsResult&lt;Vec&lt;String&gt;&gt; {
++        let qualified =
++            self.find_materialization_macro_by_name(materialization_name, adapter_type)?;
++        let declared = self
++            .materialization_macros
++            .get(&amp;format!(&quot;macro.{qualified}&quot;))
++            .and_then(|m| m.supported_languages.clone());
++        Ok(declared.unwrap_or_else(|| vec![&quot;sql&quot;.to_string()]))
++    }
+
+--- a/crates/dbt-tasks-sa/src/materialize.rs
++++ b/crates/dbt-tasks-sa/src/materialize.rs
+@@ -866,6 +866,23 @@ pub fn materialize_model(
+     let macro_name = materialization_resolver
+         .find_materialization_macro_by_name(&amp;materialization.to_string(), adapter_type)?;
+
++    // Parsing admits a Python model on a custom materialization; the macro must
++    // declare that it supports Python. Built-ins are validated at parse time, and
++    // SQL models are left exactly as before.
++    if let DbtMaterialization::Unknown(name) = &amp;materialization
++        &amp;&amp; model.__common_attr__.language.as_deref() == Some(&quot;python&quot;)
++    {
++        let supported = materialization_resolver.supported_languages_for(name, adapter_type)?;
++        if !supported.iter().any(|l| l == &quot;python&quot;) {
++            return Err(fs_err!(
++                ErrorCode::InvalidConfig,
++                &quot;Materialization \&quot;{}\&quot; only supports languages {:?}; got \&quot;python\&quot;&quot;,
++                macro_name,
++                supported,
++            ));
++        }
++    }
+</code></pre>
+<p>The repository's <code>AGENTS.md</code> conventions are kept:</p>
+<ul>
+<li>no new imports;</li>
+<li><code>ErrorCode::InvalidConfig</code>, the code the original guard used;</li>
+<li>no print or tracing macros;</li>
+<li><code>LICENSE</code> and notices untouched;</li>
+<li>no <code>changie</code> entry, which belongs to an upstream PR.</li>
+</ul>
+<h2 id="tests">Tests</h2>
+<table>
+<thead>
+<tr>
+<th>Crate / file</th>
+<th>Test</th>
+<th>Asserts</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>dbt-parser</code> <code>resolve_models.rs</code></td>
+<td><code>python_model_table_and_incremental_still_allowed</code></td>
+<td><code>table</code>, <code>incremental</code> unchanged</td>
+</tr>
+<tr>
+<td></td>
+<td><code>python_model_custom_materialization_allowed_at_parse</code></td>
+<td><code>Unknown("streamlit")</code> admitted</td>
+</tr>
+<tr>
+<td></td>
+<td><code>python_model_other_builtins_still_rejected</code></td>
+<td>view, seed, snapshot, ephemeral, materialized_view, dynamic_table still rejected</td>
+</tr>
+<tr>
+<td><code>dbt-parser</code> <code>tests.rs</code></td>
+<td>extends <code>test_parse_materialization_macro</code></td>
+<td>a python-only declaration keeps <code>Some(["python"])</code> through macro parsing</td>
+</tr>
+<tr>
+<td><code>dbt-schemas</code> <code>materialization_resolver.rs</code></td>
+<td><code>custom_materialization_declaring_python_supports_python</code></td>
+<td>returns <code>["python"]</code></td>
+</tr>
+<tr>
+<td></td>
+<td><code>custom_materialization_declaring_sql_only_lacks_python</code></td>
+<td>no <code>python</code></td>
+</tr>
+<tr>
+<td></td>
+<td><code>undeclared_supported_languages_default_to_sql</code></td>
+<td>returns <code>["sql"]</code>, the v1 rule</td>
+</tr>
+<tr>
+<td></td>
+<td><code>supported_languages_for_unknown_materialization_errors</code></td>
+<td>an unresolvable name is an error</td>
+</tr>
+</tbody>
+</table>
+<p>Results, using <code>cargo nextest run</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Tree</th>
+<th>Packages</th>
+<th>Run</th>
+<th>Passed</th>
+<th>Failed</th>
+<th>Skipped</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Unmodified <code>ef88177</code></td>
+<td><code>dbt-parser</code>, <code>dbt-schemas</code></td>
+<td>1,287</td>
+<td>1,287</td>
+<td>0</td>
+<td>7</td>
+<td>1 Dec</td>
+</tr>
+<tr>
+<td>Patched <code>5e2fc6c</code></td>
+<td><code>dbt-parser</code>, <code>dbt-schemas</code></td>
+<td>1,294</td>
+<td>1,294</td>
+<td>0</td>
+<td>7</td>
+<td>1 Dec</td>
+</tr>
+<tr>
+<td>Patched <code>5e2fc6c</code></td>
+<td><code>dbt-parser</code></td>
+<td>506</td>
+<td>506</td>
+<td>0</td>
+<td>6</td>
+<td>4 Dec (<code>v2_11</code>)</td>
+</tr>
+</tbody>
+</table>
+<p>The 1 December difference is exactly the seven new test functions; no existing test changed
+outcome. <code>cargo clippy -p dbt-parser -p dbt-schemas -p dbt-tasks-sa --all-targets -- -D warnings</code>
+passed with no warnings, and <code>cargo fmt --check</code> is clean (1 Dec).</p>
+<h2 id="why-it-was-built-in-wsl-not-on-windows">Why it was built in WSL, not on Windows</h2>
+<p>These findings were EXECUTED, in this order:</p>
+<ol>
+<li><strong>From Git Bash, the Windows build failed to link.</strong> The errors were
+   <code>link: extra operand ...</code> while linking build scripts. GNU coreutils <code>link</code> from Git Bash
+   shadows MSVC's <code>link.exe</code>.</li>
+<li><strong>From PowerShell, there is no <code>link</code> at all.</strong> Visual Studio 2022 is installed without the
+   C++ workload, and there is no Windows 10/11 SDK. Even <code>cargo check</code> needs a linker, because
+   build scripts and proc-macros must be linked and run.</li>
+<li><strong>Ubuntu 24.04 was installed in WSL.</strong> Everything after that ran unattended: the build
+   packages, the repository's pinned toolchain, and the build and test scripts.</li>
+<li><strong>Two WSL traps are handled in the scripts:</strong>
+   - Scripts run with <code>--exec</code>, because <code>wsl -- bash -c '…'</code> expands <code>$(…)</code> too early.
+   - Scripts set a Linux-only <code>PATH</code>, because WSL appends Windows' <code>PATH</code>.</li>
+</ol>
+<p>dbt Labs' own CI runs on Ubuntu 24.04. A native Windows build remains possible after installing
+the MSVC C++ workload and a Windows 11 SDK; it was not attempted.</p>
+<h2 id="end-to-end-on-the-service-desk-executed-4-dec">End to end on the service desk — EXECUTED, 4 Dec</h2>
+<figure>
+<a href="../images/sdbt-term-v2-stock-vs-patched.png"><img src="../images/sdbt-term-v2-stock-vs-patched.png" alt="Terminal output: the stock dbt v2 engine rejects the app model at parse with dbt1005; the patched engine builds all 67 nodes and deploys the app."></a>
+<figcaption>Stock v2 rejects the app model; patched v2 builds all 67 nodes.</figcaption>
+</figure>
+
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Stock v2</th>
+<th>Patched v2</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>parse</code></td>
+<td><strong>Fails</strong>: <code>[InvalidConfig (dbt1005)]: Invalid materialization 'streamlit' for Python model. Only 'table' or 'incremental' are allowed.</code> at <code>models/apps/app_service_desk.py</code></td>
+<td>Succeeds</td>
+<td><code>v2_02</code></td>
+</tr>
+<tr>
+<td><code>build</code></td>
+<td>—</td>
+<td><strong>67 of 67</strong> (19 models, 41 tests, 7 seeds); app deployed with hash <strong><code>a9fed971…</code>, the same as dbt 1.12.7</strong></td>
+<td><code>v2_03</code></td>
+</tr>
+<tr>
+<td><code>build -s app_service_desk</code>, unchanged</td>
+<td>—</td>
+<td>No-op: <code>source unchanged (a9fed971…), skipping deploy</code></td>
+<td><code>v2_04</code></td>
+</tr>
+<tr>
+<td><code>run --vars '{force_deploy: true}'</code></td>
+<td>—</td>
+<td>Deploys again</td>
+<td><code>v2_05</code></td>
+</tr>
+<tr>
+<td><code>ls -s state:modified</code> after an edit</td>
+<td>—</td>
+<td>Selects <code>dbt_streamlit_apps.apps.app_service_desk</code></td>
+<td><code>v2_06</code></td>
+</tr>
+<tr>
+<td><code>run</code> after the edit</td>
+<td>—</td>
+<td>New hash <strong><code>5674abc2…</code>, the same as dbt 1.12.7</strong> for the same edit</td>
+<td><code>v2_07</code></td>
+</tr>
+<tr>
+<td>Stored source against the file</td>
+<td>—</td>
+<td><strong>Byte-identical</strong>, 19,369 = 19,369, with the four manifests</td>
+<td><code>v2_08</code></td>
+</tr>
+</tbody>
+</table>
+<p>What is still rejected:</p>
+<table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Result</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The service desk's materialisation edited to declare only <code>['sql']</code></td>
+<td>Fails at run: <code>Materialization "dbt_streamlit_apps.materialization_streamlit_default" only supports languages ["sql"]; got "python"</code>, dbt 1.x's rule</td>
+<td><code>v2_09</code></td>
+</tr>
+<tr>
+<td>A <code>.py</code> model asking for <code>materialized='view'</code></td>
+<td>Fails at parse, now saying why: <code>Built-in materializations other than 'table' or 'incremental' do not support Python; a custom materialization must declare supported_languages=['python'].</code></td>
+<td><code>v2_10</code></td>
+</tr>
+</tbody>
+</table>
+<p>The macros written for dbt 1.12.7 ran on v2 without a single change, including
+<code>config.get('meta')</code>.</p>
+<h2 id="the-five-execution-questions-for-v2">The five execution questions, for v2</h2>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Patched v2</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Node in the manifest with <code>dbt.ref()</code> edges and <code>meta</code></td>
+<td>Yes (<code>state:modified</code> resolves the node; the 1 Dec manifest check showed edges and <code>meta</code>)</td>
+<td>EXECUTED</td>
+</tr>
+<tr>
+<td>What is in <code>compiled_code</code></td>
+<td><strong>Wrapped, as in v1.</strong> This corrects an earlier reasoned guess that v2 would hold the raw source. Using <code>raw_code</code> is right on both engines, and the stored source is byte-identical on both</td>
+<td>EXECUTED</td>
+</tr>
+<tr>
+<td>Jinja materialisation or python submission?</td>
+<td>The Jinja materialisation; every SQL statement ran</td>
+<td>EXECUTED</td>
+</tr>
+<tr>
+<td><code>state:modified</code> on a <code>.py</code> edit</td>
+<td>Yes</td>
+<td>EXECUTED, 4 Dec</td>
+</tr>
+<tr>
+<td>Empty relations list</td>
+<td>Yes, every run</td>
+<td>EXECUTED, 4 Dec</td>
+</tr>
+</tbody>
+</table>
+    </article>
+    <nav class="prevnext">Previous: <a rel="prev" href="proof-on-dbt-core.html">Proof on stock dbt Core 1.12.7: no engine change</a> · Next: <a rel="next" href="five-hosts-one-project.html">Five hosts, one project</a></nav>
+  </main>
+  <footer>
+    <p>© Nick Pinfold published 31Dec26. Licensed under <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International (CC BY 4.0)</a>. You may share, reuse and adapt this work, including in AI systems, as long as you credit Nick Pinfold. <a href="../licence.html">Licence details</a>.</p>
+  </footer>
+</body>
+</html>

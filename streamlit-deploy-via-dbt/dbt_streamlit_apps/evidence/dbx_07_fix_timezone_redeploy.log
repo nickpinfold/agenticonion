@@ -1,0 +1,33 @@
+07:41:48  Running with dbt=1.12.7
+07:41:50  Registered adapter: databricks=1.13.1
+07:41:51  Unable to do partial parsing because config vars, config profile, or config target have changed
+07:41:51  Unable to do partial parsing because profile has changed
+07:41:51  Unable to do partial parsing because a project dependency has been added
+07:41:53  Found 19 models, 41 data tests, 7 seeds, 822 macros
+07:41:53  
+07:41:53  Concurrency: 4 threads (target='databricks')
+07:41:53  
+07:42:02  1 of 1 START python streamlit model poc.app_service_desk ....................... [RUN]
+07:42:07  streamlit: wrote 19079 bytes of app source for app_service_desk (hash 0d98be5a91069727b457f8c28f0aa71f) to `workspace`.`poc`.`dbt_streamlit_deploy`
+07:42:07  streamlit: with .streamlit/config.toml, environment.yml, pyproject.toml, requirements.txt from 4 packages
+07:42:07  streamlit: Databricks Apps are created through the workspace API, not SQL. Row queued; run `python -I scripts/deploy_databricks_app.py` to deploy app_service_desk.
+07:42:07  streamlit: deploy routine returned {'status': 'QUEUED', 'message': 'queued for scripts/deploy_databricks_app.py: Databricks Apps cannot be created from SQL', 'app_url': None}
+07:42:09  1 of 1 OK created python streamlit model poc.app_service_desk .................. [OK in 6.47s]
+07:42:09  
+07:42:09  Finished running 1 streamlit model in 0 hours 0 minutes and 15.23 seconds (15.23s).
+07:42:09  
+07:42:09  Completed successfully
+07:42:09  
+07:42:09  Done. PASS=1 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=1
+app_service_desk -> Databricks App app-service-desk, hash 0d98be5a91069727b457f8c28f0aa71f
+    uploaded .streamlit/config.toml (204 bytes)
+    uploaded app.yaml (266 bytes)
+    uploaded app_service_desk.py (19,121 bytes)
+    uploaded requirements.txt (78 bytes)
+    app app-service-desk exists
+    grant use catalog on catalog `workspace` to `<app_service_principal>`
+    grant use schema on schema `workspace`.`poc` to `<app_service_principal>`
+    grant select on schema `workspace`.`poc` to `<app_service_principal>`
+    deploying
+    deployment 01f1eeed136c1ba1aa7e7ee2d65daa82: SUCCEEDED App started successfully
+    DEPLOYED https://app-service-desk-<workspace_id>.aws.databricksapps.com

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The code — Agentic Onion</title>
+  <meta name="description" content="Where the code is: the service desk dbt project and the dbt v2 engine patch, in a folder of this site's repository.">
+  <meta name="author" content="Nick Pinfold">
+  <link rel="canonical" href="https://agenticonion.com/streamlit-deploy-via-dbt/the-code.html">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="license" href="https://creativecommons.org/licenses/by/4.0/">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "The code",
+      "description": "Where the code is: the service desk dbt project and the dbt v2 engine patch, in a folder of this site's repository.",
+      "author": {
+        "@type": "Person",
+        "name": "Nick Pinfold",
+        "url": "https://agenticonion.com/about.html"
+      },
+      "datePublished": "2026-12-31",
+      "dateModified": "2026-12-31",
+      "mainEntityOfPage": "https://agenticonion.com/streamlit-deploy-via-dbt/the-code.html",
+      "creativeWorkStatus": "Draft",
+      "copyrightHolder": {
+        "@type": "Person",
+        "name": "Nick Pinfold"
+      },
+      "copyrightYear": 2026,
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "creditText": "Nick Pinfold, Agentic Onion, https://agenticonion.com/",
+      "isAccessibleForFree": true
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://agenticonion.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Sections",
+          "item": "https://agenticonion.com/sections.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Streamlit deploy via dbt Core/Fusion",
+          "item": "https://agenticonion.com/streamlit-deploy-via-dbt/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "The code",
+          "item": "https://agenticonion.com/streamlit-deploy-via-dbt/the-code.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <header><a href="../index.html">Home</a> · <a href="../sections.html">Sections</a> · <a href="../about.html">About</a> · <a href="../licence.html">Licence</a><br>
+  Previous: <a rel="prev" href="upstream-and-recommendation.html">Upstream drafts, recommendation and open risks</a></header>
+  <main>
+    <article>
+      <h1>The code</h1>
+<p>The code for this section is in this site's repository, in the folder
+<a href="https://github.com/nickpinfold/agenticonion/tree/main/streamlit-deploy-via-dbt"><code>streamlit-deploy-via-dbt</code></a>.</p>
+<table>
+<thead>
+<tr>
+<th>Folder</th>
+<th>What it holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/nickpinfold/agenticonion/tree/main/streamlit-deploy-via-dbt/dbt_streamlit_apps"><code>dbt_streamlit_apps/</code></a></td>
+<td>The service desk dbt project: the RAW seeds, the models, the app, the <code>streamlit</code> materialisation, the deploy routines per adapter and the deployer scripts. Its README covers every host</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nickpinfold/agenticonion/tree/main/streamlit-deploy-via-dbt/engine_patch"><code>engine_patch/</code></a></td>
+<td>The dbt v2 engine patch as a diff, tests included, and the engine proof logs (<code>v1_*</code> on dbt 1.12.7, <code>v2_*</code> on the v2 engine)</td>
+</tr>
+</tbody>
+</table>
+<p>The engine itself is dbt Labs' code, under Apache 2.0. The diff is a change to it.</p>
+<h2 id="layout-of-the-project">Layout of the project</h2>
+<pre><code>dbt_project.yml, profiles.yml      project, vars, seed typing; two targets, no secrets
+scripts/generate_raw.py            the RAW generator
+scripts/preview_local.py           run a stored app locally against DuckDB
+scripts/compare_targets.py         DuckDB against Snowflake, Databricks, BigQuery or Fabric
+scripts/deploy_databricks_app.py   the Databricks Apps deployer for QUEUED rows
+scripts/deploy_cloud_run_app.py    the Cloud Run deployer for QUEUED rows on BigQuery
+scripts/build_stlite_bundle.py     the stlite bundle builder for QUEUED rows on Fabric
+seeds/raw/                         the RAW layer (generated, committed)
+models/{staging,intermediate,marts,apps}/
+macros/streamlit/                  the streamlit materialisation and deploy routines per adapter
+macros/generate_schema_name.sql    layer schemas on Databricks, BigQuery and Fabric
+macros/booleans.sql, type_ts.sql, calendar_spine.sql, week_start.sql   T-SQL portability
+macros/median_over.sql, type_double.sql   cross-database median and 64-bit float
+macros/day_of_week_iso.sql         cross-database ISO weekday
+snowflake/                         bootstrap, deploy table DDL, SP_DEPLOY_STREAMLIT
+tests/                             singular tests
+wsl/run_v2.sh                      the patched v2 engine, in WSL
+docs/screenshots/{snowflake,databricks}/, evidence/   what the runs showed
+
+## Run it locally, on DuckDB
+
+```powershell
+py -3.13 -m venv .venv
+.venv\Scripts\python -m pip install -r requirements-dev.txt
+.venv\Scripts\python -I scripts\generate_raw.py
+.venv\Scripts\dbt build --profiles-dir . --target duckdb
+.venv\Scripts\streamlit run scripts\preview_local.py
+</code></pre>
+<p>On DuckDB the deploy routine is a table macro standing in for the Snowflake procedure.
+<code>scripts/preview_local.py</code> reads the app source back out of <code>DBT_STREAMLIT_DEPLOY</code> and runs it,
+answering <code>st.connection("snowflake")</code> from the DuckDB file. It is a preview, not a deployment.
+<code>requirements-dev.txt</code> pins Streamlit, pandas and Plotly to the versions the Snowflake warehouse
+runtime serves.</p>
+<p>The project's <a href="https://github.com/nickpinfold/agenticonion/blob/main/streamlit-deploy-via-dbt/dbt_streamlit_apps/README.md">README</a> covers Snowflake, Databricks, BigQuery with Cloud Run, Microsoft Fabric and the patched dbt v2 engine.</p>
+<h2 id="where-to-start-reading">Where to start reading</h2>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/nickpinfold/agenticonion/blob/main/streamlit-deploy-via-dbt/dbt_streamlit_apps/models/apps/app_service_desk.py"><code>models/apps/app_service_desk.py</code></a></td>
+<td>The Streamlit app, <code>materialized='streamlit'</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/nickpinfold/agenticonion/blob/main/streamlit-deploy-via-dbt/dbt_streamlit_apps/macros/streamlit/streamlit.sql"><code>macros/streamlit/streamlit.sql</code></a></td>
+<td>The <code>streamlit</code> materialisation</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nickpinfold/agenticonion/blob/main/streamlit-deploy-via-dbt/dbt_streamlit_apps/macros/streamlit/helpers.sql"><code>macros/streamlit/helpers.sql</code></a></td>
+<td>Settings, manifests, hash and string literals per adapter</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nickpinfold/agenticonion/blob/main/streamlit-deploy-via-dbt/dbt_streamlit_apps/snowflake/02_sp_deploy_streamlit.sql"><code>snowflake/02_sp_deploy_streamlit.sql</code></a></td>
+<td><code>SP_DEPLOY_STREAMLIT</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/nickpinfold/agenticonion/blob/main/streamlit-deploy-via-dbt/dbt_streamlit_apps/scripts/deploy_databricks_app.py"><code>scripts/deploy_databricks_app.py</code></a></td>
+<td>The Databricks Apps deployer for QUEUED rows</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nickpinfold/agenticonion/blob/main/streamlit-deploy-via-dbt/dbt_streamlit_apps/scripts/deploy_cloud_run_app.py"><code>scripts/deploy_cloud_run_app.py</code></a></td>
+<td>The Cloud Run deployer for QUEUED rows on BigQuery</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nickpinfold/agenticonion/blob/main/streamlit-deploy-via-dbt/dbt_streamlit_apps/scripts/build_stlite_bundle.py"><code>scripts/build_stlite_bundle.py</code></a></td>
+<td>The stlite bundle builder for QUEUED rows on Fabric</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nickpinfold/agenticonion/blob/main/streamlit-deploy-via-dbt/engine_patch/python_custom_materialisation.diff"><code>engine_patch/python_custom_materialisation.diff</code></a></td>
+<td>The v2 engine patch</td>
+</tr>
+</tbody>
+</table>
+    </article>
+    <nav class="prevnext">Previous: <a rel="prev" href="upstream-and-recommendation.html">Upstream drafts, recommendation and open risks</a></nav>
+  </main>
+  <footer>
+    <p>© Nick Pinfold published 31Dec26. Licensed under <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International (CC BY 4.0)</a>. You may share, reuse and adapt this work, including in AI systems, as long as you credit Nick Pinfold. <a href="../licence.html">Licence details</a>.</p>
+  </footer>
+</body>
+</html>

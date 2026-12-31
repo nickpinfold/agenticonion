@@ -1,0 +1,10 @@
+$ git status --short
+?? Cargo.lock
+$ cargo nextest run -p dbt-parser
+        PASS [   0.026s] (503/506) dbt-parser tests::tests::test_unrenderable_selector_default_fails_the_parse
+        PASS [   0.016s] (504/506) dbt-parser utils::relation_components_tests::starting_database_error_is_located_at_the_given_path
+        PASS [   0.022s] (505/506) dbt-parser utils::relation_components_tests::relation_name_follows_the_node_adapter
+        PASS [   0.020s] (506/506) dbt-parser utils::relation_components_tests::unusable_connection_errors_at_the_node
+────────────
+     Summary [   0.785s] 506 tests run: 506 passed, 6 skipped
+exit=0

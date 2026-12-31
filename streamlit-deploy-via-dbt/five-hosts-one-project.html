@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Five hosts, one project — Agentic Onion</title>
+  <meta name="description" content="The same project and the same app run on DuckDB, Snowflake, Databricks, BigQuery with Cloud Run, and Microsoft Fabric, with the same numbers on each.">
+  <meta name="author" content="Nick Pinfold">
+  <link rel="canonical" href="https://agenticonion.com/streamlit-deploy-via-dbt/five-hosts-one-project.html">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="license" href="https://creativecommons.org/licenses/by/4.0/">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Five hosts, one project",
+      "description": "The same project and the same app run on DuckDB, Snowflake, Databricks, BigQuery with Cloud Run, and Microsoft Fabric, with the same numbers on each.",
+      "author": {
+        "@type": "Person",
+        "name": "Nick Pinfold",
+        "url": "https://agenticonion.com/about.html"
+      },
+      "datePublished": "2026-12-31",
+      "dateModified": "2026-12-31",
+      "mainEntityOfPage": "https://agenticonion.com/streamlit-deploy-via-dbt/five-hosts-one-project.html",
+      "creativeWorkStatus": "Draft",
+      "copyrightHolder": {
+        "@type": "Person",
+        "name": "Nick Pinfold"
+      },
+      "copyrightYear": 2026,
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "creditText": "Nick Pinfold, Agentic Onion, https://agenticonion.com/",
+      "isAccessibleForFree": true
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://agenticonion.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Sections",
+          "item": "https://agenticonion.com/sections.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Streamlit deploy via dbt Core/Fusion",
+          "item": "https://agenticonion.com/streamlit-deploy-via-dbt/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Five hosts, one project",
+          "item": "https://agenticonion.com/streamlit-deploy-via-dbt/five-hosts-one-project.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <header><a href="../index.html">Home</a> · <a href="../sections.html">Sections</a> · <a href="../about.html">About</a> · <a href="../licence.html">Licence</a><br>
+  Previous: <a rel="prev" href="the-v2-engine-patch.html">The dbt v2 engine patch</a> · Next: <a rel="next" href="what-the-hosts-taught.html">What the hosts taught</a></header>
+  <main>
+    <article>
+      <h1>Five hosts, one project</h1>
+<table>
+<thead>
+<tr>
+<th>Host</th>
+<th>Adapter</th>
+<th>How the app is deployed</th>
+<th>Build</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>DuckDB</strong> (local)</td>
+<td>dbt-duckdb 1.11.1</td>
+<td>Table macro; <code>scripts/preview_local.py</code> runs the stored source</td>
+<td>67 of 67 on dbt 1.12.7 and patched v2 (4 Dec); 80 of 80 on dbt 1.12.7 (7 Dec) and patched v2 (8 Dec)</td>
+<td>EXECUTED, 4, 7 and 8 Dec</td>
+</tr>
+<tr>
+<td><strong>Snowflake</strong> (trial account)</td>
+<td>dbt-snowflake 1.12.5</td>
+<td><code>SP_DEPLOY_STREAMLIT</code>, warehouse runtime</td>
+<td>67 of 67 in 64 s; patched v2 also 67 of 67 (3 Dec). 80 of 80 in 61 s (7 Dec)</td>
+<td>EXECUTED, 3 and 7 Dec</td>
+</tr>
+<tr>
+<td><strong>Databricks</strong> (Free Edition)</td>
+<td>dbt-databricks 1.13.1</td>
+<td>Row queued; <code>scripts/deploy_databricks_app.py</code> publishes a Databricks App</td>
+<td>67 of 67 in 94 s (3 Dec). 80 of 80 in 114 s (7 Dec)</td>
+<td>EXECUTED, 3 and 7 Dec</td>
+</tr>
+<tr>
+<td><strong>BigQuery</strong> (free-tier project)</td>
+<td>dbt-bigquery 1.12.5</td>
+<td>Row queued; <code>scripts/deploy_cloud_run_app.py</code> builds a container and deploys a private Cloud Run service</td>
+<td>80 of 80 in 79 s; rebuild 80 of 80, app no-op</td>
+<td>EXECUTED, 7 Dec</td>
+</tr>
+<tr>
+<td><strong>Microsoft Fabric</strong> (F2 capacity)</td>
+<td>dbt-fabric 1.11.1, dbt-core 1.11.17</td>
+<td>Row queued; <code>scripts/build_stlite_bundle.py</code> builds a static stlite bundle; <code>rayfin up</code> publishes a protected Fabric App</td>
+<td>80 of 80: seeds 3 min 2 s, the rest 46 s</td>
+<td>EXECUTED, 11 Dec</td>
+</tr>
+</tbody>
+</table>
+<p>DuckDB, Snowflake, Databricks and Cloud Run run hash <code>096f3780…</code>, which is commit <code>6c358a8</code>.
+Snowflake and Databricks were rebuilt and redeployed on 7 December, so they carry the map page
+too. Fabric runs hash <code>dd5079bb…</code> (<code>0e2df65</code>): the same app with a Fabric Warehouse session
+and a browser snapshot session added. The other hosts take that hash when next rebuilt.</p>
+<h2 id="the-same-numbers-everywhere">The same numbers everywhere</h2>
+<p><code>scripts/compare_targets.py</code> runs twelve checks against each host: the ten below plus two for
+the map. On 7 December all twelve were identical on Snowflake, Databricks and BigQuery,
+and on 11 December on Fabric. The ten-check table from 3 and 4 December is kept below; the same
+ten values came back on 7 December, so the changes made for BigQuery moved no number.</p>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>DuckDB, 4 Dec</th>
+<th>Snowflake, 3 Dec</th>
+<th>Databricks, 3 Dec</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>fct_ticket</code> rows</td>
+<td>13,456</td>
+<td>13,456</td>
+<td>13,456</td>
+</tr>
+<tr>
+<td>Response minutes, total</td>
+<td>5,606,256</td>
+<td>5,606,256</td>
+<td>5,606,256</td>
+</tr>
+<tr>
+<td>Resolution minutes, total</td>
+<td>34,400,975</td>
+<td>34,400,975</td>
+<td>34,400,975</td>
+</tr>
+<tr>
+<td>Response SLA met</td>
+<td>11,011</td>
+<td>11,011</td>
+<td>11,011</td>
+</tr>
+<tr>
+<td>Resolution SLA met</td>
+<td>10,668</td>
+<td>10,668</td>
+<td>10,668</td>
+</tr>
+<tr>
+<td>Open at extract</td>
+<td>177</td>
+<td>177</td>
+<td>177</td>
+</tr>
+<tr>
+<td>Backlog ticket-days</td>
+<td>92,540</td>
+<td>92,540</td>
+<td>92,540</td>
+</tr>
+<tr>
+<td>Business days</td>
+<td>379</td>
+<td>379</td>
+<td>379</td>
+</tr>
+<tr>
+<td>Agent-months</td>
+<td>501</td>
+<td>501</td>
+<td>501</td>
+</tr>
+<tr>
+<td><code>mart_sla_daily</code> tickets</td>
+<td>13,456</td>
+<td>13,456</td>
+<td>13,456</td>
+</tr>
+</tbody>
+</table>
+<p><strong>All identical (EXECUTED).</strong> That matters most for the business-hours clock: the minute totals
+come from interval-splitting SQL with different date functions on each engine. The two map
+checks, on all four hosts on 7 December: <strong>40,368</strong> ticket-cells at resolutions 8 to 10, and
+<strong>116</strong> hexagons at resolution 9. BigQuery also matches DuckDB on the 8 RAW counts and 27 mart
+checks.</p>
+<h2 id="snowflake">Snowflake</h2>
+<p><strong>EXECUTED, 3 December 2026</strong>, on a Snowflake trial account, in <code>DBT_STREAMLIT_APPS.DEV_NICKP</code>.</p>
+<ul>
+<li><strong>Authentication</strong> used a key pair only. The private key is outside the repository. The trial password was never typed or
+  stored.</li>
+<li><strong>Bootstrap:</strong> <code>snowflake/run_bootstrap.py</code> creates the database, schema, stage <code>DBT_REPO</code>,
+  the deploy table and the procedure.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Result</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>dbt build</code></td>
+<td>67 of 67 in 64 s</td>
+<td><code>sf_02</code></td>
+</tr>
+<tr>
+<td>DuckDB against Snowflake</td>
+<td>Ten checks, all identical</td>
+<td><code>sf_03</code></td>
+</tr>
+<tr>
+<td>First deploy</td>
+<td>The app landed on the <strong>container</strong> runtime and failed fetching packages from PyPI (see <a href="what-the-hosts-taught.html">What the hosts taught</a>)</td>
+<td><code>sf_04</code></td>
+</tr>
+<tr>
+<td>Procedure fixed to name the runtime</td>
+<td>App redeployed on the warehouse runtime with five files; loads in Snowsight</td>
+<td><code>sf_04</code>, <code>sf_05</code></td>
+</tr>
+<tr>
+<td>Edit the app, <code>dbt build</code></td>
+<td>New hash <code>073f2154…</code>, redeployed; rerun is a no-op</td>
+<td><code>sf_06</code></td>
+</tr>
+<tr>
+<td>After the Databricks changes</td>
+<td>67 of 67; app hash <code>a9fed971…</code>; app loads</td>
+<td><code>sf_07</code></td>
+</tr>
+<tr>
+<td>Patched v2 engine against Snowflake</td>
+<td>67 of 67; same hash; no-op when unchanged</td>
+<td><code>v2_01</code> (the project's <code>evidence/</code> folder)</td>
+</tr>
+</tbody>
+</table>
+<figure>
+<a href="../images/sdbt-host-snowflake.jpg"><img src="../images/sdbt-host-snowflake.jpg" alt="The Service Desk app running in Snowsight as Streamlit in Snowflake, on its SLA tab."></a>
+<figcaption>The app in Snowsight, 3 December 2026.</figcaption>
+</figure>
+
+<p><strong>7 December:</strong> rebuilt with the map, 80 of 80 in 61 s, hash <code>096f3780…</code>; the live version's files
+include <code>pydeck==0.9.3</code>, which Snowflake's channel accepted. The map version has <strong>not been
+opened</strong>: Snowsight needs a sign-in in the browser. <code>COMPUTE_WH</code> was suspended afterwards.</p>
+<h2 id="databricks">Databricks</h2>
+<p><strong>EXECUTED, 3 December 2026</strong>, on Databricks Free Edition with the Serverless Starter Warehouse.</p>
+<ul>
+<li><strong>Authentication:</strong> OAuth in the browser, for the CLI (<code>databricks auth login --profile poc</code>)
+  and for dbt (<code>auth_type: oauth</code>). No token is stored or set anywhere.</li>
+<li><strong>Schemas:</strong> RAW seeds land in <code>workspace.poc_raw</code> and staging views in
+  <code>workspace.poc_staging</code>. Intermediate models, marts and the deploy table go to <code>workspace.poc</code>.
+  This comes from a <code>generate_schema_name</code> override that applies on Databricks only.</li>
+<li><strong>Why there is a deployer:</strong> a Databricks App is a workspace object, not a Unity Catalog one,
+  so it cannot be created from SQL. dbt writes the row and leaves it <code>QUEUED</code>.
+  <code>scripts/deploy_databricks_app.py</code> then:
+  1. uploads the app folder: the stored source, <code>config.toml</code>, a <code>requirements.txt</code> and an
+     <code>app.yaml</code>;
+  2. creates the App with the SQL warehouse as a <code>CAN_USE</code> resource;
+  3. grants the App's service principal <code>USE CATALOG</code>, <code>USE SCHEMA</code> and <code>SELECT</code> on the marts
+     schema;
+  4. deploys, and marks the row <code>DEPLOYED</code> with the App URL.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Result</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>dbt debug</code>, then <code>dbt build</code></td>
+<td>67 of 67 in 94 s, first run</td>
+<td><code>dbx_02</code>, <code>dbx_03</code></td>
+</tr>
+<tr>
+<td>DuckDB against Databricks</td>
+<td>Ten checks, all identical</td>
+<td><code>dbx_04</code></td>
+</tr>
+<tr>
+<td>Stored app source</td>
+<td>Byte-identical to the file, all 21 quotes intact, status <code>QUEUED</code></td>
+<td><code>dbx_05</code></td>
+</tr>
+<tr>
+<td>Deployer</td>
+<td>App created, granted, deployed: <code>SUCCEEDED App started successfully</code></td>
+<td><code>dbx_06</code></td>
+</tr>
+<tr>
+<td>App errors, fixed (see <a href="what-the-hosts-taught.html">What the hosts taught</a>)</td>
+<td>Timezone fix, then the Streamlit pin; all tabs render</td>
+<td><code>dbx_07</code>, <code>dbx_08</code></td>
+</tr>
+</tbody>
+</table>
+<figure>
+<a href="../images/sdbt-host-databricks.jpg"><img src="../images/sdbt-host-databricks.jpg" alt="The Service Desk app running as a Databricks App, on its SLA tab."></a>
+<figcaption>The app as a Databricks App, 3 December 2026.</figcaption>
+</figure>
+
+<p><strong>7 December:</strong> rebuilt with the map, 80 of 80 in 114 s, and redeployed: <code>SUCCEEDED</code>, <code>RUNNING</code>.
+Starting the stopped App re-ran its last deployment, and the deployer's new one was refused
+until that ended, so the deployer now waits and retries. The map version has <strong>not been
+opened</strong>: the App sent the browser to its sign-in page. The App and warehouse were stopped
+afterwards.</p>
+<h2 id="bigquery-and-cloud-run">BigQuery and Cloud Run</h2>
+<p><strong>EXECUTED, 7 December 2026</strong>, on a Google Cloud free-tier project in <code>us-central1</code>, BigQuery
+location <code>US</code>.</p>
+<ul>
+<li><strong>Authentication:</strong> the user's own Google sign-in through Application Default Credentials,
+  for dbt and the deployer. No service account key was created.</li>
+<li><strong>Datasets:</strong> RAW seeds land in <code>raw</code>, staging views in <code>dp_staging</code>, everything else in <code>dp</code>.
+  Every BigQuery job carries a 1 GB <code>maximum_bytes_billed</code> cap.</li>
+<li><strong>Why there is a deployer:</strong> Cloud Run cannot be created from SQL. dbt writes the row and
+  leaves it <code>QUEUED</code>. <code>scripts/deploy_cloud_run_app.py</code> then:
+  1. writes a container folder from the row: the main file exactly as stored, <code>config.toml</code>, a
+     pinned <code>requirements.txt</code> and a Dockerfile;
+  2. runs <code>gcloud run deploy --source</code>: private (<code>--no-allow-unauthenticated</code>), scale 0 to 1, and
+     running as <code>sa-streamlit</code>, which can only read <code>dp</code>;
+  3. marks the row <code>DEPLOYED</code> with the service URL.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>dbt build --target bigquery</code></td>
+<td>80 of 80 in 79 s; rebuild 80 of 80, app no-op</td>
+</tr>
+<tr>
+<td>Parity with DuckDB</td>
+<td>8 RAW counts, 27 mart checks, 12 <code>compare_targets</code> checks and the stored source, all identical</td>
+</tr>
+<tr>
+<td>Cloud Run</td>
+<td>Private: HTTP 403 without an identity token; <code>sa-streamlit</code> reads <code>dp</code> only; every tab matches DuckDB, including the map</td>
+</tr>
+<tr>
+<td>Byte cap</td>
+<td>Cached results bill nothing, so the cap never applies to them. With the cache off, a 1-byte cap stopped every query and the app showed its handled message</td>
+</tr>
+<tr>
+<td>H3 in BigQuery</td>
+<td>CARTO's public <code>H3_FROMGEOGPOINT</code> matches the stored cells for 13,456 of 13,456 points</td>
+</tr>
+<tr>
+<td>Cost, 7 Dec</td>
+<td>3.6 GiB billed, 12 MB stored, 250 vCPU-seconds: far inside the free allowances</td>
+</tr>
+<tr>
+<td>Cold start</td>
+<td>About 20 s first paint warm, 25 s cold; one sample only</td>
+</tr>
+</tbody>
+</table>
+<figure>
+<a href="../images/sdbt-host-cloudrun.png"><img src="../images/sdbt-host-cloudrun.png" alt="The Service Desk app's Map tab served from a private Cloud Run service reading BigQuery."></a>
+<figcaption>The Map tab on Cloud Run, 7 December 2026.</figcaption>
+</figure>
+
+<h2 id="microsoft-fabric">Microsoft Fabric</h2>
+<p><strong>EXECUTED, 11 December 2026</strong>, on a paid F2 capacity in Australia East with a Fabric Warehouse.</p>
+<ul>
+<li><strong>Authentication:</strong> the user's own Entra sign-in through the Azure CLI, for dbt and the scripts;
+  <code>rayfin login</code> for the deploy. No secret, token or service principal is stored.</li>
+<li><strong>Schemas:</strong> RAW seeds land in <code>raw</code>, staging views in <code>dp_staging</code>, everything else in <code>dp</code>.
+  <code>threads: 2</code> for the 2-unit capacity.</li>
+<li><strong>Why there is a deployer:</strong> Fabric has no Streamlit runtime, and a Fabric App cannot be created
+  from SQL. dbt writes the row and leaves it <code>QUEUED</code>. <code>scripts/build_stlite_bundle.py</code> then:
+  1. reads the stored source and exports the five marts the app reads to parquet, with a manifest;
+  2. writes an <code>index.html</code> that mounts the app with stlite (Streamlit on WebAssembly). The app
+     runs in the browser and reads the snapshot files: no database driver, token or server;
+  3. the Rayfin CLI publishes the folder as a Fabric App (static hosting only,
+     <code>assetAccess: protected</code>), and the row is marked <code>DEPLOYED</code> with the URL.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>dbt seed</code>, then <code>dbt build --target fabric</code></td>
+<td>80 of 80 on the third build: seeds 3 min 2 s (78,216 events in 170 s), models and tests 46 s</td>
+</tr>
+<tr>
+<td>Parity with DuckDB</td>
+<td>12 <code>compare_targets</code> checks, 16 RAW and mart row counts and 7 column sums, all identical; stored source byte-identical, emoji included</td>
+</tr>
+<tr>
+<td>Classic app on live Warehouse data</td>
+<td>Every tab renders, same figures as the other hosts; first paint 6.8 s</td>
+</tr>
+<tr>
+<td>stlite bundle, locally</td>
+<td>Every tab renders from static files, map included; 0.9 MB zipped, about 16 s from cold</td>
+</tr>
+<tr>
+<td>Fabric App</td>
+<td>Item <code>service-desk</code> in workspace <code>fabric_poc</code>; HTTP 401 signed out; every tab renders behind Entra sign-in; no CSP or wasm errors</td>
+</tr>
+</tbody>
+</table>
+<figure>
+<a href="../images/sdbt-host-fabric.jpg"><img src="../images/sdbt-host-fabric.jpg" alt="The Service Desk app running in the browser with stlite as a protected Fabric App, on its SLA tab."></a>
+<figcaption>The app as a Fabric App, 11 December 2026.</figcaption>
+</figure>
+
+<p>The Snowflake and Databricks evidence logs are redacted. Account locator, user, email, workspace host and id,
+warehouse id and service principal are replaced by placeholders.</p>
+<p>The Snowflake and Databricks logs are in the project's <a href="https://github.com/nickpinfold/agenticonion/tree/main/streamlit-deploy-via-dbt/dbt_streamlit_apps/evidence"><code>evidence/</code></a> folder (<code>sf_*</code>, <code>dbx_*</code>).</p>
+    </article>
+    <nav class="prevnext">Previous: <a rel="prev" href="the-v2-engine-patch.html">The dbt v2 engine patch</a> · Next: <a rel="next" href="what-the-hosts-taught.html">What the hosts taught</a></nav>
+  </main>
+  <footer>
+    <p>© Nick Pinfold published 31Dec26. Licensed under <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International (CC BY 4.0)</a>. You may share, reuse and adapt this work, including in AI systems, as long as you credit Nick Pinfold. <a href="../licence.html">Licence details</a>.</p>
+  </footer>
+</body>
+</html>

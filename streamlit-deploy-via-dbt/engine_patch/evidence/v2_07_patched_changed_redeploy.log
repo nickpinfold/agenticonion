@@ -1,0 +1,15 @@
+$ dbt-patched run -s app_service_desk
+   dbt-oss 2.0.11 (5e2fc6c 2026-12-01 15:21:06)
+   Loading profiles.yml
+     Using 4 threads (target: duckdb)
+streamlit: wrote 19369 bytes of app source for app_service_desk (hash 5674abc239c0834c25b13c393b492dc2) to "dbt_streamlit_apps"."main"."dbt_streamlit_deploy"
+streamlit: with .streamlit/config.toml, environment.yml, pyproject.toml, requirements.txt from 4 packages
+streamlit: calling deploy routine main.sp_deploy_streamlit(app_service_desk, 5674abc239c0834c25b13c393b492dc2, duckdb)
+streamlit: deploy routine returned {'status': 'DEPLOYED', 'message': 'streamlit app app_service_desk created or replaced from hash 5674abc239c0834c25b13c393b492dc2', 'app_url': 'duckdb://streamlit/duckdb/app_service_desk'}
+ Succeeded model main.app_service_desk (streamlit) [1 of 1 in 0.07s, 1 row]
+
+==================== Execution Summary =====================
+Finished 'run' successfully for target 'duckdb' [1.8s]
+Processed: 1 model
+Summary: 1 total | 1 success
+exit=0

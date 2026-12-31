@@ -1,0 +1,15 @@
+$ dbt-stock parse
+   dbt-oss 2.0.11 (ef88177 2026-12-01 15:16:02)
+   Loading profiles.yml
+     Using 4 threads (target: duckdb)
+
+=================== Errors and Warnings ====================
+[error] [InvalidConfig (dbt1005)]: Invalid materialization 'streamlit' for Python model. Only 'table' or 'incremental' are allowed.
+  --> models/apps/app_service_desk.py
+[warning] [UnusedResourceConfigPath (dbt1097)]: Configuration paths exist in your dbt_project.yml file which do not apply to any resources.
+There are 1 unused configuration paths:
+- models.dbt_streamlit_apps.apps
+
+==================== Execution Summary =====================
+Finished 'parse' with 1 warning and 1 error for target 'duckdb' [1.1s]
+exit=1

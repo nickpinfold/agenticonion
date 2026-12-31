@@ -1,0 +1,17 @@
+$ dbt build -s app_service_desk
+05:33:55  Running with dbt=1.12.7
+05:33:56  Registered adapter: duckdb=1.11.1
+05:33:56  Found 19 models, 41 data tests, 7 seeds, 543 macros
+05:33:56  
+05:33:56  Concurrency: 4 threads (target='duckdb')
+05:33:56  
+05:33:57  1 of 1 START python streamlit model main.app_service_desk ...................... [RUN]
+05:33:57  streamlit: app_service_desk source unchanged (a9fed97147492be451aecbf26f80c789), skipping deploy. Set meta.force_deploy to override.
+05:33:57  1 of 1 OK created python streamlit model main.app_service_desk ................. [OK in 0.10s]
+05:33:57  
+05:33:57  Finished running 1 streamlit model in 0 hours 0 minutes and 0.28 seconds (0.28s).
+05:33:57  
+05:33:57  Completed successfully
+05:33:57  
+05:33:57  Done. PASS=1 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=1
+exit=0

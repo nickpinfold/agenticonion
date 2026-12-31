@@ -1,0 +1,12 @@
+$ today's DuckDB build (dbt 1.12.7, 4 Dec) against the numbers Snowflake (sf_03) and Databricks (dbx_04) returned on 3 Dec
+SAME  fct_ticket rows            duckdb today=     13,456  snowflake=     13,456  databricks=     13,456
+SAME  response minutes, total    duckdb today=  5,606,256  snowflake=  5,606,256  databricks=  5,606,256
+SAME  resolution minutes, total  duckdb today= 34,400,975  snowflake= 34,400,975  databricks= 34,400,975
+SAME  response SLA met           duckdb today=     11,011  snowflake=     11,011  databricks=     11,011
+SAME  resolution SLA met         duckdb today=     10,668  snowflake=     10,668  databricks=     10,668
+SAME  open at extract            duckdb today=        177  snowflake=        177  databricks=        177
+SAME  backlog ticket-days        duckdb today=     92,540  snowflake=     92,540  databricks=     92,540
+SAME  business days              duckdb today=        379  snowflake=        379  databricks=        379
+SAME  agent-months               duckdb today=        501  snowflake=        501  databricks=        501
+SAME  sla_daily tickets          duckdb today=     13,456  snowflake=     13,456  databricks=     13,456
+ALL SAME

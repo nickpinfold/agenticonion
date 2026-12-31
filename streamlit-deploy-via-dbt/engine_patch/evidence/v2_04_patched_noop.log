@@ -1,0 +1,12 @@
+$ dbt-patched build -s app_service_desk
+   dbt-oss 2.0.11 (5e2fc6c 2026-12-01 15:21:06)
+   Loading profiles.yml
+     Using 4 threads (target: duckdb)
+streamlit: app_service_desk source unchanged (a9fed97147492be451aecbf26f80c789), skipping deploy. Set meta.force_deploy to override.
+ Succeeded model main.app_service_desk (streamlit) [1 of 1 in 0.03s]
+
+==================== Execution Summary =====================
+Finished 'build' successfully for target 'duckdb' [1.9s]
+Processed: 1 model
+Summary: 1 total | 1 success
+exit=0

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Test matrix and isolation — Agentic Onion</title>
+  <meta name="description" content="What was run on each target, and the options for keeping app models away from unpatched engines.">
+  <meta name="author" content="Nick Pinfold">
+  <link rel="canonical" href="https://agenticonion.com/streamlit-deploy-via-dbt/test-matrix-and-isolation.html">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="license" href="https://creativecommons.org/licenses/by/4.0/">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Test matrix and isolation",
+      "description": "What was run on each target, and the options for keeping app models away from unpatched engines.",
+      "author": {
+        "@type": "Person",
+        "name": "Nick Pinfold",
+        "url": "https://agenticonion.com/about.html"
+      },
+      "datePublished": "2026-12-31",
+      "dateModified": "2026-12-31",
+      "mainEntityOfPage": "https://agenticonion.com/streamlit-deploy-via-dbt/test-matrix-and-isolation.html",
+      "creativeWorkStatus": "Draft",
+      "copyrightHolder": {
+        "@type": "Person",
+        "name": "Nick Pinfold"
+      },
+      "copyrightYear": 2026,
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "creditText": "Nick Pinfold, Agentic Onion, https://agenticonion.com/",
+      "isAccessibleForFree": true
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://agenticonion.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Sections",
+          "item": "https://agenticonion.com/sections.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Streamlit deploy via dbt Core/Fusion",
+          "item": "https://agenticonion.com/streamlit-deploy-via-dbt/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Test matrix and isolation",
+          "item": "https://agenticonion.com/streamlit-deploy-via-dbt/test-matrix-and-isolation.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <header><a href="../index.html">Home</a> · <a href="../sections.html">Sections</a> · <a href="../about.html">About</a> · <a href="../licence.html">Licence</a><br>
+  Previous: <a rel="prev" href="what-the-hosts-taught.html">What the hosts taught</a> · Next: <a rel="next" href="upstream-and-recommendation.html">Upstream drafts, recommendation and open risks</a></header>
+  <main>
+    <article>
+      <h1>Test matrix and isolation</h1>
+<h2 id="test-matrix">Test matrix</h2>
+<table>
+<thead>
+<tr>
+<th>Target</th>
+<th>What was done</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>DuckDB, dbt Core 1.12.7</strong></td>
+<td>Three controls; 67-node build; byte-identical stored source; no-op, force, changed-source redeploy; <code>queue_only</code>; <code>state:modified</code>; manifest and <code>compiled_code</code> checks; no python submission; app run headless (<code>AppTest</code>, 3 Dec) and in a browser (Playwright, five tabs, 4 Dec). 80-node build with the map; six tabs in a browser (7 Dec)</td>
+<td><strong>EXECUTED</strong>, 3–7 Dec</td>
+</tr>
+<tr>
+<td><strong>DuckDB, patched v2</strong> (built from source)</td>
+<td>Stock rejects at parse with dbt1005; patched builds 67 of 67 with the same hash; no-op, force, <code>state:modified</code>, changed-source redeploy with the same new hash; byte-identical stored source; two negative cases. Rerun on the 80-node project: stock still dbt1005; patched 80 of 80 with hash <code>096f3780…</code>, no-op, byte-identical (<code>v2_12</code>–<code>v2_14</code>)</td>
+<td><strong>EXECUTED</strong>, 4 and 8 Dec</td>
+</tr>
+<tr>
+<td><strong>v2 engine tests</strong></td>
+<td><code>dbt-parser</code> and <code>dbt-schemas</code> before and after the patch; clippy and fmt; <code>dbt-parser</code> rerun</td>
+<td><strong>EXECUTED</strong>, 1 and 4 Dec</td>
+</tr>
+<tr>
+<td><strong>Snowflake trial, dbt Core 1.12.7</strong></td>
+<td>67-node build; ten number checks; procedure deploy on the warehouse runtime with five staged files; live version; app in Snowsight; edit redeploys, rerun no-ops</td>
+<td><strong>EXECUTED</strong>, 3 Dec. Grants not exercised</td>
+</tr>
+<tr>
+<td><strong>Snowflake trial, patched v2</strong></td>
+<td>67-node build; same app hash; no-op</td>
+<td><strong>EXECUTED</strong>, 3 Dec</td>
+</tr>
+<tr>
+<td><strong>Databricks Free Edition, dbt Core 1.12.7</strong></td>
+<td>67-node build; ten number checks; byte-identical stored source; deployer creates, grants and deploys the App; all tabs render</td>
+<td><strong>EXECUTED</strong>, 3 Dec</td>
+</tr>
+<tr>
+<td><strong>Snowflake and Databricks, 80 nodes</strong></td>
+<td>Build; twelve number checks; map version deployed</td>
+<td><strong>EXECUTED</strong>, 7 Dec. Map not opened on either</td>
+</tr>
+<tr>
+<td>Snowflake <code>native</code> method; container runtime creation</td>
+<td>On the first test project</td>
+<td>EXECUTED, 1 Dec. The container app was not opened</td>
+</tr>
+<tr>
+<td><strong>BigQuery and Cloud Run, dbt Core 1.12.7</strong></td>
+<td>80-node build and rebuild; RAW, mart and twelve number checks; byte-identical source; private service; least privilege; every tab including the map; byte cap; cost; H3 in BigQuery (see <a href="five-hosts-one-project.html">Five hosts, one project</a>)</td>
+<td><strong>EXECUTED</strong>, 7 Dec. Cold start one sample; dbt run inside GCP not tried</td>
+</tr>
+<tr>
+<td><strong>Microsoft Fabric, dbt Core 1.11.17</strong></td>
+<td>80-node build; twelve number checks, 16 row counts and 7 column sums; byte-identical source; classic app on Warehouse data; stlite bundle locally; protected Fabric App, every tab (see <a href="five-hosts-one-project.html">Five hosts, one project</a>)</td>
+<td><strong>EXECUTED</strong>, 11 Dec. Fabric dbt job and live GraphQL not run</td>
+</tr>
+<tr>
+<td>Redshift</td>
+<td>No app host; the default macro honours <code>queue_only</code> or errors clearly</td>
+<td>NOT EXECUTED</td>
+</tr>
+</tbody>
+</table>
+<h2 id="keeping-app-models-away-from-unpatched-engines">Keeping app models away from unpatched engines</h2>
+<p><strong>REASONED. Not tested against a stock Fusion binary</strong>, because none is installed here.</p>
+<p>On the <strong>1.x route this problem does not exist</strong>: dbt 1.12.7 parses app models natively. It
+exists only while a v2 engine in the chain is unpatched, such as a local Fusion binary or the
+managed runtime in dbt Projects on Snowflake. One app model fails the <em>whole</em> project at parse
+there, as <code>v2_02</code> shows for the service desk.</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>How</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Separate dbt project for apps</td>
+<td>An <code>apps/</code> project with its own <code>dbt_project.yml</code>, reading the data project as a package or through <code>source()</code></td>
+<td>Cleanest isolation; cross-project refs are clumsier</td>
+</tr>
+<tr>
+<td><code>.dbtignore</code> in the main project</td>
+<td>List <code>models/apps/*.py</code>, removed in the app runner's checkout</td>
+<td>Files stay where they are; the ignore list is a second source of truth</td>
+</tr>
+<tr>
+<td>Separate model path</td>
+<td><code>model-paths: ["models", "models_apps"]</code> only for the app runner</td>
+<td>Files sit beside, not inside, the models folder</td>
+</tr>
+<tr>
+<td><code>+enabled: false</code></td>
+<td>Disable app models for unpatched runs</td>
+<td><strong>Probably does not work</strong>: the python guard runs during config resolution. Test before relying on it</td>
+</tr>
+</tbody>
+</table>
+<p>The service desk already keeps its app in its own folder, <code>models/apps/</code>, which makes
+<code>.dbtignore</code> a one-line rule. <strong>The recommendation is <code>.dbtignore</code></strong>, tested against the
+installed Fusion binary before relying on it.</p>
+    </article>
+    <nav class="prevnext">Previous: <a rel="prev" href="what-the-hosts-taught.html">What the hosts taught</a> · Next: <a rel="next" href="upstream-and-recommendation.html">Upstream drafts, recommendation and open risks</a></nav>
+  </main>
+  <footer>
+    <p>© Nick Pinfold published 31Dec26. Licensed under <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International (CC BY 4.0)</a>. You may share, reuse and adapt this work, including in AI systems, as long as you credit Nick Pinfold. <a href="../licence.html">Licence details</a>.</p>
+  </footer>
+</body>
+</html>

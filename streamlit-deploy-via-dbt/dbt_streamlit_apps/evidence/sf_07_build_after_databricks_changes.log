@@ -1,0 +1,177 @@
+07:45:14  Running with dbt=1.12.7
+07:45:15  Registered adapter: snowflake=1.12.5
+07:45:16  Unable to do partial parsing because config vars, config profile, or config target have changed
+07:45:16  Unable to do partial parsing because profile has changed
+07:45:16  Unable to do partial parsing because a project dependency has been added
+07:45:18  Found 19 models, 41 data tests, 7 seeds, 595 macros
+07:45:18  
+07:45:18  Concurrency: 4 threads (target='snowflake')
+07:45:18  
+C:\claude_hot\Claude_desktop\dbt_streamlit_apps\.venv\Lib\site-packages\snowflake\connector\connection\_connection.py:137: FutureWarning: enable_server_session_keep_alive_auto_detection was not set and defaults to True. In a future version, the default will change to None. Please provide an explicit value: True = check for running async queries before logout (queries are preserved); False/None = always send logout on close (async queries may be terminated by server). Logout behavior can also be overridden with server_session_keep_alive. See the connection parameter docs for more info.
+  options = self.config.to_proto_options(
+C:\claude_hot\Claude_desktop\dbt_streamlit_apps\.venv\Lib\site-packages\snowflake\connector\_internal\decorators.py:459: UserWarning: Unknown parameter 'ocsp_root_certs_dict_lock_timeout'
+  result = func(self, *args, **kwargs)
+C:\claude_hot\Claude_desktop\dbt_streamlit_apps\.venv\Lib\site-packages\snowflake\connector\_internal\decorators.py:459: UserWarning: Unknown parameter 'reuse_connections'
+  result = func(self, *args, **kwargs)
+C:\claude_hot\Claude_desktop\dbt_streamlit_apps\.venv\Lib\site-packages\snowflake\connector\_internal\decorators.py:459: UserWarning: Unknown parameter 'insecure_mode'
+  result = func(self, *args, **kwargs)
+C:\claude_hot\Claude_desktop\dbt_streamlit_apps\.venv\Lib\site-packages\snowflake\connector\connection\_connection.py:137: FutureWarning: enable_server_session_keep_alive_auto_detection was not set and defaults to True. In a future version, the default will change to None. Please provide an explicit value: True = check for running async queries before logout (queries are preserved); False/None = always send logout on close (async queries may be terminated by server). Logout behavior can also be overridden with server_session_keep_alive. See the connection parameter docs for more info.
+  options = self.config.to_proto_options(
+C:\claude_hot\Claude_desktop\dbt_streamlit_apps\.venv\Lib\site-packages\snowflake\connector\_internal\decorators.py:459: UserWarning: Unknown parameter 'insecure_mode'
+  result = func(self, *args, **kwargs)
+C:\claude_hot\Claude_desktop\dbt_streamlit_apps\.venv\Lib\site-packages\snowflake\connector\_internal\decorators.py:459: UserWarning: Unknown parameter 'ocsp_root_certs_dict_lock_timeout'
+  result = func(self, *args, **kwargs)
+C:\claude_hot\Claude_desktop\dbt_streamlit_apps\.venv\Lib\site-packages\snowflake\connector\_internal\decorators.py:459: UserWarning: Unknown parameter 'reuse_connections'
+  result = func(self, *args, **kwargs)
+07:45:20  4 of 67 START seed file DEV_NICKP.raw_public_holidays .......................... [RUN]
+07:45:20  3 of 67 START seed file DEV_NICKP.raw_customers ................................ [RUN]
+07:45:20  1 of 67 START seed file DEV_NICKP.raw_agents ................................... [RUN]
+07:45:20  2 of 67 START seed file DEV_NICKP.raw_csat_responses ........................... [RUN]
+C:\claude_hot\Claude_desktop\dbt_streamlit_apps\.venv\Lib\site-packages\snowflake\connector\connection\_connection.py:137: FutureWarning: enable_server_session_keep_alive_auto_detection was not set and defaults to True. In a future version, the default will change to None. Please provide an explicit value: True = check for running async queries before logout (queries are preserved); False/None = always send logout on close (async queries may be terminated by server). Logout behavior can also be overridden with server_session_keep_alive. See the connection parameter docs for more info.
+  options = self.config.to_proto_options(
+C:\claude_hot\Claude_desktop\dbt_streamlit_apps\.venv\Lib\site-packages\snowflake\connector\_internal\decorators.py:459: UserWarning: Unknown parameter 'ocsp_root_certs_dict_lock_timeout'
+  result = func(self, *args, **kwargs)
+C:\claude_hot\Claude_desktop\dbt_streamlit_apps\.venv\Lib\site-packages\snowflake\connector\_internal\decorators.py:459: UserWarning: Unknown parameter 'insecure_mode'
+  result = func(self, *args, **kwargs)
+C:\claude_hot\Claude_desktop\dbt_streamlit_apps\.venv\Lib\site-packages\snowflake\connector\_internal\decorators.py:459: UserWarning: Unknown parameter 'reuse_connections'
+  result = func(self, *args, **kwargs)
+07:45:22  4 of 67 OK loaded seed file DEV_NICKP.raw_public_holidays ...................... [INSERT 14 in 1.73s]
+07:45:22  1 of 67 OK loaded seed file DEV_NICKP.raw_agents ............................... [INSERT 32 in 1.73s]
+07:45:22  3 of 67 OK loaded seed file DEV_NICKP.raw_customers ............................ [INSERT 120 in 1.73s]
+07:45:22  5 of 67 START seed file DEV_NICKP.raw_sla_policies ............................. [RUN]
+07:45:22  6 of 67 START seed file DEV_NICKP.raw_ticket_events ............................ [RUN]
+07:45:22  7 of 67 START seed file DEV_NICKP.raw_tickets .................................. [RUN]
+07:45:22  2 of 67 OK loaded seed file DEV_NICKP.raw_csat_responses ....................... [INSERT 3921 in 2.21s]
+07:45:22  8 of 67 START sql view model DEV_NICKP.stg_public_holidays ..................... [RUN]
+07:45:23  8 of 67 OK created sql view model DEV_NICKP.stg_public_holidays ................ [SUCCESS 1 in 0.76s]
+07:45:23  9 of 67 START sql view model DEV_NICKP.stg_agents .............................. [RUN]
+07:45:23  9 of 67 OK created sql view model DEV_NICKP.stg_agents ......................... [SUCCESS 1 in 0.25s]
+07:45:23  10 of 67 START sql view model DEV_NICKP.stg_customers .......................... [RUN]
+07:45:23  5 of 67 OK loaded seed file DEV_NICKP.raw_sla_policies ......................... [INSERT 4 in 1.53s]
+07:45:23  11 of 67 START sql view model DEV_NICKP.stg_csat_responses ..................... [RUN]
+07:45:24  10 of 67 OK created sql view model DEV_NICKP.stg_customers ..................... [SUCCESS 1 in 0.27s]
+07:45:24  12 of 67 START test not_null_stg_public_holidays_holiday_date .................. [RUN]
+07:45:24  11 of 67 OK created sql view model DEV_NICKP.stg_csat_responses ................ [SUCCESS 1 in 0.27s]
+07:45:24  13 of 67 START test unique_stg_public_holidays_holiday_date .................... [RUN]
+07:45:24  12 of 67 PASS not_null_stg_public_holidays_holiday_date ........................ [PASS in 0.23s]
+07:45:24  14 of 67 START test not_null_stg_agents_agent_id ............................... [RUN]
+07:45:24  13 of 67 PASS unique_stg_public_holidays_holiday_date .......................... [PASS in 0.26s]
+07:45:24  15 of 67 START test unique_stg_agents_agent_id ................................. [RUN]
+07:45:24  14 of 67 PASS not_null_stg_agents_agent_id ..................................... [PASS in 0.26s]
+07:45:24  16 of 67 START sql view model DEV_NICKP.stg_sla_policies ....................... [RUN]
+07:45:24  15 of 67 PASS unique_stg_agents_agent_id ....................................... [PASS in 0.20s]
+07:45:24  17 of 67 START test accepted_values_stg_customers_segment__Enterprise__Business__Starter  [RUN]
+07:45:24  17 of 67 PASS accepted_values_stg_customers_segment__Enterprise__Business__Starter  [PASS in 0.21s]
+07:45:24  18 of 67 START test not_null_stg_customers_customer_id ......................... [RUN]
+07:45:24  16 of 67 OK created sql view model DEV_NICKP.stg_sla_policies .................. [SUCCESS 1 in 0.32s]
+07:45:24  19 of 67 START test unique_stg_customers_customer_id ........................... [RUN]
+07:45:24  18 of 67 PASS not_null_stg_customers_customer_id ............................... [PASS in 0.12s]
+07:45:24  20 of 67 START test accepted_values_stg_csat_responses_csat_score__False__1__2__3__4__5  [RUN]
+07:45:25  19 of 67 PASS unique_stg_customers_customer_id ................................. [PASS in 0.19s]
+07:45:25  21 of 67 START test not_null_stg_csat_responses_ticket_id ...................... [RUN]
+07:45:25  20 of 67 PASS accepted_values_stg_csat_responses_csat_score__False__1__2__3__4__5  [PASS in 0.22s]
+07:45:25  22 of 67 START test unique_stg_csat_responses_ticket_id ........................ [RUN]
+07:45:25  21 of 67 PASS not_null_stg_csat_responses_ticket_id ............................ [PASS in 0.22s]
+07:45:25  23 of 67 START sql view model DEV_NICKP.int_calendar_days ...................... [RUN]
+07:45:25  22 of 67 PASS unique_stg_csat_responses_ticket_id .............................. [PASS in 0.23s]
+07:45:25  24 of 67 START sql table model DEV_NICKP.dim_agent ............................. [RUN]
+07:45:25  23 of 67 OK created sql view model DEV_NICKP.int_calendar_days ................. [SUCCESS 1 in 0.40s]
+07:45:25  25 of 67 START test accepted_values_stg_sla_policies_sla_clock__24x7__business_hours  [RUN]
+07:45:25  25 of 67 PASS accepted_values_stg_sla_policies_sla_clock__24x7__business_hours . [PASS in 0.25s]
+07:45:25  26 of 67 START test not_null_stg_sla_policies_priority ......................... [RUN]
+07:45:26  24 of 67 OK created sql table model DEV_NICKP.dim_agent ........................ [SUCCESS 32 in 0.65s]
+07:45:26  27 of 67 START test unique_stg_sla_policies_priority ........................... [RUN]
+07:45:26  26 of 67 PASS not_null_stg_sla_policies_priority ............................... [PASS in 0.20s]
+07:45:26  28 of 67 START sql table model DEV_NICKP.dim_customer .......................... [RUN]
+07:45:26  27 of 67 PASS unique_stg_sla_policies_priority ................................. [PASS in 0.17s]
+07:45:26  29 of 67 START sql table model DEV_NICKP.dim_date .............................. [RUN]
+07:45:26  28 of 67 OK created sql table model DEV_NICKP.dim_customer ..................... [SUCCESS 120 in 0.65s]
+07:45:26  30 of 67 START test not_null_dim_agent_agent_id ................................ [RUN]
+07:45:27  30 of 67 PASS not_null_dim_agent_agent_id ...................................... [PASS in 0.20s]
+07:45:27  31 of 67 START test unique_dim_agent_agent_id .................................. [RUN]
+07:45:27  29 of 67 OK created sql table model DEV_NICKP.dim_date ......................... [SUCCESS 549 in 0.85s]
+07:45:27  32 of 67 START test not_null_dim_customer_customer_id .......................... [RUN]
+07:45:27  31 of 67 PASS unique_dim_agent_agent_id ........................................ [PASS in 0.13s]
+07:45:27  33 of 67 START test unique_dim_customer_customer_id ............................ [RUN]
+07:45:27  32 of 67 PASS not_null_dim_customer_customer_id ................................ [PASS in 0.20s]
+07:45:27  34 of 67 START test not_null_dim_date_calendar_date ............................ [RUN]
+07:45:27  33 of 67 PASS unique_dim_customer_customer_id .................................. [PASS in 0.21s]
+07:45:27  35 of 67 START test unique_dim_date_calendar_date .............................. [RUN]
+07:45:27  34 of 67 PASS not_null_dim_date_calendar_date .................................. [PASS in 0.16s]
+07:45:27  35 of 67 PASS unique_dim_date_calendar_date .................................... [PASS in 0.19s]
+07:45:30  7 of 67 OK loaded seed file DEV_NICKP.raw_tickets .............................. [INSERT 13456 in 7.72s]
+07:45:30  36 of 67 START sql view model DEV_NICKP.stg_tickets ............................ [RUN]
+07:45:30  36 of 67 OK created sql view model DEV_NICKP.stg_tickets ....................... [SUCCESS 1 in 0.28s]
+07:45:30  37 of 67 START test accepted_values_stg_tickets_channel__portal__email__chat__phone  [RUN]
+07:45:30  39 of 67 START test not_null_stg_tickets_customer_id ........................... [RUN]
+07:45:30  38 of 67 START test accepted_values_stg_tickets_priority__P1__P2__P3__P4 ....... [RUN]
+07:45:30  39 of 67 PASS not_null_stg_tickets_customer_id ................................. [PASS in 0.19s]
+07:45:30  40 of 67 START test not_null_stg_tickets_ticket_id ............................. [RUN]
+07:45:30  38 of 67 PASS accepted_values_stg_tickets_priority__P1__P2__P3__P4 ............. [PASS in 0.20s]
+07:45:30  41 of 67 START test relationships_stg_tickets_customer_id__customer_id__ref_stg_customers_  [RUN]
+07:45:30  37 of 67 PASS accepted_values_stg_tickets_channel__portal__email__chat__phone .. [PASS in 0.25s]
+07:45:30  42 of 67 START test relationships_stg_tickets_priority__priority__ref_stg_sla_policies_  [RUN]
+07:45:30  40 of 67 PASS not_null_stg_tickets_ticket_id ................................... [PASS in 0.12s]
+07:45:30  43 of 67 START test unique_stg_tickets_ticket_id ............................... [RUN]
+07:45:30  43 of 67 PASS unique_stg_tickets_ticket_id ..................................... [PASS in 0.13s]
+07:45:30  42 of 67 PASS relationships_stg_tickets_priority__priority__ref_stg_sla_policies_  [PASS in 0.22s]
+07:45:30  41 of 67 PASS relationships_stg_tickets_customer_id__customer_id__ref_stg_customers_  [PASS in 0.33s]
+07:45:57  6 of 67 OK loaded seed file DEV_NICKP.raw_ticket_events ........................ [INSERT 78216 in 35.32s]
+07:45:57  44 of 67 START sql view model DEV_NICKP.stg_ticket_events ...................... [RUN]
+07:45:57  44 of 67 OK created sql view model DEV_NICKP.stg_ticket_events ................. [SUCCESS 1 in 0.27s]
+07:45:57  47 of 67 START test assert_one_created_event_per_ticket ........................ [RUN]
+07:45:57  46 of 67 START test accepted_values_stg_ticket_events_new_status__new__open__pending_customer__resolved__closed  [RUN]
+07:45:57  48 of 67 START test not_null_stg_ticket_events_event_id ........................ [RUN]
+07:45:57  45 of 67 START test accepted_values_stg_ticket_events_event_type__created__assigned__responded__status_changed  [RUN]
+07:45:58  48 of 67 PASS not_null_stg_ticket_events_event_id .............................. [PASS in 0.24s]
+07:45:58  49 of 67 START test not_null_stg_ticket_events_ticket_id ....................... [RUN]
+07:45:58  45 of 67 PASS accepted_values_stg_ticket_events_event_type__created__assigned__responded__status_changed  [PASS in 0.27s]
+07:45:58  50 of 67 START test relationships_stg_ticket_events_agent_id__agent_id__ref_stg_agents_  [RUN]
+07:45:58  46 of 67 PASS accepted_values_stg_ticket_events_new_status__new__open__pending_customer__resolved__closed  [PASS in 0.31s]
+07:45:58  51 of 67 START test relationships_stg_ticket_events_ticket_id__ticket_id__ref_stg_tickets_  [RUN]
+07:45:58  47 of 67 PASS assert_one_created_event_per_ticket .............................. [PASS in 0.34s]
+07:45:58  52 of 67 START test unique_stg_ticket_events_event_id .......................... [RUN]
+07:45:58  49 of 67 PASS not_null_stg_ticket_events_ticket_id ............................. [PASS in 0.12s]
+07:45:58  52 of 67 PASS unique_stg_ticket_events_event_id ................................ [PASS in 0.17s]
+07:45:58  53 of 67 START sql view model DEV_NICKP.int_ticket_status_intervals ............ [RUN]
+07:45:58  50 of 67 PASS relationships_stg_ticket_events_agent_id__agent_id__ref_stg_agents_  [PASS in 0.25s]
+07:45:58  51 of 67 PASS relationships_stg_ticket_events_ticket_id__ticket_id__ref_stg_tickets_  [PASS in 0.23s]
+07:45:58  53 of 67 OK created sql view model DEV_NICKP.int_ticket_status_intervals ....... [SUCCESS 1 in 0.29s]
+07:45:58  54 of 67 START sql view model DEV_NICKP.int_ticket_clock_minutes ............... [RUN]
+07:45:58  55 of 67 START sql view model DEV_NICKP.int_ticket_milestones .................. [RUN]
+07:45:59  55 of 67 OK created sql view model DEV_NICKP.int_ticket_milestones ............. [SUCCESS 1 in 0.40s]
+07:45:59  54 of 67 OK created sql view model DEV_NICKP.int_ticket_clock_minutes .......... [SUCCESS 1 in 0.42s]
+07:45:59  56 of 67 START test assert_clock_minutes_not_negative .......................... [RUN]
+07:46:01  56 of 67 PASS assert_clock_minutes_not_negative ................................ [PASS in 1.97s]
+07:46:01  57 of 67 START sql table model DEV_NICKP.fct_ticket ............................ [RUN]
+07:46:04  57 of 67 OK created sql table model DEV_NICKP.fct_ticket ....................... [SUCCESS 13456 in 3.67s]
+07:46:04  60 of 67 START test not_null_fct_ticket_resolution_minutes ..................... [RUN]
+07:46:04  59 of 67 START test assert_no_business_minutes_on_holidays ..................... [RUN]
+07:46:04  61 of 67 START test not_null_fct_ticket_response_minutes ....................... [RUN]
+07:46:04  58 of 67 START test accepted_values_fct_ticket_current_status__new__open__pending_customer__resolved__closed  [RUN]
+07:46:05  60 of 67 PASS not_null_fct_ticket_resolution_minutes ........................... [PASS in 0.23s]
+07:46:05  62 of 67 START test not_null_fct_ticket_ticket_id .............................. [RUN]
+07:46:05  61 of 67 PASS not_null_fct_ticket_response_minutes ............................. [PASS in 0.34s]
+07:46:05  63 of 67 START test unique_fct_ticket_ticket_id ................................ [RUN]
+07:46:05  59 of 67 PASS assert_no_business_minutes_on_holidays ........................... [PASS in 0.35s]
+07:46:05  58 of 67 PASS accepted_values_fct_ticket_current_status__new__open__pending_customer__resolved__closed  [PASS in 0.37s]
+07:46:05  62 of 67 PASS not_null_fct_ticket_ticket_id .................................... [PASS in 0.19s]
+07:46:05  63 of 67 PASS unique_fct_ticket_ticket_id ...................................... [PASS in 0.14s]
+07:46:05  65 of 67 START sql table model DEV_NICKP.mart_backlog_daily .................... [RUN]
+07:46:05  66 of 67 START sql table model DEV_NICKP.mart_sla_daily ........................ [RUN]
+07:46:05  64 of 67 START sql table model DEV_NICKP.mart_agent_monthly .................... [RUN]
+07:46:08  66 of 67 OK created sql table model DEV_NICKP.mart_sla_daily ................... [SUCCESS 3793 in 1.27s]
+07:46:08  64 of 67 OK created sql table model DEV_NICKP.mart_agent_monthly ............... [SUCCESS 501 in 1.37s]
+07:46:08  65 of 67 OK created sql table model DEV_NICKP.mart_backlog_daily ............... [SUCCESS 2072 in 1.16s]
+07:46:08  67 of 67 START python streamlit model DEV_NICKP.app_service_desk ............... [RUN]
+07:46:09  streamlit: wrote 19336 bytes of app source for app_service_desk (hash a9fed97147492be451aecbf26f80c789) to DBT_STREAMLIT_APPS.DEV_NICKP.dbt_streamlit_deploy
+07:46:09  streamlit: with .streamlit/config.toml, environment.yml, pyproject.toml, requirements.txt from 4 packages
+07:46:09  streamlit: calling sp_deploy_streamlit(app_service_desk, a9fed97147492be451aecbf26f80c789, snowflake)
+07:46:18  streamlit: deploy routine returned {'status': 'DEPLOYED', 'message': 'streamlit app_service_desk created or replaced from hash a9fed97147492be451aecbf26f80c789 on the warehouse runtime with 5 files: .streamlit/config.toml, app_service_desk.py, environment.yml, pyproject.toml, requirements.txt', 'app_url': 'https://app.snowflake.com/<org>/<account>/#/streamlit-apps/DBT_STREAMLIT_APPS.DEV_NICKP.APP_SERVICE_DESK'}
+07:46:18  67 of 67 OK created python streamlit model DEV_NICKP.app_service_desk .......... [SUCCESS 1 in 10.43s]
+07:46:19  
+07:46:19  Finished running 7 seeds, 1 streamlit model, 7 table models, 41 data tests, 11 view models in 0 hours 1 minutes and 0.99 seconds (60.99s).
+07:46:19  
+07:46:19  Completed successfully
+07:46:19  
+07:46:19  Done. PASS=67 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=67
