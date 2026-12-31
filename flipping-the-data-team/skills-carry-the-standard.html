@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Skills carry the standard — Agentic Onion</title>
+  <meta name="description" content="Two skills carry the standard: the team's standard, written down so an agent follows it — not a person remembering it.">
+  <meta name="author" content="Nick Pinfold">
+  <link rel="canonical" href="https://agenticonion.com/flipping-the-data-team/skills-carry-the-standard.html">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="license" href="https://creativecommons.org/licenses/by/4.0/">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Skills carry the standard",
+      "description": "Two skills carry the standard: the team's standard, written down so an agent follows it — not a person remembering it.",
+      "author": {
+        "@type": "Person",
+        "name": "Nick Pinfold",
+        "url": "https://agenticonion.com/about.html"
+      },
+      "datePublished": "2026-12-27",
+      "dateModified": "2026-12-31",
+      "mainEntityOfPage": "https://agenticonion.com/flipping-the-data-team/skills-carry-the-standard.html",
+      "creativeWorkStatus": "Draft",
+      "copyrightHolder": {
+        "@type": "Person",
+        "name": "Nick Pinfold"
+      },
+      "copyrightYear": 2026,
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "creditText": "Nick Pinfold, Agentic Onion, https://agenticonion.com/",
+      "isAccessibleForFree": true,
+      "isPartOf": "https://agenticonion.com/flipping-the-data-team/"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://agenticonion.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Flipping the Data Team",
+          "item": "https://agenticonion.com/flipping-the-data-team/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Skills carry the standard",
+          "item": "https://agenticonion.com/flipping-the-data-team/skills-carry-the-standard.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <header><a href="../index.html">Home</a> · <a href="../sections.html">Sections</a> · <a href="../about.html">About</a> · <a href="../licence.html">Licence</a><br>
+  Previous: <a rel="prev" href="iterate-the-app-and-the-models.html">Iterate</a> · Next: <a rel="next" href="self-documenting-app.html">Self-documenting app</a></header>
+  <main>
+    <article>
+      <h1>Skills carry the standard</h1>
+<p>Two skills carry the standard: the team's standard, written down so an agent follows it — not a person remembering it. The key one, our Streamlit skill, is now released at account level — created once, used by all our Snowflake users. Its partner is our dbt skill.</p>
+<p>If the onion is the business's context, one product at a time, the skills are our context — how we build — written once and used for every product. Skills now become the standard operating procedures of a data team, governing the way of working.</p>
+<p>Each skill builds on the last. Without the Streamlit skill we couldn't have changed our way of working. Without the dbt skill we couldn't have built all the components in one session. Every new capability is encoded as a skill, with tools underneath it — and the tools keep the token cost down and make the generation more reliable.</p>
+<p>The skill is how generation stays governed. The agent only builds the way the skill says — the standard is enforced when the app is generated. dbt changes still come through a pull request.</p>
+      <figure>
+        <a href="../images/skills-layout.svg"><img src="../images/skills-layout.svg" alt="The two skills and what each one holds. Streamlit skill, released at account level, created once and used by all our Snowflake users: why Streamlit, template-driven structure, method-based organisation, session and identity, data layer rules, deployment standard, HTML rendering rules, maps, interaction patterns, exports, AI in the app, when the browser has to do the work, and one file, AI-generated. dbt skill, used by the data platform team, with changes still coming through a pull request: layers and the DAG, naming, the SQL file header, one yml file per model, keys and tests, column standards, materialisation and incremental rules, SQL patterns the skill enforces, generated staging, view_if_changed, dbt inside the data platform, branching and releases, running at scale, and pay once for AI results. Both skills feed one request, one pass: the app, the dbt models, the yml and the tests."></a>
+        <figcaption>The Streamlit skill and the dbt skill, and what each one holds.</figcaption>
+      </figure>
+      <figure>
+        <a href="../images/example-app-structure.svg"><img src="../images/example-app-structure.svg" alt="An example app, Melbourne Drive Replay, drawn as a graph of methods. main() calls five render methods: render_sidebar (bay polygons, random seed, survey date, slot, toggles), render_replay_controls (replay, ticks per second, advance by, reset, slider), render_metrics (time, read, bays seen, elapsed, street), render_map (patrol car and bays, coloured by occupancy) and render_bay_passes (a table with one row per drive-past). The render methods call cached get methods: get_bay_polygons, get_reads and get_bay_passes. Sidebar choices feed every get method. The get methods read from synthetic data (seeded) and City of Melbourne open data. Illustrative: drawn from the app's screen and the skill's rules, not from its source code; method names are examples."></a>
+        <figcaption>An example app as a graph of methods: main, render methods, cached get methods, data. Illustrative.</figcaption>
+      </figure>
+    </article>
+    <nav class="prevnext">Previous: <a rel="prev" href="iterate-the-app-and-the-models.html">Iterate</a> · Next: <a rel="next" href="self-documenting-app.html">Self-documenting app</a></nav>
+  </main>
+  <footer>
+    <p>© Nick Pinfold published 27Dec26, Updated 31Dec26. Licensed under <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International (CC BY 4.0)</a>. You may share, reuse and adapt this work, including in AI systems, as long as you credit Nick Pinfold. <a href="../licence.html">Licence details</a>.</p>
+  </footer>
+</body>
+</html>

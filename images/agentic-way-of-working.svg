@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 660" width="1200" height="660" role="img" aria-label="The agentic way of working: who and what does the work at each step">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5b6b7b"/></marker></defs>
+<rect width="1200" height="660" fill="#2d3e50"/>
+<text x="28" y="36" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="bold" letter-spacing="5" fill="#29a8e0">THE WAY OF WORKING</text>
+<text x="28" y="104" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="50" font-weight="bold" fill="#ffffff">The agentic way of working</text>
+<line x1="360" y1="250" x2="1180" y2="250" stroke="#51627a" stroke-width="1"/>
+<rect x="28" y="208" width="332" height="84" rx="6" fill="#3c4d60" stroke="#29a8e0" stroke-width="2"/>
+<text x="52" y="261" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="bold" fill="#f5c242">1</text>
+<text x="90" y="248" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="bold" fill="#ffffff">Canvas</text>
+<text x="90" y="272" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#c9d3de">in the room, 30 min</text>
+<line x1="360" y1="347" x2="1180" y2="347" stroke="#51627a" stroke-width="1"/>
+<rect x="28" y="305" width="332" height="84" rx="6" fill="#3c4d60" stroke="#29a8e0" stroke-width="2"/>
+<text x="52" y="358" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="bold" fill="#f5c242">2</text>
+<text x="90" y="345" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="bold" fill="#ffffff">Fly-through</text>
+<text x="90" y="369" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#c9d3de">the first app, next day</text>
+<line x1="360" y1="444" x2="1180" y2="444" stroke="#51627a" stroke-width="1"/>
+<rect x="28" y="402" width="332" height="84" rx="6" fill="#3c4d60" stroke="#29a8e0" stroke-width="2"/>
+<text x="52" y="455" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="bold" fill="#f5c242">3</text>
+<text x="90" y="442" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="bold" fill="#ffffff">Decision point</text>
+<text x="90" y="466" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#c9d3de">stop or approve</text>
+<line x1="360" y1="541" x2="1180" y2="541" stroke="#51627a" stroke-width="1"/>
+<rect x="28" y="499" width="332" height="84" rx="6" fill="#3c4d60" stroke="#29a8e0" stroke-width="2"/>
+<text x="52" y="552" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="bold" fill="#f5c242">4</text>
+<text x="90" y="539" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="bold" fill="#ffffff">Iterate</text>
+<text x="90" y="563" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#c9d3de">app + models together</text>
+<text x="450" y="182" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="bold" fill="#f5c242">Business SME</text>
+<line x1="450" y1="194" x2="450" y2="237" stroke="#f5c242" stroke-width="2.5"/>
+<circle cx="450" cy="250" r="12" fill="#f5c242" stroke="#2d3e50" stroke-width="2"/>
+<text x="450" y="282" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#dbe3ec">brings the problem</text>
+<line x1="450" y1="290" x2="450" y2="334" stroke="#f5c242" stroke-width="2.5"/>
+<circle cx="450" cy="347" r="12" fill="#f5c242" stroke="#2d3e50" stroke-width="2"/>
+<text x="450" y="379" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#dbe3ec">walks through it</text>
+<line x1="450" y1="387" x2="450" y2="431" stroke="#f5c242" stroke-width="2.5"/>
+<circle cx="450" cy="444" r="12" fill="#f5c242" stroke="#2d3e50" stroke-width="2"/>
+<text x="450" y="476" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#dbe3ec">stop or approve</text>
+<line x1="450" y1="484" x2="450" y2="528" stroke="#f5c242" stroke-width="2.5"/>
+<circle cx="450" cy="541" r="12" fill="#f5c242" stroke="#2d3e50" stroke-width="2"/>
+<text x="450" y="573" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#dbe3ec">directs · tests</text>
+<text x="583" y="182" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="bold" fill="#f5c242">Data team</text>
+<line x1="583" y1="194" x2="583" y2="237" stroke="#f5c242" stroke-width="2.5"/>
+<circle cx="583" cy="250" r="12" fill="#f5c242" stroke="#2d3e50" stroke-width="2"/>
+<text x="583" y="282" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#dbe3ec">adds the data sets</text>
+<line x1="583" y1="290" x2="583" y2="334" stroke="#f5c242" stroke-width="2.5"/>
+<circle cx="583" cy="347" r="12" fill="#f5c242" stroke="#2d3e50" stroke-width="2"/>
+<text x="583" y="379" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#dbe3ec">asks the agent</text>
+<line x1="583" y1="387" x2="583" y2="528" stroke="#f5c242" stroke-width="2.5"/>
+<circle cx="583" cy="541" r="12" fill="#f5c242" stroke="#2d3e50" stroke-width="2"/>
+<text x="583" y="573" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#dbe3ec">drives the keyboard</text>
+<text x="716" y="182" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="bold" fill="#29a8e0">CoCo agent</text>
+<line x1="716" y1="194" x2="716" y2="334" stroke="#29a8e0" stroke-width="2.5"/>
+<circle cx="716" cy="347" r="12" fill="#29a8e0" stroke="#2d3e50" stroke-width="2"/>
+<text x="716" y="379" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#dbe3ec">profiles + builds</text>
+<line x1="716" y1="387" x2="716" y2="528" stroke="#29a8e0" stroke-width="2.5"/>
+<circle cx="716" cy="541" r="12" fill="#29a8e0" stroke="#2d3e50" stroke-width="2"/>
+<text x="716" y="573" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#dbe3ec">app + models in</text>
+<text x="716" y="590" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#dbe3ec">one pass</text>
+<text x="849" y="182" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="bold" fill="#29a8e0">Skills</text>
+<line x1="849" y1="194" x2="849" y2="334" stroke="#29a8e0" stroke-width="2.5"/>
+<circle cx="849" cy="347" r="12" fill="#29a8e0" stroke="#2d3e50" stroke-width="2"/>
+<text x="849" y="379" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#dbe3ec">Streamlit skill +</text>
+<text x="849" y="396" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#dbe3ec">dbt skill</text>
+<line x1="849" y1="404" x2="849" y2="528" stroke="#29a8e0" stroke-width="2.5"/>
+<circle cx="849" cy="541" r="12" fill="#29a8e0" stroke="#2d3e50" stroke-width="2"/>
+<text x="849" y="573" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#dbe3ec">Streamlit skill +</text>
+<text x="849" y="590" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#dbe3ec">dbt skill</text>
+<text x="982" y="182" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="bold" fill="#29a8e0">Streamlit</text>
+<line x1="982" y1="194" x2="982" y2="334" stroke="#29a8e0" stroke-width="2.5"/>
+<circle cx="982" cy="347" r="12" fill="#29a8e0" stroke="#2d3e50" stroke-width="2"/>
+<text x="982" y="379" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#dbe3ec">the first app</text>
+<line x1="982" y1="387" x2="982" y2="528" stroke="#29a8e0" stroke-width="2.5"/>
+<circle cx="982" cy="541" r="12" fill="#29a8e0" stroke="#2d3e50" stroke-width="2"/>
+<text x="982" y="573" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#dbe3ec">the app</text>
+<text x="1115" y="182" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="bold" fill="#29a8e0">dbt</text>
+<line x1="1115" y1="194" x2="1115" y2="334" stroke="#29a8e0" stroke-width="2.5"/>
+<circle cx="1115" cy="347" r="12" fill="#29a8e0" stroke="#2d3e50" stroke-width="2"/>
+<text x="1115" y="379" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#dbe3ec">first models,</text>
+<text x="1115" y="396" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#dbe3ec">in a branch</text>
+<line x1="1115" y1="404" x2="1115" y2="528" stroke="#29a8e0" stroke-width="2.5"/>
+<circle cx="1115" cy="541" r="12" fill="#29a8e0" stroke="#2d3e50" stroke-width="2"/>
+<text x="1115" y="573" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#dbe3ec">models · yml · PR</text>
+<text x="28" y="630" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="25" font-style="italic" fill="#f5c242">People at every step. Agents where there's something to generate.</text>
+</svg>

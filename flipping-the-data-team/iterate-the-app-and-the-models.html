@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Iterate the app and the models together, with agents — Agentic Onion</title>
+  <meta name="description" content="Step four: iterate. This is where the biggest change happened. We used to iterate the app, and model later.">
+  <meta name="author" content="Nick Pinfold">
+  <link rel="canonical" href="https://agenticonion.com/flipping-the-data-team/iterate-the-app-and-the-models.html">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="license" href="https://creativecommons.org/licenses/by/4.0/">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Iterate the app and the models together, with agents",
+      "description": "Step four: iterate. This is where the biggest change happened. We used to iterate the app, and model later.",
+      "author": {
+        "@type": "Person",
+        "name": "Nick Pinfold",
+        "url": "https://agenticonion.com/about.html"
+      },
+      "datePublished": "2026-12-27",
+      "dateModified": "2026-12-31",
+      "mainEntityOfPage": "https://agenticonion.com/flipping-the-data-team/iterate-the-app-and-the-models.html",
+      "creativeWorkStatus": "Draft",
+      "copyrightHolder": {
+        "@type": "Person",
+        "name": "Nick Pinfold"
+      },
+      "copyrightYear": 2026,
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "creditText": "Nick Pinfold, Agentic Onion, https://agenticonion.com/",
+      "isAccessibleForFree": true,
+      "isPartOf": "https://agenticonion.com/flipping-the-data-team/"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://agenticonion.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Flipping the Data Team",
+          "item": "https://agenticonion.com/flipping-the-data-team/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Iterate the app and the models together, with agents",
+          "item": "https://agenticonion.com/flipping-the-data-team/iterate-the-app-and-the-models.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <header><a href="../index.html">Home</a> · <a href="../sections.html">Sections</a> · <a href="../about.html">About</a> · <a href="../licence.html">Licence</a><br>
+  Previous: <a rel="prev" href="the-decision-point.html">The decision point</a> · Next: <a rel="next" href="skills-carry-the-standard.html">Skills carry the standard</a></header>
+  <main>
+    <article>
+      <h1>Iterate the app and the models together, with agents</h1>
+<p>Step four: iterate. This is where the biggest change happened. We used to iterate the app, and model later. Now the app and the model change in the same step: 'add a filter by suburb' changes the Streamlit app, the dbt model and the yml in one pass.</p>
+<p>As the business changes come in, the app and the SQL models record those business decisions as comments, and the yml picks up the business rules at table and column level.</p>
+<p>This is where the onion gets most of its rings — every iteration adds another layer of the business's context.</p>
+<p>The agent runs it. CoCo builds the Streamlit app and the dbt tables in one process: it deploys the app, creates a branch for the dbt objects, tests them locally and raises the pull request. When we've finished iterating, the pull request is merged and the app is released to production.</p>
+<p><strong>The wall between presentation and modelling has collapsed into one task.</strong></p>
+<p>One part of our dbt skill that is not quite right is generating optimal SQL. The dbt skill correctly generates models against staging and can build complex intermediate models, but it can create duplicate business rules or models.</p>
+<p>This is currently dealt with as a separate agent step that looks at what has been generated and checks whether it can be refactored. I think this is a good way of working, as it allows the business value to be delivered quickly, with a technical clean-up under the hood afterwards. This has little impact for smaller datasets, but would need work to push into the primary dbt skill for larger datasets.</p>
+<p>I can see a future where an agent call or service creates a new model that builds for the Streamlit agent, and then runs a validation agent to make sure we are not getting duplicate business rules or adding unnecessary complexity or cost.</p>
+      <figure>
+        <a href="../images/both-sides-in-one-call.png"><img src="../images/both-sides-in-one-call.png" alt="Both sides in one call: the stakeholder in the room says 'add a filter by suburb'. One call changes three files together — the Streamlit app, the dbt model and the schema yml with tests and docs. App, model and tests change together, in minutes."></a>
+        <figcaption>One request changes the app, the dbt model and the yml together.</figcaption>
+      </figure>
+    </article>
+    <nav class="prevnext">Previous: <a rel="prev" href="the-decision-point.html">The decision point</a> · Next: <a rel="next" href="skills-carry-the-standard.html">Skills carry the standard</a></nav>
+  </main>
+  <footer>
+    <p>© Nick Pinfold published 27Dec26, Updated 31Dec26. Licensed under <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International (CC BY 4.0)</a>. You may share, reuse and adapt this work, including in AI systems, as long as you credit Nick Pinfold. <a href="../licence.html">Licence details</a>.</p>
+  </footer>
+</body>
+</html>

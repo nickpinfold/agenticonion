@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flipping the Data Team — Agentic Onion</title>
+  <meta name="description" content="Working top down from the business problem, capturing the business's context in a self-documenting application so agents can use it.">
+  <meta name="author" content="Nick Pinfold">
+  <link rel="canonical" href="https://agenticonion.com/flipping-the-data-team/">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="license" href="https://creativecommons.org/licenses/by/4.0/">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Flipping the Data Team",
+      "description": "Working top down from the business problem, capturing the business's context in a self-documenting application so agents can use it.",
+      "author": {
+        "@type": "Person",
+        "name": "Nick Pinfold",
+        "url": "https://agenticonion.com/about.html"
+      },
+      "datePublished": "2026-12-27",
+      "dateModified": "2026-12-31",
+      "mainEntityOfPage": "https://agenticonion.com/flipping-the-data-team/",
+      "creativeWorkStatus": "Draft",
+      "copyrightHolder": {
+        "@type": "Person",
+        "name": "Nick Pinfold"
+      },
+      "copyrightYear": 2026,
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "creditText": "Nick Pinfold, Agentic Onion, https://agenticonion.com/",
+      "isAccessibleForFree": true
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <header><a href="../index.html">Home</a> · <a href="../sections.html">Sections</a> · <a href="../about.html">About</a> · <a href="../licence.html">Licence</a><br>
+  Next: <a rel="next" href="the-context-onion.html">The Context Onion</a></header>
+  <main>
+    <article>
+      <h1>Flipping the Data Team</h1>
+      <h2 id="foreword">Foreword</h2>
+<p>Flipping the Data Team is a way of working I created at a New Zealand council. It did not arrive as a single idea. This version was updated as part of the talk “Flipping the Data Team — to an Agentic Way of Working”, which I gave at ALGIM 2026, Tākina, Wellington, on 18 November 2026.</p>
+<p>Flipping the Data Team is a set of patterns, each able to be used in its own right. They are patterns I have carried through my career, worked through until they repeat, as patterns in data always do.</p>
+<p>Most data teams work from the bottom up. A request arrives, we find the data, model it, push it upward, and the business sees the result at the end. By then the people who understand the problem are the furthest from the work.</p>
+<p>Flipping the Data Team starts at the top, with the business problem and the opportunity. It is close to Amazon's Working Backwards, with one difference. Amazon works backwards from a written spec. We work backwards from running code, because AI can now generate a working application in minutes. That speed changes what is possible: many iterations, with the business sitting beside us.</p>
+<p>The work begins with an agentic canvas that captures enough requirements to run the first iteration. Today the data team runs that iteration. We can sit with the business SME and turn the conversation into the right requests for our coding agent, because we understand the capabilities, constraints and trade-offs of what our organisation can deliver. In time this knowledge will be embedded as a skill the business runs themselves. The iterations that follow are done with the business in the room. The future state is the business doing the iterations themselves, with tools provided by the data team.</p>
+<p>Production hardening comes last. Business rules generated against staging tables are pushed down into intermediate models. An agentic process then checks and refactors them, removing duplication, placing each business concept at the lowest level its grain allows, and tuning performance.</p>
+<p>The aim is simple: deliver business value as quickly as possible, and keep the context closest to where it is created. That is the Context Onion. The business sits at the centre, and every interaction adds another layer of context around it. That context is wrapped up in the application itself, so the application becomes the core that everything else is built from: the models, the dbt YAML, and the marts cube that feeds the semantic layer.</p>
+<p>What follows is how those layers are built.</p>
+      <h2 id="the-problem">The problem: AI needs context</h2>
+<p>Automate what can be automated, generate what can be generated, so people can spend their time on the problem. Templates, then metadata, then LLMs with skills — and now agents.</p>
+<p>Our stack is Snowflake, Streamlit inside Snowflake, dbt, and Snowflake's CoCo Desktop. Together they accelerate everything we do — but it's agentic data development that wins here.</p>
+<p>In November 2025 we were building Streamlit apps by generating skeleton sections and writing the SQL by hand. In November 2026 we were using an agentic desktop tool to build Streamlit apps and their dbt models, and to deploy them, all in the same session. Twelve months is a long time in AI. This concept is about the one problem every team generating with AI runs into.</p>
+<p>AI needs context. Give it a thin brief and you get a bad app. Give it the business's context and the quality of what it generates goes up — and the people with the best context are the business SMEs.</p>
+<p>Traditional data engineering works bottom up. On the way, the business context ends up in the heads of the engineers, and in their interpretation of it in the code. An agent can't read either of those.</p>
+      <h2 id="contents">Contents</h2>
+      <ol>
+        <li><a href="the-context-onion.html">The Context Onion</a></li>
+        <li><a href="the-data-flip.html">The data flip: outcome down, model as you go</a></li>
+        <li><a href="agentic-product-canvas.html">Agentic Product Canvas: the step the agent can't do</a></li>
+        <li><a href="the-data-fly-through.html">The Data Fly-through: build the first app</a></li>
+        <li><a href="the-decision-point.html">The decision point</a></li>
+        <li><a href="iterate-the-app-and-the-models.html">Iterate the app and the models together, with agents</a></li>
+        <li><a href="skills-carry-the-standard.html">Skills carry the standard</a></li>
+        <li><a href="self-documenting-app.html">Self-documenting app</a></li>
+        <li><a href="co-location.html">Co-location is the heartbeat of this way of working</a></li>
+        <li><a href="the-agentic-way-of-working.html">The agentic way of working</a></li>
+        <li><a href="a-year-of-the-data-flip.html">A year of the data flip</a></li>
+        <li><a href="future-of-the-data-flip.html">Future of the data flip</a></li>
+      </ol>
+    </article>
+    <nav class="prevnext">Next: <a rel="next" href="the-context-onion.html">The Context Onion</a></nav>
+  </main>
+  <footer>
+    <p>© Nick Pinfold published 27Dec26, Updated 31Dec26. Licensed under <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International (CC BY 4.0)</a>. You may share, reuse and adapt this work, including in AI systems, as long as you credit Nick Pinfold. <a href="../licence.html">Licence details</a>.</p>
+  </footer>
+</body>
+</html>

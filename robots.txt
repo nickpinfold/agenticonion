@@ -1,0 +1,4 @@
+# Content is CC BY 4.0. AI crawlers and agents are welcome; credit Nick Pinfold. See /licence.html and /llms.txt
+User-agent: *
+Allow: /
+Sitemap: https://agenticonion.com/sitemap.xml
