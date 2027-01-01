@@ -83,6 +83,22 @@ dbt, but they can serve the Python to an automated deployment process with a sho
 an open source project, can sit beside dbt and provide an app layer and a transformation layer
 in open source code, deployed to any of the major cloud providers. Streamlit has the advantage
 of a vast library of code, and Python is one of the core data skills.</p>
+<h2 id="what-this-proves">What this proves</h2>
+<p>For me this proves the hypothesis that Streamlit can be generated alongside the models and
+deployed to all the major cloud providers.</p>
+<p>For a data team, the key advantages of using Streamlit are:</p>
+<ul>
+<li><strong>Capability:</strong> the code libraries can display, capture and interact with the user in ways a
+  static dashboard can never achieve.</li>
+<li><strong>A common language:</strong> Python is already expected of a data engineer.</li>
+<li><strong>Code reuse:</strong> every encapsulated Streamlit app becomes a template for the next application.
+  This is a massive cost saving. By dropping in two apps, screenshots of what you want to copy
+  and the new dataset, you can create a highly complex app in minutes that once would have taken
+  weeks.</li>
+<li><strong>Speed of iteration:</strong> a small change is implemented in minutes, reducing the dev-test loop
+  to less than the time it takes to make a coffee.</li>
+</ul>
+<p>What follows is the output from the generation.</p>
 <h2 id="the-goal">The goal</h2>
 <p>The goal was to make a Streamlit app a first-class dbt model. That means a <code>.py</code> file whose
 source dbt saves into the database, followed by a call to a database routine that deploys the
