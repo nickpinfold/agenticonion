@@ -23,7 +23,7 @@
         "url": "https://agenticonion.com/about.html"
       },
       "datePublished": "2026-12-31",
-      "dateModified": "2026-12-31",
+      "dateModified": "2027-01-01",
       "mainEntityOfPage": "https://agenticonion.com/streamlit-deploy-via-dbt/",
       "creativeWorkStatus": "Draft",
       "copyrightHolder": {
@@ -68,6 +68,22 @@
   <main>
     <article>
       <h1>Streamlit deploy via dbt Core/Fusion</h1>
+<h2 id="why-i-ran-this-test">Why I ran this test</h2>
+<p>One of the key directives for talks at DataEngBytes is that they have to be vendor agnostic.
+Both my sessions, at DataEngBytes and at ALGIM, carried the same tag line: "Mine is Streamlit
+inside Snowflake but the pattern could apply to others." So I started by creating synthetic data
+for a fictional company, <a href="the-service-desk.html">the Kōwhai Cloud service desk</a>.</p>
+<p>Streamlit is open source and dbt is open source, so why not combine the deployment? The tables
+are deployed, and the Streamlit apps follow, picking up the table changes. The lineage follows
+too, showing in the DAG without a separate exposure.</p>
+<p>So could I run the same Streamlit app on many environments: locally over DuckDB, and on
+Snowflake, Databricks, GCP and Fabric? The results are below. Not all of them can deploy from
+dbt, but they can serve the Python to an automated deployment process with a short delay.</p>
+<p>This test was run by Claude Desktop on my home lab. Its purpose was to prove that Streamlit, as
+an open source project, can sit beside dbt and provide an app layer and a transformation layer
+in open source code, deployed to any of the major cloud providers. Streamlit has the advantage
+of a vast library of code, and Python is one of the core data skills.</p>
+<h2 id="the-goal">The goal</h2>
 <p>The goal was to make a Streamlit app a first-class dbt model. That means a <code>.py</code> file whose
 source dbt saves into the database, followed by a call to a database routine that deploys the
 app, all in one <code>dbt build</code>.</p>
@@ -194,7 +210,7 @@ until 7 December, when synthetic Wellington ticket locations and a map page were
     <nav class="prevnext">Next: <a rel="next" href="the-service-desk.html">The scenario: the Kōwhai Cloud service desk</a></nav>
   </main>
   <footer>
-    <p>© Nick Pinfold published 31Dec26. Licensed under <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International (CC BY 4.0)</a>. You may share, reuse and adapt this work, including in AI systems, as long as you credit Nick Pinfold. <a href="../licence.html">Licence details</a>.</p>
+    <p>© Nick Pinfold published 31Dec26, Updated 01Jan27. Licensed under <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International (CC BY 4.0)</a>. You may share, reuse and adapt this work, including in AI systems, as long as you credit Nick Pinfold. <a href="../licence.html">Licence details</a>.</p>
   </footer>
 </body>
 </html>
