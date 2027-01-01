@@ -57,25 +57,21 @@
 <text x="849" y="182" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="bold" fill="#29a8e0">Skills</text>
 <line x1="849" y1="194" x2="849" y2="334" stroke="#29a8e0" stroke-width="2.5"/>
 <circle cx="849" cy="347" r="12" fill="#29a8e0" stroke="#2d3e50" stroke-width="2"/>
-<text x="849" y="379" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#dbe3ec">Streamlit skill +</text>
-<text x="849" y="396" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#dbe3ec">dbt skill</text>
-<line x1="849" y1="404" x2="849" y2="528" stroke="#29a8e0" stroke-width="2.5"/>
+<text x="849" y="379" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#dbe3ec">Streamlit skill</text>
+<line x1="849" y1="387" x2="849" y2="528" stroke="#29a8e0" stroke-width="2.5"/>
 <circle cx="849" cy="541" r="12" fill="#29a8e0" stroke="#2d3e50" stroke-width="2"/>
 <text x="849" y="573" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#dbe3ec">Streamlit skill +</text>
 <text x="849" y="590" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#dbe3ec">dbt skill</text>
 <text x="982" y="182" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="bold" fill="#29a8e0">Streamlit</text>
 <line x1="982" y1="194" x2="982" y2="334" stroke="#29a8e0" stroke-width="2.5"/>
 <circle cx="982" cy="347" r="12" fill="#29a8e0" stroke="#2d3e50" stroke-width="2"/>
-<text x="982" y="379" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#dbe3ec">the first app</text>
-<line x1="982" y1="387" x2="982" y2="528" stroke="#29a8e0" stroke-width="2.5"/>
+<text x="982" y="379" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#dbe3ec">the first app, on queries</text>
+<text x="982" y="396" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#dbe3ec">or synthetic data</text>
+<line x1="982" y1="404" x2="982" y2="528" stroke="#29a8e0" stroke-width="2.5"/>
 <circle cx="982" cy="541" r="12" fill="#29a8e0" stroke="#2d3e50" stroke-width="2"/>
 <text x="982" y="573" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#dbe3ec">the app</text>
 <text x="1115" y="182" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="bold" fill="#29a8e0">dbt</text>
-<line x1="1115" y1="194" x2="1115" y2="334" stroke="#29a8e0" stroke-width="2.5"/>
-<circle cx="1115" cy="347" r="12" fill="#29a8e0" stroke="#2d3e50" stroke-width="2"/>
-<text x="1115" y="379" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#dbe3ec">first models,</text>
-<text x="1115" y="396" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#dbe3ec">in a branch</text>
-<line x1="1115" y1="404" x2="1115" y2="528" stroke="#29a8e0" stroke-width="2.5"/>
+<line x1="1115" y1="194" x2="1115" y2="528" stroke="#29a8e0" stroke-width="2.5"/>
 <circle cx="1115" cy="541" r="12" fill="#29a8e0" stroke="#2d3e50" stroke-width="2"/>
 <text x="1115" y="573" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#dbe3ec">models · yml · PR</text>
 <text x="28" y="630" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="25" font-style="italic" fill="#f5c242">People at every step. Agents where there's something to generate.</text>
