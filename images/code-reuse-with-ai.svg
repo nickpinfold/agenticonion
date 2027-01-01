@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2AA9E0"/>
+    </marker>
+    <g id="hex">
+      <polygon points="11,0 5.5,9.5 -5.5,9.5 -11,0 -5.5,-9.5 5.5,-9.5"/>
+    </g>
+  </defs>
+  <rect width="1280" height="720" fill="#ffffff"/>
+
+  <!-- Header -->
+  <text x="52" y="46" font-size="14" font-weight="700" fill="#2AA9E0" letter-spacing="5">FLIPPING THE DATA TEAM</text>
+  <text x="52" y="94" font-size="38" font-weight="800" fill="#1A2632">Code reuse with AI. <tspan fill="#2AA9E0">The Streamlit app as a template.</tspan></text>
+
+  <!-- ===== Card A: Occupancy ===== -->
+  <g>
+    <rect x="52" y="128" width="290" height="182" rx="10" fill="#ffffff" stroke="#E2E8EE" stroke-width="1.5"/>
+    <rect x="52" y="128" width="290" height="28" rx="10" fill="#16222E"/>
+    <rect x="52" y="146" width="290" height="10" fill="#16222E"/>
+    <text x="66" y="147" font-size="13" font-weight="700" fill="#ffffff">Occupancy</text>
+    <rect x="60" y="164" width="44" height="138" rx="6" fill="#F2F5F8"/>
+    <rect x="66" y="172" width="32" height="8" rx="3" fill="#C9D2DB"/>
+    <rect x="66" y="186" width="32" height="8" rx="3" fill="#C9D2DB"/>
+    <rect x="66" y="200" width="32" height="8" rx="3" fill="#C9D2DB"/>
+    <!-- hex map -->
+    <g fill="#2AA9E0">
+      <use href="#hex" transform="translate(180,215)" opacity="0.9"/>
+      <use href="#hex" transform="translate(203,215)" opacity="0.55"/>
+      <use href="#hex" transform="translate(157,215)" opacity="0.5"/>
+      <use href="#hex" transform="translate(191,196)" opacity="0.7"/>
+      <use href="#hex" transform="translate(168,196)" opacity="0.35"/>
+      <use href="#hex" transform="translate(214,196)" opacity="0.5"/>
+      <use href="#hex" transform="translate(180,234)" opacity="0.6"/>
+      <use href="#hex" transform="translate(203,234)" opacity="0.35"/>
+      <use href="#hex" transform="translate(226,215)" opacity="0.3"/>
+      <use href="#hex" transform="translate(157,234)" opacity="0.25"/>
+    </g>
+    <ellipse cx="192" cy="216" rx="66" ry="48" fill="none" stroke="#2AA9E0" stroke-width="3" stroke-dasharray="8 6"/>
+    <rect x="238" y="166" width="52" height="22" rx="11" fill="#2AA9E0"/>
+    <text x="264" y="181" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">PICK</text>
+    <text x="197" y="330" text-anchor="middle" font-size="13" fill="#8A94A0">existing product · the H3 map</text>
+  </g>
+
+  <!-- ===== Card B: Service Requests ===== -->
+  <g>
+    <rect x="380" y="128" width="290" height="182" rx="10" fill="#ffffff" stroke="#E2E8EE" stroke-width="1.5"/>
+    <rect x="380" y="128" width="290" height="28" rx="10" fill="#16222E"/>
+    <rect x="380" y="146" width="290" height="10" fill="#16222E"/>
+    <text x="394" y="147" font-size="13" font-weight="700" fill="#ffffff">Service Requests</text>
+    <!-- hour heatmap grid 8x5 -->
+    <g>
+      <g fill="#2AA9E0">
+        <rect x="420" y="180" width="20" height="16" opacity="0.15"/><rect x="444" y="180" width="20" height="16" opacity="0.35"/><rect x="468" y="180" width="20" height="16" opacity="0.6"/><rect x="492" y="180" width="20" height="16" opacity="0.9"/><rect x="516" y="180" width="20" height="16" opacity="0.7"/><rect x="540" y="180" width="20" height="16" opacity="0.4"/><rect x="564" y="180" width="20" height="16" opacity="0.2"/><rect x="588" y="180" width="20" height="16" opacity="0.15"/>
+        <rect x="420" y="200" width="20" height="16" opacity="0.2"/><rect x="444" y="200" width="20" height="16" opacity="0.5"/><rect x="468" y="200" width="20" height="16" opacity="0.85"/><rect x="492" y="200" width="20" height="16" opacity="1"/><rect x="516" y="200" width="20" height="16" opacity="0.8"/><rect x="540" y="200" width="20" height="16" opacity="0.5"/><rect x="564" y="200" width="20" height="16" opacity="0.25"/><rect x="588" y="200" width="20" height="16" opacity="0.15"/>
+        <rect x="420" y="220" width="20" height="16" opacity="0.15"/><rect x="444" y="220" width="20" height="16" opacity="0.3"/><rect x="468" y="220" width="20" height="16" opacity="0.55"/><rect x="492" y="220" width="20" height="16" opacity="0.75"/><rect x="516" y="220" width="20" height="16" opacity="0.55"/><rect x="540" y="220" width="20" height="16" opacity="0.3"/><rect x="564" y="220" width="20" height="16" opacity="0.15"/><rect x="588" y="220" width="20" height="16" opacity="0.1"/>
+        <rect x="420" y="240" width="20" height="16" opacity="0.1"/><rect x="444" y="240" width="20" height="16" opacity="0.2"/><rect x="468" y="240" width="20" height="16" opacity="0.35"/><rect x="492" y="240" width="20" height="16" opacity="0.5"/><rect x="516" y="240" width="20" height="16" opacity="0.35"/><rect x="540" y="240" width="20" height="16" opacity="0.2"/><rect x="564" y="240" width="20" height="16" opacity="0.1"/><rect x="588" y="240" width="20" height="16" opacity="0.1"/>
+        <rect x="420" y="260" width="20" height="16" opacity="0.1"/><rect x="444" y="260" width="20" height="16" opacity="0.15"/><rect x="468" y="260" width="20" height="16" opacity="0.25"/><rect x="492" y="260" width="20" height="16" opacity="0.3"/><rect x="516" y="260" width="20" height="16" opacity="0.25"/><rect x="540" y="260" width="20" height="16" opacity="0.15"/><rect x="564" y="260" width="20" height="16" opacity="0.1"/><rect x="588" y="260" width="20" height="16" opacity="0.1"/>
+      </g>
+      <text x="514" y="294" text-anchor="middle" font-size="10.5" fill="#8A94A0">hour of day →</text>
+    </g>
+    <ellipse cx="514" cy="226" rx="108" ry="58" fill="none" stroke="#2AA9E0" stroke-width="3" stroke-dasharray="8 6"/>
+    <rect x="600" y="166" width="52" height="22" rx="11" fill="#2AA9E0"/>
+    <text x="626" y="181" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">PICK</text>
+    <text x="525" y="330" text-anchor="middle" font-size="13" fill="#8A94A0">existing product · the hourly heat map</text>
+  </g>
+
+  <!-- ===== Card C: Benefit Overview ===== -->
+  <g>
+    <rect x="708" y="128" width="290" height="182" rx="10" fill="#ffffff" stroke="#E2E8EE" stroke-width="1.5"/>
+    <rect x="708" y="128" width="290" height="28" rx="10" fill="#16222E"/>
+    <rect x="708" y="146" width="290" height="10" fill="#16222E"/>
+    <text x="722" y="147" font-size="13" font-weight="700" fill="#ffffff">Benefit Overview</text>
+    <!-- KPI row -->
+    <g>
+      <rect x="722" y="168" width="80" height="40" rx="7" fill="#F2F7FA"/>
+      <text x="762" y="185" text-anchor="middle" font-size="13" font-weight="800" fill="#1A2632">348k</text>
+      <text x="762" y="200" text-anchor="middle" font-size="9.5" fill="#8A94A0">supported</text>
+      <rect x="810" y="168" width="80" height="40" rx="7" fill="#F2F7FA"/>
+      <text x="850" y="185" text-anchor="middle" font-size="13" font-weight="800" fill="#1A2632">+2.1%</text>
+      <text x="850" y="200" text-anchor="middle" font-size="9.5" fill="#8A94A0">vs last qtr</text>
+      <rect x="898" y="168" width="80" height="40" rx="7" fill="#F2F7FA"/>
+      <text x="938" y="185" text-anchor="middle" font-size="13" font-weight="800" fill="#1A2632">16</text>
+      <text x="938" y="200" text-anchor="middle" font-size="9.5" fill="#8A94A0">regions</text>
+    </g>
+    <polyline points="726,286 756,278 786,282 816,268 846,262 876,266 906,250 936,244 966,236" fill="none" stroke="#2AA9E0" stroke-width="3" stroke-linecap="round"/>
+    <ellipse cx="850" cy="188" rx="140" ry="34" fill="none" stroke="#2AA9E0" stroke-width="3" stroke-dasharray="8 6"/>
+    <rect x="722" y="216" width="52" height="22" rx="11" fill="#2AA9E0"/>
+    <text x="748" y="231" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">PICK</text>
+    <text x="853" y="330" text-anchor="middle" font-size="13" fill="#8A94A0">existing product · the KPI band</text>
+  </g>
+
+  <!-- ===== Prompt box ===== -->
+  <g>
+    <rect x="52" y="366" width="520" height="196" rx="12" fill="#16222E"/>
+    <circle cx="74" cy="388" r="5" fill="#E06C60"/><circle cx="92" cy="388" r="5" fill="#E0B25F"/><circle cx="110" cy="388" r="5" fill="#5FB86A"/>
+    <text x="72" y="424" font-size="15.5" font-family="Consolas, Menlo, monospace" fill="#8FD19E">&gt; Create a new Streamlit app on SUBJECT_AREA</text>
+    <text x="72" y="450" font-size="15.5" font-family="Consolas, Menlo, monospace" fill="#DDE5EC">  using the picked features, answering:</text>
+    <text x="72" y="478" font-size="15.5" font-family="Consolas, Menlo, monospace" fill="#DDE5EC">  • how many are supported — and is it changing?</text>
+    <text x="72" y="504" font-size="15.5" font-family="Consolas, Menlo, monospace" fill="#DDE5EC">  • where are they?</text>
+    <text x="72" y="530" font-size="15.5" font-family="Consolas, Menlo, monospace" fill="#DDE5EC">  • which hours drive demand?</text>
+  </g>
+
+  <path d="M 584 464 h 64" fill="none" stroke="#2AA9E0" stroke-width="4" marker-end="url(#arr)"/>
+  <text x="616" y="450" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2AA9E0">minutes</text>
+
+  <!-- ===== New app ===== -->
+  <g>
+    <rect x="662" y="360" width="404" height="208" rx="12" fill="#ffffff" stroke="#2AA9E0" stroke-width="2.5"/>
+    <rect x="662" y="360" width="404" height="30" rx="12" fill="#2AA9E0"/>
+    <rect x="662" y="380" width="404" height="10" fill="#2AA9E0"/>
+    <text x="678" y="381" font-size="14" font-weight="700" fill="#ffffff">SUBJECT_AREA Explorer</text>
+    <!-- combined: KPI row -->
+    <rect x="678" y="400" width="112" height="34" rx="6" fill="#F2F7FA"/>
+    <text x="734" y="415" text-anchor="middle" font-size="12" font-weight="800" fill="#1A2632">348k</text>
+    <text x="734" y="428" text-anchor="middle" font-size="9" fill="#8A94A0">supported</text>
+    <rect x="800" y="400" width="112" height="34" rx="6" fill="#F2F7FA"/>
+    <text x="856" y="415" text-anchor="middle" font-size="12" font-weight="800" fill="#1A2632">+2.1%</text>
+    <text x="856" y="428" text-anchor="middle" font-size="9" fill="#8A94A0">trend</text>
+    <rect x="922" y="400" width="112" height="34" rx="6" fill="#F2F7FA"/>
+    <text x="978" y="415" text-anchor="middle" font-size="12" font-weight="800" fill="#1A2632">10am</text>
+    <text x="978" y="428" text-anchor="middle" font-size="9" fill="#8A94A0">peak hour</text>
+    <!-- hex map small -->
+    <g fill="#2AA9E0">
+      <use href="#hex" transform="translate(742,492) scale(0.85)" opacity="0.9"/>
+      <use href="#hex" transform="translate(762,492) scale(0.85)" opacity="0.55"/>
+      <use href="#hex" transform="translate(722,492) scale(0.85)" opacity="0.45"/>
+      <use href="#hex" transform="translate(752,476) scale(0.85)" opacity="0.7"/>
+      <use href="#hex" transform="translate(732,476) scale(0.85)" opacity="0.35"/>
+      <use href="#hex" transform="translate(742,508) scale(0.85)" opacity="0.55"/>
+      <use href="#hex" transform="translate(762,508) scale(0.85)" opacity="0.3"/>
+    </g>
+    <text x="744" y="545" text-anchor="middle" font-size="10.5" fill="#8A94A0">where</text>
+    <!-- heatmap small -->
+    <g fill="#2AA9E0">
+      <rect x="836" y="466" width="17" height="13" opacity="0.2"/><rect x="856" y="466" width="17" height="13" opacity="0.5"/><rect x="876" y="466" width="17" height="13" opacity="0.9"/><rect x="896" y="466" width="17" height="13" opacity="0.7"/><rect x="916" y="466" width="17" height="13" opacity="0.35"/><rect x="936" y="466" width="17" height="13" opacity="0.15"/>
+      <rect x="836" y="482" width="17" height="13" opacity="0.3"/><rect x="856" y="482" width="17" height="13" opacity="0.7"/><rect x="876" y="482" width="17" height="13" opacity="1"/><rect x="896" y="482" width="17" height="13" opacity="0.8"/><rect x="916" y="482" width="17" height="13" opacity="0.45"/><rect x="936" y="482" width="17" height="13" opacity="0.2"/>
+      <rect x="836" y="498" width="17" height="13" opacity="0.15"/><rect x="856" y="498" width="17" height="13" opacity="0.4"/><rect x="876" y="498" width="17" height="13" opacity="0.6"/><rect x="896" y="498" width="17" height="13" opacity="0.45"/><rect x="916" y="498" width="17" height="13" opacity="0.25"/><rect x="936" y="498" width="17" height="13" opacity="0.1"/>
+    </g>
+    <text x="895" y="545" text-anchor="middle" font-size="10.5" fill="#8A94A0">when</text>
+    <rect x="964" y="522" width="90" height="24" rx="12" fill="#2F7A4D"/>
+    <text x="1009" y="538" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">from the skill</text>
+  </g>
+
+  <!-- feed lines from picks to new app -->
+  <path d="M 192 268 C 240 348, 480 330, 662 412" fill="none" stroke="#C9D2DB" stroke-width="2" stroke-dasharray="4 5"/>
+  <path d="M 514 288 C 560 330, 600 400, 662 470" fill="none" stroke="#C9D2DB" stroke-width="2" stroke-dasharray="4 5"/>
+  <path d="M 850 224 C 880 280, 880 320, 866 360" fill="none" stroke="#C9D2DB" stroke-width="2" stroke-dasharray="4 5"/>
+
+  <!-- Skills backbone band -->
+  <rect x="0" y="640" width="1280" height="52" fill="#16222E"/>
+  <text x="640" y="672" text-anchor="middle" font-size="16" fill="#DDE5EC"><tspan font-weight="800" fill="#2AA9E0" letter-spacing="2">SKILLS BACKBONE</tspan>   ·   conventions   ·   brand   ·   data patterns   ·   consistency is a property of the generation</text>
+</svg>
