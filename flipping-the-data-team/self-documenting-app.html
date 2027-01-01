@@ -103,6 +103,9 @@ where {{ is_true('d.is_public_holiday') }}
 <pre><code>Business hours are 08:00 to 18:00 on weekdays that are not public holidays. Time spent waiting on
 the customer does not count towards resolution.</code></pre>
 <p>The model, the test and the app carry the same rule, and all three are in the one project. <a href="../streamlit-deploy-via-dbt/the-code.html">The code</a> is published with this site.</p>
+      <h2 id="who-checks-the-comments">Who checks the comments</h2>
+<p>The agent writes the code and the comment together, so they cannot drift from each other. Both can still drift from what the business meant.</p>
+<p>Two things check that. The SME reads the app in the room and corrects it. The test fails when the rule is broken. The public-holiday test above is the example.</p>
       <h2 id="what-we-build-from-it">What we build from it</h2>
 <p>That self-documenting code is what we build from: the underlying tables, the yml, the tests, and any other markdown we keep alongside the code.</p>
 <p>The same context serves two ways: the business descriptions written in the room land in dbt, which generates a Snowflake semantic view and a Cortex agent you can ask questions of. A screen for the people who want a screen, an agent for the people who'd rather ask — both off the same self-documenting app.</p>
