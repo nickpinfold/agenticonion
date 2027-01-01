@@ -103,6 +103,18 @@
       <h2 id="one-request">What one request does</h2>
 <p>In the iteration, one request updates the Streamlit app and the dbt models together. CoCo creates the branch, raises the pull request for review, runs the changes on our development branch and deploys the app. See <a href="iterate-the-app-and-the-models.html">Iterate the app and the models together, with agents</a>.</p>
 <p>Every Streamlit app is deployed by the same procedure, so release and version control are the same from each development surface.</p>
+      <h2 id="governance">Governance</h2>
+<p>Every pull request is reviewed by a person in the data team before it is merged.</p>
+<p>There are many iterations in a day. A pull request is made up of one or more iterations.</p>
+<p>Models go out in branches. Apps are version controlled in a database.</p>
+<p>Production release is through the admin screen of the Data Product Generator, which only the data team has access to. That is what stops an app built in a business user's sandbox from reaching production without the data team.</p>
+<p>The data team has apps to watch cost. Business users build through the Data Product Generator, which uses tight skills to keep costs in control.</p>
+      <h2 id="limits">Limits</h2>
+<p>When the SME is not available, the work stops. No context means no ability to continue with agentic work.</p>
+<p>The SME does not have to be in the same room. We have run iteration sessions remotely, over Teams.</p>
+<p>We do not use this way of working for the technical components of a build.</p>
+<p>The duplicate business rules hurt when tracing back to the source: the same transformation is generated in more than one place, and it is not clear which columns it should come from.</p>
+<p>On another vendor's stack, the session handling and the data governance would change. <a href="../streamlit-deploy-via-dbt/index.html">Streamlit deploy via dbt Core/Fusion</a> runs the same app on five hosts.</p>
       <h2 id="what-we-learned">What we learned running CoCo</h2>
       <ul>
         <li>The biggest cost saver is the model setting. We set it to the automatic cost-efficient option.</li>

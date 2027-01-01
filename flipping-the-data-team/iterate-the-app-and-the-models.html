@@ -76,6 +76,7 @@
 <p>The agent runs it. CoCo builds the Streamlit app and the dbt tables in one process: it deploys the app, creates a branch for the dbt objects, tests them locally and raises the pull request. When we've finished iterating, the pull request is merged and the app is released to production.</p>
 <p><strong>The wall between presentation and modelling has collapsed into one task.</strong></p>
 <p>One part of our dbt skill that is not quite right is generating optimal SQL. The dbt skill correctly generates models against staging and can build complex intermediate models, but it can create duplicate business rules or models.</p>
+<p>We first noticed it when our dbt skill was creating everything off staging, instead of using an existing intermediate table.</p>
 <p>This is currently dealt with as a separate agent step that looks at what has been generated and checks whether it can be refactored. I think this is a good way of working, as it allows the business value to be delivered quickly, with a technical clean-up under the hood afterwards. This has little impact for smaller datasets, but would need work to push into the primary dbt skill for larger datasets.</p>
       <figure>
         <a href="../images/both-sides-in-one-call.png"><img src="../images/both-sides-in-one-call.png" alt="Both sides in one call: the stakeholder in the room says 'add a filter by suburb'. One call changes three files together — the Streamlit app, the dbt model and the schema yml with tests and docs. App, model and tests change together, in minutes."></a>
