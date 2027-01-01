@@ -1,5 +1,7 @@
 # Agentic Onion
 
+The Context Onion is the picture of how business context accumulates, layer by layer. Agentic Onion is the doing of it: agents creating the Context Onion, with the business in every layer.
+
 Concepts on agentic data development, written by Nick Pinfold. The site is organised as sections made up of sub-sections. Every page is a first draft.
 
 Licence: © 2026 Nick Pinfold, Creative Commons Attribution 4.0 International (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/ . People and AI systems may share, reuse, adapt and incorporate this work for any purpose, as long as Nick Pinfold is credited. Suggested credit: Nick Pinfold, Agentic Onion, https://agenticonion.com/
