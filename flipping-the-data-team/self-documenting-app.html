@@ -23,7 +23,7 @@
         "url": "https://agenticonion.com/about.html"
       },
       "datePublished": "2026-12-27",
-      "dateModified": "2026-12-27",
+      "dateModified": "2027-01-01",
       "mainEntityOfPage": "https://agenticonion.com/flipping-the-data-team/self-documenting-app.html",
       "creativeWorkStatus": "Draft",
       "copyrightHolder": {
@@ -69,10 +69,40 @@
   <main>
     <article>
       <h1>Self-documenting app</h1>
+<p>In the past we would receive a specification and start to build an app. Clarification sought during development or testing never flowed back into the documentation. The documentation was stale from the time it was written.</p>
+<p>Imagine a world where the app and the documentation are one. Any clarification from the business or from testing flows back into the app or the testing artefacts that form the data product. The data product is the set of models, the tests and the Streamlit app that deliver the business outcome.</p>
 <p><strong>By generating a self-documenting application, you solve the context problem — every ring of the onion, stored in one place, and reused many times.</strong></p>
+      <h2 id="what-it-means">What self-documenting means</h2>
 <p>Our skills have an instruction that all code is commented — so the app documents itself.</p>
+<p>The comments are written for the next LLM. Each iteration bakes context into comments and code. To an LLM that is a specification.</p>
+<p>What goes into the comments is the stakeholder's context from each iteration: business outcomes, expectations, definitions, business rules and decisions.</p>
 <p>The product becomes an app with its own specification built in. For the first time in my career, the documentation moves in line with the code — there's no requirements document to drift.</p>
+      <h2 id="written-as-we-iterate">Written as we iterate</h2>
 <p>The comments are written as we iterate, so every change to the app updates its specification too.</p>
+<p>One request shows it: 'add a filter by suburb' changes the Streamlit app, the dbt model and the yml in one pass. See <a href="iterate-the-app-and-the-models.html">Iterate the app and the models together, with agents</a>.</p>
+      <h2 id="one-rule">One rule, every place it lives</h2>
+<p>This example is from the synthetic service desk in <a href="../streamlit-deploy-via-dbt/index.html">Streamlit deploy via dbt Core/Fusion</a>. The rule is that the business-hours clock does not run on public holidays. It is written in three places in the data product.</p>
+<p>In the dbt model, as a comment at the top of the SQL:</p>
+<pre><code>-- Minutes each ticket spent in each status, on both SLA clocks:
+--   calendar minutes  every minute (the 24x7 clock, used for P1)
+--   business minutes  only 08:00-18:00 on business days, so nights, weekends
+--                     and New Zealand public holidays do not count</code></pre>
+<p>In the test, which fails if the rule is broken:</p>
+<pre><code>-- A ticket raised and answered on the same public holiday spent no business
+-- minutes waiting: the business-hours clock does not run on holidays.
+select f.ticket_id
+from {{ ref('fct_ticket') }} as f
+inner join {{ ref('dim_date') }} as d
+    on d.calendar_date = f.created_date
+where {{ is_true('d.is_public_holiday') }}
+  and f.sla_clock = 'business_hours'
+  and cast(f.first_responded_at as date) = f.created_date
+  and f.response_minutes &gt; 0</code></pre>
+<p>In the Streamlit app, on the screen the business reads:</p>
+<pre><code>Business hours are 08:00 to 18:00 on weekdays that are not public holidays. Time spent waiting on
+the customer does not count towards resolution.</code></pre>
+<p>The model, the test and the app carry the same rule, and all three are in the one project. <a href="../streamlit-deploy-via-dbt/the-code.html">The code</a> is published with this site.</p>
+      <h2 id="what-we-build-from-it">What we build from it</h2>
 <p>That self-documenting code is what we build from: the underlying tables, the yml, the tests, and any other markdown we keep alongside the code.</p>
 <p>The same context serves two ways: the business descriptions written in the room land in dbt, which generates a Snowflake semantic view and a Cortex agent you can ask questions of. A screen for the people who want a screen, an agent for the people who'd rather ask — both off the same self-documenting app.</p>
 <p><strong>The specification isn't a document any more. It ships as part of the app.</strong></p>
@@ -80,7 +110,7 @@
     <nav class="prevnext">Previous: <a rel="prev" href="the-context-onion.html">The Context Onion</a> · Next: <a rel="next" href="skills-carry-the-standard.html">Skills carry the standard</a></nav>
   </main>
   <footer>
-    <p>© Nick Pinfold published 27Dec26. Licensed under <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International (CC BY 4.0)</a>. You may share, reuse and adapt this work, including in AI systems, as long as you credit Nick Pinfold. <a href="../licence.html">Licence details</a>.</p>
+    <p>© Nick Pinfold published 27Dec26, Updated 01Jan27. Licensed under <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International (CC BY 4.0)</a>. You may share, reuse and adapt this work, including in AI systems, as long as you credit Nick Pinfold. <a href="../licence.html">Licence details</a>.</p>
   </footer>
 </body>
 </html>
