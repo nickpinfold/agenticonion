@@ -84,14 +84,17 @@
 <p>The agent is CoCo, Snowflake's CoCo Desktop. It is a coding agent that runs on the desktop and is connected to the data platform. It can see our file system, including the project folder and the git repository, and it can query the database.</p>
 <p>CoCo works within our existing role-based access. It starts with the user's default role and can only do what that role permits.</p>
 <p>Everything we do is captured in skills. There are two core ones, Streamlit and dbt, each with sub-skills. When something comes out wrong we fix the skill, not just the code. See <a href="skills-carry-the-standard.html">Skills carry the standard</a>.</p>
-      <h2 id="plan-build-implement">How a session runs: Plan, Build, Implement</h2>
-<p>Every piece of work follows the same development cycle.</p>
+      <h2 id="plan-build-implement">How a piece of work runs</h2>
+<p>We follow a rough pattern, but each piece of work is different:</p>
       <ol>
-        <li><strong>Plan.</strong> The session starts in Plan mode, to plan and validate the architecture.</li>
-        <li><strong>Build.</strong> The artefacts are built in the project's directory, so they can be validated as correct.</li>
-        <li><strong>Implement.</strong> CoCo takes the scripts, implements them, tests the results and creates a test report. It also uses Playwright to provide a slide deck of the Streamlit app.</li>
+        <li>We set up the project at work-item level, with one or more sessions used under the project as we iterate.</li>
+        <li>After the canvas session we take the canvas, any transcripts and any supporting documents, and ask CoCo to build and deploy the first Streamlit app, passing in the product code. If the data is not immediately available, we can ask CoCo to use synthetic data.</li>
+        <li>The next few iterations are done by the data team, to tidy up the app for the first Data Fly-through, where we transcribe the meeting to get feedback from the business.</li>
+        <li>These first sessions are a little longer, as we identify the source systems and intermediate models that need building to get an app that will iterate quickly.</li>
+        <li>The co-labs continue to iterate. We can parallelise the model builds if they are large, with new sessions using takeouts between sessions, or iterate small model changes with the Streamlit app. The key is the iteration speed, to keep the SME engaged.</li>
+        <li>Implementation is progressive: models and yml in dbt in branches, and the Streamlit app deployed to our test environment, in the same sessions.</li>
+        <li>Production implementation of the Streamlit app is an admin function, part of our Streamlit app Data Product Generator, which provides a Streamlit access plane to the same skills and interfaces.</li>
       </ol>
-<p>A person checks the results before the changes are pushed for deployment. The agents prepare it. A person presses the button.</p>
       <h2 id="projects-and-sessions">Projects and concurrent sessions</h2>
 <p>We use projects in CoCo Desktop, one for each business request. Create the project, drop the files in its folder and get CoCo to build.</p>
 <p>Projects allow multiple concurrent sessions, all following the same development cycle. We use worktrees to run concurrent branches across projects. That is mostly kicking off tasks at night and following up in the morning.</p>
@@ -99,15 +102,12 @@
       <h2 id="one-request">What one request does</h2>
 <p>In the iteration, one request updates the Streamlit app and the dbt models together. CoCo creates the branch, raises the pull request for review, runs the changes on our development branch and deploys the app. See <a href="iterate-the-app-and-the-models.html">Iterate the app and the models together, with agents</a>.</p>
 <p>Every Streamlit app is deployed by the same procedure, so release and version control are the same from each development surface.</p>
-      <h2 id="models-in-a-branch">The models arrive with the first app</h2>
-<p>In the fly-through pattern the models normally come after the first iteration. The reality now is that the agent can build the app and the dbt models together in that first iteration, in minutes, with the models held securely in a branch that can be abandoned.</p>
       <h2 id="what-we-learned">What we learned running CoCo</h2>
       <ul>
         <li>The biggest cost saver is the model setting. We set it to the automatic cost-efficient option.</li>
         <li>Starting a project costs more than iterating on it.</li>
-        <li>Give it only to experienced users, each with their own sandbox database.</li>
+        <li>Give it only to experienced business users, each with their own sandbox database.</li>
       </ul>
-<p><strong>People at every step. Agents where there's something to generate.</strong></p>
     </article>
     <nav class="prevnext">Previous: <a rel="prev" href="co-location.html">Co-location</a> · Next: <a rel="next" href="a-year-of-the-data-flip.html">A year of the data flip</a></nav>
   </main>
