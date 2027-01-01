@@ -90,7 +90,7 @@
       <ol>
         <li>We set up the project at work-item level, with one or more sessions used under the project as we iterate.</li>
         <li>After the canvas session we take the canvas, any transcripts and any supporting documents, and ask CoCo to build and deploy the first Streamlit app, calling the product procedure, which returns the product code for further iterations. If the data is not immediately available, we can ask CoCo to use synthetic data.</li>
-        <li>The next few iterations are done by the data team, to tidy up the app for the first Data Fly-through, where we transcribe the meeting to get feedback from the business.</li>
+        <li>The next few iterations are done by the data team before the next meeting, to tidy up the app for the first Data Fly-through the next day, where we transcribe the meeting to get feedback from the business.</li>
         <li>These first sessions are a little longer, as we identify the source systems and intermediate models that need building to get an app that will iterate quickly.</li>
         <li>The co-labs continue to iterate. We can parallelise the model builds if they are large, with new sessions using takeouts between sessions, or iterate small model changes with the Streamlit app. The key is the iteration speed, to keep the SME engaged.</li>
         <li>Implementation is progressive: models and yml in dbt in branches, and the Streamlit app deployed to our test environment, in the same sessions.</li>
@@ -108,7 +108,8 @@
 <p>There are many iterations in a day. A pull request is made up of one or more iterations.</p>
 <p>Models go out in branches. Apps are version controlled in a database.</p>
 <p>Production release is through the admin screen of the Data Product Generator, which only the data team has access to. That is what stops an app built in a business user's sandbox from reaching production without the data team.</p>
-<p>The data team has apps to watch cost. Business users build through the Data Product Generator, which uses tight skills to keep costs in control.</p>
+<p>The data team has apps to watch cost. The Data Product Generator uses tight skills to keep costs in control.</p>
+<p>Business users can build in CoCo Desktop, in their own sandbox, or through the Data Product Generator. CoCo Desktop exposes an agent procedure call, which wraps the same procedures the Streamlit app uses. Both interfaces use the same core functionality, so you can flip between them.</p>
       <h2 id="limits">Limits</h2>
 <p>When the SME is not available, the work stops. No context means no ability to continue with agentic work.</p>
 <p>The SME does not have to be in the same room. We have run iteration sessions remotely, over Teams.</p>
