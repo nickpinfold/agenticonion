@@ -64,7 +64,7 @@
 </head>
 <body>
   <header><a href="../index.html">Home</a> · <a href="../sections.html">Sections</a> · <a href="../about.html">About</a> · <a href="../licence.html">Licence</a><br>
-  Next: <a rel="next" href="the-service-desk.html">The scenario: the Kōwhai Cloud service desk</a></header>
+  Next: <a rel="next" href="the-goal-and-findings.html">The goal and the findings</a></header>
   <main>
     <article>
       <h1>Streamlit deploy via dbt Core/Fusion</h1>
@@ -97,121 +97,23 @@ deployed to all the major cloud providers.</p>
   weeks.</li>
 <li><strong>Speed of iteration:</strong> a small change is implemented in minutes, reducing the dev-test loop
   to less than the time it takes to make a coffee.</li>
+<li><strong>Lineage:</strong> the app becomes part of the lineage, either inside dbt or as an auto-generated
+  exposure.</li>
 </ul>
+<p>The lineage graph, drawn from the dbt manifest, shows the app as an ordinary node downstream of
+the marts.</p>
+<figure>
+<a href="../images/sdbt-lineage.svg"><img src="../images/sdbt-lineage.svg" alt="Service desk lineage, from RAW seeds to the Streamlit app, in six columns: eight RAW seeds, eight staging views, four intermediate views, the dimensions and fact (dim_agent, dim_customer, dim_date, fct_ticket), four app-facing marts (mart_agent_monthly, mart_sla_daily, mart_ticket_location_monthly, mart_backlog_daily) and the Streamlit app, app_service_desk, on the right. The four app-facing marts and fct_ticket flow into the app. Each box shows the model name, its materialisation, its schema and its tests."></a>
+<figcaption>The service desk lineage, drawn from the dbt manifest. The app, <code>app_service_desk</code>, is the last node on the right.</figcaption>
+</figure>
+
 <p>What follows is the output from the Claude Desktop generation. It is there so you can see
 whether the pattern works for you, how it could be used, or whether anyone would like to
 implement it. It is there to spark a discussion about where apps and dashboards should sit: in
 open source code, or in a vendor's proprietary or non-code solution.</p>
-<h2 id="the-goal">The goal</h2>
-<p>The goal was to make a Streamlit app a first-class dbt model. That means a <code>.py</code> file whose
-source dbt saves into the database, followed by a call to a database routine that deploys the
-app, all in one <code>dbt build</code>.</p>
-<p><strong>It works, and needs less engine change than expected.</strong></p>
-<ul>
-<li><strong>dbt Core 1.12.7 needs no change at all.</strong> It already resolves the materialisation macro and
-  asks it which languages it supports.</li>
-<li><strong>The v2 engine (the Fusion lineage) needs a small patch.</strong> It rejects the app at parse with a
-  fixed allowlist. The patch is about 54 lines of production code across three files. It is
-  built from source, tested, and proven end to end.</li>
-</ul>
-<p>The proof is a complete, synthetic project: a service desk for a fictional company, <strong>Kōwhai
-Cloud</strong>. One <code>dbt build</code> lands 8 RAW tables and runs staging, intermediate and marts. It runs 51
-tests, then deploys the Streamlit app that reads the marts: 80 nodes in all. (It was 67 nodes
-until 7 December, when synthetic Wellington ticket locations and a map page were added.)</p>
-<p><strong>The same project and the same app run on five hosts:</strong></p>
-<ul>
-<li><strong>DuckDB</strong>, locally;</li>
-<li><strong>Snowflake</strong>, as Streamlit in Snowflake;</li>
-<li><strong>Databricks</strong>, as a Databricks App;</li>
-<li><strong>BigQuery</strong>, with the app as a private <strong>Cloud Run</strong> service;</li>
-<li><strong>Microsoft Fabric</strong>, with the app running in the browser (stlite) as a protected <strong>Fabric App</strong>.</li>
-</ul>
-<p>Twelve numeric checks agree exactly across all five (7 and 11 December).</p>
-<table>
-<thead>
-<tr>
-<th>Question</th>
-<th>Answer</th>
-<th>Status</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Can a <code>.py</code> model use a custom materialisation?</td>
-<td><strong>Yes on stock dbt Core 1.12.7</strong>, no engine change</td>
-<td>EXECUTED, 4 Dec</td>
-</tr>
-<tr>
-<td>Does dbt save the app source into the database?</td>
-<td><strong>Yes, byte-identical</strong> to the file: 19,336 characters, hash <code>a9fed971…</code>; since the map, 26,432 characters, hash <code>096f3780…</code></td>
-<td>EXECUTED, 4 and 7 Dec</td>
-</tr>
-<tr>
-<td>Does it then call a routine to deploy the app?</td>
-<td><strong>Yes</strong>, and the routine's result is recorded back in dbt</td>
-<td>EXECUTED, 4 Dec</td>
-</tr>
-<tr>
-<td>Is Fusion locked out by dbt Labs licensing?</td>
-<td><strong>No.</strong> The v2 engine source is Apache 2.0</td>
-<td>REASONED</td>
-</tr>
-<tr>
-<td>Is an engine patch needed for v2?</td>
-<td><strong>Yes</strong>, about 54 lines across three files, plus tests</td>
-<td>EXECUTED</td>
-</tr>
-<tr>
-<td>Does the stock v2 engine reject the service desk?</td>
-<td><strong>Yes</strong>, with dbt1005 at parse</td>
-<td>EXECUTED, 4 Dec</td>
-</tr>
-<tr>
-<td>Does the patched v2 engine build it?</td>
-<td><strong>Yes</strong>: 67 of 67 on 4 Dec and 80 of 80 on 8 Dec, each with the <strong>same app hash</strong> as dbt 1.12.7</td>
-<td>EXECUTED, 4 and 8 Dec</td>
-</tr>
-<tr>
-<td>Does the patch break anything?</td>
-<td><strong>No regressions found.</strong> 1,287 tests pass before it and 1,294 after (the 7 new ones added); <code>dbt-parser</code> rerun on 4 Dec: 506 of 506</td>
-<td>EXECUTED</td>
-</tr>
-<tr>
-<td>Does an app edit redeploy, and an unchanged run skip?</td>
-<td><strong>Yes, on both engines</strong></td>
-<td>EXECUTED, 4 Dec</td>
-</tr>
-<tr>
-<td>Does it deploy a working app on Snowflake?</td>
-<td><strong>Yes.</strong> 67 of 67; the app runs in Snowsight. 80 of 80 on 7 Dec, map version live but not yet opened</td>
-<td>EXECUTED, 3 and 7 Dec</td>
-</tr>
-<tr>
-<td>On Databricks?</td>
-<td><strong>Yes.</strong> 67 of 67; a deployer script publishes the queued app; all tabs render. 80 of 80 on 7 Dec, redeployed, not yet opened</td>
-<td>EXECUTED, 3 and 7 Dec</td>
-</tr>
-<tr>
-<td>On Google Cloud?</td>
-<td><strong>Yes.</strong> 80 of 80 on BigQuery; a deployer builds a private Cloud Run service; every tab, including the map, renders</td>
-<td>EXECUTED, 7 Dec</td>
-</tr>
-<tr>
-<td>On Microsoft Fabric?</td>
-<td><strong>Yes.</strong> 80 of 80 on a Fabric Warehouse; the app runs in the browser (stlite) as a Fabric App behind Entra sign-in; every tab renders</td>
-<td>EXECUTED, 11 Dec</td>
-</tr>
-<tr>
-<td>Do the hosts give the same numbers?</td>
-<td><strong>Yes.</strong> Twelve checks are identical on DuckDB, Snowflake, Databricks, BigQuery and Fabric</td>
-<td>EXECUTED, 7 and 11 Dec</td>
-</tr>
-</tbody>
-</table>
-<h2 id="how-to-read-the-findings">How to read the findings</h2>
-<p>Every finding is marked <strong>EXECUTED</strong> (run, with evidence) or <strong>REASONED</strong> (from reading source, not run). The engine patch has not been pushed: no GitHub fork, no issue, no PR.</p>
 <h2 id="pages">Pages</h2>
 <ol>
+<li><a href="the-goal-and-findings.html">The goal and the findings</a>: The goal, the result on dbt Core and the v2 engine, the five hosts, and the table of findings, each marked as executed or reasoned.</li>
 <li><a href="the-service-desk.html">The scenario: the Kōwhai Cloud service desk</a>: A complete, synthetic dbt project: a service desk for a fictional company, with RAW seeds, staging, intermediate and marts, and the Streamlit app that reads them.</li>
 <li><a href="how-an-app-becomes-a-dbt-model.html">How an app becomes a dbt model</a>: The app is a .py model with an inert model() stub. The streamlit materialisation stores its source, commits, calls a deploy routine and records the result.</li>
 <li><a href="proof-on-dbt-core.html">Proof on stock dbt Core 1.12.7: no engine change</a>: dbt Core 1.x asks the materialisation macro which languages it supports, so a custom materialisation that declares python runs a .py model with no engine change.</li>
@@ -226,7 +128,7 @@ until 7 December, when synthetic Wellington ticket locations and a map page were
 <p>The dbt project and the engine patch are in this site's repository: <a href="https://github.com/nickpinfold/agenticonion/tree/main/streamlit-deploy-via-dbt">github.com/nickpinfold/agenticonion, folder streamlit-deploy-via-dbt</a>. See <a href="the-code.html">The code</a>.</p>
 
     </article>
-    <nav class="prevnext">Next: <a rel="next" href="the-service-desk.html">The scenario: the Kōwhai Cloud service desk</a></nav>
+    <nav class="prevnext">Next: <a rel="next" href="the-goal-and-findings.html">The goal and the findings</a></nav>
   </main>
   <footer>
     <p>© Nick Pinfold published 31Dec26, Updated 01Jan27. Licensed under <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International (CC BY 4.0)</a>. You may share, reuse and adapt this work, including in AI systems, as long as you credit Nick Pinfold. <a href="../licence.html">Licence details</a>.</p>
