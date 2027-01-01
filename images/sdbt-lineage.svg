@@ -1,0 +1,198 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2308 668" width="2308" height="668" font-family="Segoe UI, Arial, sans-serif">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7C8798"/></marker></defs>
+<rect width="2308" height="668" fill="#FFFFFF"/>
+<text x="40" y="40" font-size="24" font-weight="700" fill="#0F172A">Service desk lineage: RAW seeds to the Streamlit app</text>
+<text x="40" y="64" font-size="13.5" fill="#475569">29 nodes (8 seeds, 21 models including the app), 40 ref() edges, 51 tests. Box: name; materialisation, schema, tests on that model (a relationships test counts on both of its models).</text>
+<text x="40" y="98" font-size="13" font-weight="700" fill="#8A94A6" letter-spacing="0.4">RAW SEEDS</text>
+<text x="372" y="98" font-size="13" font-weight="700" fill="#0E7490" letter-spacing="0.4">STAGING</text>
+<text x="704" y="98" font-size="13" font-weight="700" fill="#C2711C" letter-spacing="0.4">INTERMEDIATE</text>
+<text x="1368" y="98" font-size="13" font-weight="700" fill="#2F5FA7" letter-spacing="0.4">MARTS: DIMENSIONS AND FACT</text>
+<text x="1700" y="98" font-size="13" font-weight="700" fill="#1D3F7A" letter-spacing="0.4">MARTS: APP-FACING</text>
+<text x="2032" y="98" font-size="13" font-weight="700" fill="#7A3DB8" letter-spacing="0.4">STREAMLIT APP</text>
+<path d="M608,327.0 C655.0,327.0 655.0,323.0 702,323.0" fill="none" stroke="#7C8798" stroke-width="1.2" opacity="0.6" marker-end="url(#arrow)"><title>stg_public_holidays → int_calendar_days</title></path>
+<path d="M940,405.0 C987.0,405.0 987.0,309.0 1034,309.0" fill="none" stroke="#7C8798" stroke-width="1.2" opacity="0.6" marker-end="url(#arrow)"><title>int_ticket_status_intervals → int_ticket_clock_minutes</title></path>
+<path d="M940,323.0 C987.0,323.0 987.0,309.0 1034,309.0" fill="none" stroke="#7C8798" stroke-width="1.2" opacity="0.6" marker-end="url(#arrow)"><title>int_calendar_days → int_ticket_clock_minutes</title></path>
+<path d="M608,389.0 C656.0,389.0 656.0,282.0 704,282.0 L940,282.0 C987.0,282.0 987.0,371.0 1034,371.0" fill="none" stroke="#7C8798" stroke-width="1.2" opacity="0.6" marker-end="url(#arrow)"><title>stg_ticket_events → int_ticket_milestones</title></path>
+<path d="M940,405.0 C987.0,405.0 987.0,371.0 1034,371.0" fill="none" stroke="#7C8798" stroke-width="1.2" opacity="0.6" marker-end="url(#arrow)"><title>int_ticket_status_intervals → int_ticket_milestones</title></path>
+<path d="M608,389.0 C655.0,389.0 655.0,405.0 702,405.0" fill="none" stroke="#7C8798" stroke-width="1.2" opacity="0.6" marker-end="url(#arrow)"><title>stg_ticket_events → int_ticket_status_intervals</title></path>
+<path d="M608,141.0 C656.0,141.0 656.0,234.0 704,234.0 L940,234.0 C988.0,234.0 988.0,232.0 1036,232.0 L1272,232.0 C1319.0,232.0 1319.0,237.0 1366,237.0" fill="none" stroke="#7C8798" stroke-width="1.2" opacity="0.6" marker-end="url(#arrow)"><title>stg_agents → dim_agent</title></path>
+<path d="M608,265.0 C656.0,265.0 656.0,246.0 704,246.0 L940,246.0 C988.0,246.0 988.0,244.0 1036,244.0 L1272,244.0 C1319.0,244.0 1319.0,299.0 1366,299.0" fill="none" stroke="#7C8798" stroke-width="1.2" opacity="0.6" marker-end="url(#arrow)"><title>stg_customers → dim_customer</title></path>
+<path d="M940,323.0 C988.0,323.0 988.0,436.0 1036,436.0 L1272,436.0 C1319.0,436.0 1319.0,423.0 1366,423.0" fill="none" stroke="#7C8798" stroke-width="1.2" opacity="0.6" marker-end="url(#arrow)"><title>int_calendar_days → dim_date</title></path>
+<path d="M608,575.0 C656.0,575.0 656.0,446.0 704,446.0 L940,446.0 C988.0,446.0 988.0,424.0 1036,424.0 L1272,424.0 C1319.0,424.0 1319.0,361.0 1366,361.0" fill="none" stroke="#7C8798" stroke-width="1.2" opacity="0.6" marker-end="url(#arrow)"><title>stg_tickets → fct_ticket</title></path>
+<path d="M1272,371.0 C1319.0,371.0 1319.0,361.0 1366,361.0" fill="none" stroke="#7C8798" stroke-width="1.2" opacity="0.6" marker-end="url(#arrow)"><title>int_ticket_milestones → fct_ticket</title></path>
+<path d="M1272,309.0 C1319.0,309.0 1319.0,361.0 1366,361.0" fill="none" stroke="#7C8798" stroke-width="1.2" opacity="0.6" marker-end="url(#arrow)"><title>int_ticket_clock_minutes → fct_ticket</title></path>
+<path d="M608,451.0 C656.0,451.0 656.0,364.0 704,364.0 L940,364.0 C988.0,364.0 988.0,412.0 1036,412.0 L1272,412.0 C1319.0,412.0 1319.0,361.0 1366,361.0" fill="none" stroke="#7C8798" stroke-width="1.2" opacity="0.6" marker-end="url(#arrow)"><title>stg_sla_policies → fct_ticket</title></path>
+<path d="M608,265.0 C656.0,265.0 656.0,270.0 704,270.0 L940,270.0 C988.0,270.0 988.0,268.0 1036,268.0 L1272,268.0 C1319.0,268.0 1319.0,361.0 1366,361.0" fill="none" stroke="#7C8798" stroke-width="1.2" opacity="0.6" marker-end="url(#arrow)"><title>stg_customers → fct_ticket</title></path>
+<path d="M608,203.0 C656.0,203.0 656.0,258.0 704,258.0 L940,258.0 C988.0,258.0 988.0,256.0 1036,256.0 L1272,256.0 C1319.0,256.0 1319.0,361.0 1366,361.0" fill="none" stroke="#7C8798" stroke-width="1.2" opacity="0.6" marker-end="url(#arrow)"><title>stg_csat_responses → fct_ticket</title></path>
+<path d="M1604,361.0 C1651.0,361.0 1651.0,255.0 1698,255.0" fill="none" stroke="#7C8798" stroke-width="1.2" opacity="0.6" marker-end="url(#arrow)"><title>fct_ticket → mart_agent_monthly</title></path>
+<path d="M1604,237.0 C1651.0,237.0 1651.0,255.0 1698,255.0" fill="none" stroke="#7C8798" stroke-width="1.2" opacity="0.6" marker-end="url(#arrow)"><title>dim_agent → mart_agent_monthly</title></path>
+<path d="M1604,423.0 C1651.0,423.0 1651.0,461.0 1698,461.0" fill="none" stroke="#7C8798" stroke-width="1.2" opacity="0.6" marker-end="url(#arrow)"><title>dim_date → mart_backlog_daily</title></path>
+<path d="M608,451.0 C656.0,451.0 656.0,470.0 704,470.0 L940,470.0 C988.0,470.0 988.0,472.0 1036,472.0 L1272,472.0 C1320.0,472.0 1320.0,488.0 1368,488.0 L1604,488.0 C1651.0,488.0 1651.0,461.0 1698,461.0" fill="none" stroke="#7C8798" stroke-width="1.2" opacity="0.6" marker-end="url(#arrow)"><title>stg_sla_policies → mart_backlog_daily</title></path>
+<path d="M1604,361.0 C1651.0,361.0 1651.0,461.0 1698,461.0" fill="none" stroke="#7C8798" stroke-width="1.2" opacity="0.6" marker-end="url(#arrow)"><title>fct_ticket → mart_backlog_daily</title></path>
+<path d="M940,405.0 C988.0,405.0 988.0,460.0 1036,460.0 L1272,460.0 C1320.0,460.0 1320.0,476.0 1368,476.0 L1604,476.0 C1651.0,476.0 1651.0,461.0 1698,461.0" fill="none" stroke="#7C8798" stroke-width="1.2" opacity="0.6" marker-end="url(#arrow)"><title>int_ticket_status_intervals → mart_backlog_daily</title></path>
+<path d="M608,575.0 C656.0,575.0 656.0,482.0 704,482.0 L940,482.0 C988.0,482.0 988.0,484.0 1036,484.0 L1272,484.0 C1320.0,484.0 1320.0,500.0 1368,500.0 L1604,500.0 C1651.0,500.0 1651.0,461.0 1698,461.0" fill="none" stroke="#7C8798" stroke-width="1.2" opacity="0.6" marker-end="url(#arrow)"><title>stg_tickets → mart_backlog_daily</title></path>
+<path d="M1604,361.0 C1651.0,361.0 1651.0,317.0 1698,317.0" fill="none" stroke="#7C8798" stroke-width="1.2" opacity="0.6" marker-end="url(#arrow)"><title>fct_ticket → mart_sla_daily</title></path>
+<path d="M1604,423.0 C1651.0,423.0 1651.0,317.0 1698,317.0" fill="none" stroke="#7C8798" stroke-width="1.2" opacity="0.6" marker-end="url(#arrow)"><title>dim_date → mart_sla_daily</title></path>
+<path d="M1604,361.0 C1651.0,361.0 1651.0,399.0 1698,399.0" fill="none" stroke="#7C8798" stroke-width="1.2" opacity="0.6" marker-end="url(#arrow)"><title>fct_ticket → mart_ticket_location_monthly</title></path>
+<path d="M608,513.0 C656.0,513.0 656.0,458.0 704,458.0 L940,458.0 C988.0,458.0 988.0,448.0 1036,448.0 L1272,448.0 C1320.0,448.0 1320.0,464.0 1368,464.0 L1604,464.0 C1651.0,464.0 1651.0,399.0 1698,399.0" fill="none" stroke="#7C8798" stroke-width="1.2" opacity="0.6" marker-end="url(#arrow)"><title>stg_ticket_locations → mart_ticket_location_monthly</title></path>
+<path d="M1604,423.0 C1651.0,423.0 1651.0,399.0 1698,399.0" fill="none" stroke="#7C8798" stroke-width="1.2" opacity="0.6" marker-end="url(#arrow)"><title>dim_date → mart_ticket_location_monthly</title></path>
+<path d="M276,141.0 C323.0,141.0 323.0,141.0 370,141.0" fill="none" stroke="#7C8798" stroke-width="1.2" opacity="0.6" marker-end="url(#arrow)"><title>raw_agents → stg_agents</title></path>
+<path d="M276,203.0 C323.0,203.0 323.0,203.0 370,203.0" fill="none" stroke="#7C8798" stroke-width="1.2" opacity="0.6" marker-end="url(#arrow)"><title>raw_csat_responses → stg_csat_responses</title></path>
+<path d="M276,265.0 C323.0,265.0 323.0,265.0 370,265.0" fill="none" stroke="#7C8798" stroke-width="1.2" opacity="0.6" marker-end="url(#arrow)"><title>raw_customers → stg_customers</title></path>
+<path d="M276,327.0 C323.0,327.0 323.0,327.0 370,327.0" fill="none" stroke="#7C8798" stroke-width="1.2" opacity="0.6" marker-end="url(#arrow)"><title>raw_public_holidays → stg_public_holidays</title></path>
+<path d="M276,451.0 C323.0,451.0 323.0,451.0 370,451.0" fill="none" stroke="#7C8798" stroke-width="1.2" opacity="0.6" marker-end="url(#arrow)"><title>raw_sla_policies → stg_sla_policies</title></path>
+<path d="M276,575.0 C323.0,575.0 323.0,575.0 370,575.0" fill="none" stroke="#7C8798" stroke-width="1.2" opacity="0.6" marker-end="url(#arrow)"><title>raw_tickets → stg_tickets</title></path>
+<path d="M276,389.0 C323.0,389.0 323.0,389.0 370,389.0" fill="none" stroke="#7C8798" stroke-width="1.2" opacity="0.6" marker-end="url(#arrow)"><title>raw_ticket_events → stg_ticket_events</title></path>
+<path d="M276,513.0 C323.0,513.0 323.0,513.0 370,513.0" fill="none" stroke="#7C8798" stroke-width="1.2" opacity="0.6" marker-end="url(#arrow)"><title>raw_ticket_locations → stg_ticket_locations</title></path>
+<path d="M1936,317.0 C1983.0,317.0 1983.0,358.0 2030,358.0" fill="none" stroke="#7A3DB8" stroke-width="1.8" opacity="0.85" marker-end="url(#arrow)"><title>mart_sla_daily → app_service_desk</title></path>
+<path d="M1936,461.0 C1983.0,461.0 1983.0,358.0 2030,358.0" fill="none" stroke="#7A3DB8" stroke-width="1.8" opacity="0.85" marker-end="url(#arrow)"><title>mart_backlog_daily → app_service_desk</title></path>
+<path d="M1936,255.0 C1983.0,255.0 1983.0,358.0 2030,358.0" fill="none" stroke="#7A3DB8" stroke-width="1.8" opacity="0.85" marker-end="url(#arrow)"><title>mart_agent_monthly → app_service_desk</title></path>
+<path d="M1604,361.0 C1652.0,361.0 1652.0,358.0 1700,358.0 L1936,358.0 C1983.0,358.0 1983.0,358.0 2030,358.0" fill="none" stroke="#7A3DB8" stroke-width="1.8" opacity="0.85" marker-end="url(#arrow)"><title>fct_ticket → app_service_desk</title></path>
+<path d="M1936,399.0 C1983.0,399.0 1983.0,358.0 2030,358.0" fill="none" stroke="#7A3DB8" stroke-width="1.8" opacity="0.85" marker-end="url(#arrow)"><title>mart_ticket_location_monthly → app_service_desk</title></path>
+<g><title>models/intermediate/int_calendar_days.sql</title>
+<rect x="704" y="300.0" width="236" height="46" rx="7" fill="#FDF1E2" stroke="#C2711C" stroke-width="1.3"/>
+<text x="715" y="319.0" font-size="13.5" font-weight="600" fill="#0F172A">int_calendar_days</text>
+<text x="715" y="336.0" font-size="11" fill="#475569">view · dp</text>
+</g>
+<g><title>models/intermediate/int_ticket_clock_minutes.sql</title>
+<rect x="1036" y="286.0" width="236" height="46" rx="7" fill="#FDF1E2" stroke="#C2711C" stroke-width="1.3"/>
+<text x="1047" y="305.0" font-size="13.5" font-weight="600" fill="#0F172A">int_ticket_clock_minutes</text>
+<text x="1047" y="322.0" font-size="11" fill="#475569">view · dp · 1 test</text>
+</g>
+<g><title>models/intermediate/int_ticket_milestones.sql</title>
+<rect x="1036" y="348.0" width="236" height="46" rx="7" fill="#FDF1E2" stroke="#C2711C" stroke-width="1.3"/>
+<text x="1047" y="367.0" font-size="13.5" font-weight="600" fill="#0F172A">int_ticket_milestones</text>
+<text x="1047" y="384.0" font-size="11" fill="#475569">view · dp</text>
+</g>
+<g><title>models/intermediate/int_ticket_status_intervals.sql</title>
+<rect x="704" y="382.0" width="236" height="46" rx="7" fill="#FDF1E2" stroke="#C2711C" stroke-width="1.3"/>
+<text x="715" y="401.0" font-size="13.5" font-weight="600" fill="#0F172A">int_ticket_status_intervals</text>
+<text x="715" y="418.0" font-size="11" fill="#475569">view · dp</text>
+</g>
+<g><title>models/marts/dim_agent.sql</title>
+<rect x="1368" y="214.0" width="236" height="46" rx="7" fill="#E6EEF9" stroke="#2F5FA7" stroke-width="1.3"/>
+<text x="1379" y="233.0" font-size="13.5" font-weight="600" fill="#0F172A">dim_agent</text>
+<text x="1379" y="250.0" font-size="11" fill="#475569">table · dp · 2 tests</text>
+</g>
+<g><title>models/marts/dim_customer.sql</title>
+<rect x="1368" y="276.0" width="236" height="46" rx="7" fill="#E6EEF9" stroke="#2F5FA7" stroke-width="1.3"/>
+<text x="1379" y="295.0" font-size="13.5" font-weight="600" fill="#0F172A">dim_customer</text>
+<text x="1379" y="312.0" font-size="11" fill="#475569">table · dp · 2 tests</text>
+</g>
+<g><title>models/marts/dim_date.sql</title>
+<rect x="1368" y="400.0" width="236" height="46" rx="7" fill="#E6EEF9" stroke="#2F5FA7" stroke-width="1.3"/>
+<text x="1379" y="419.0" font-size="13.5" font-weight="600" fill="#0F172A">dim_date</text>
+<text x="1379" y="436.0" font-size="11" fill="#475569">table · dp · 3 tests</text>
+</g>
+<g><title>models/marts/fct_ticket.sql</title>
+<rect x="1368" y="338.0" width="236" height="46" rx="7" fill="#E6EEF9" stroke="#2F5FA7" stroke-width="1.3"/>
+<text x="1379" y="357.0" font-size="13.5" font-weight="600" fill="#0F172A">fct_ticket</text>
+<text x="1379" y="374.0" font-size="11" fill="#475569">table · dp · 6 tests</text>
+</g>
+<g><title>models/marts/mart_agent_monthly.sql</title>
+<rect x="1700" y="232.0" width="236" height="46" rx="7" fill="#E6EEF9" stroke="#1D3F7A" stroke-width="1.3"/>
+<text x="1711" y="251.0" font-size="13.5" font-weight="600" fill="#0F172A">mart_agent_monthly</text>
+<text x="1711" y="268.0" font-size="11" fill="#475569">table · dp</text>
+</g>
+<g><title>models/marts/mart_backlog_daily.sql</title>
+<rect x="1700" y="438.0" width="236" height="46" rx="7" fill="#E6EEF9" stroke="#1D3F7A" stroke-width="1.3"/>
+<text x="1711" y="457.0" font-size="13.5" font-weight="600" fill="#0F172A">mart_backlog_daily</text>
+<text x="1711" y="474.0" font-size="11" fill="#475569">table · dp</text>
+</g>
+<g><title>models/marts/mart_sla_daily.sql</title>
+<rect x="1700" y="294.0" width="236" height="46" rx="7" fill="#E6EEF9" stroke="#1D3F7A" stroke-width="1.3"/>
+<text x="1711" y="313.0" font-size="13.5" font-weight="600" fill="#0F172A">mart_sla_daily</text>
+<text x="1711" y="330.0" font-size="11" fill="#475569">table · dp</text>
+</g>
+<g><title>models/marts/mart_ticket_location_monthly.sql</title>
+<rect x="1700" y="376.0" width="236" height="46" rx="7" fill="#E6EEF9" stroke="#1D3F7A" stroke-width="1.3"/>
+<text x="1711" y="395.0" font-size="13.5" font-weight="600" fill="#0F172A">mart_ticket_location_monthly</text>
+<text x="1711" y="412.0" font-size="11" fill="#475569">table · dp · 3 tests</text>
+</g>
+<g><title>models/staging/stg_agents.sql</title>
+<rect x="372" y="118.0" width="236" height="46" rx="7" fill="#E3F2F4" stroke="#0E7490" stroke-width="1.3"/>
+<text x="383" y="137.0" font-size="13.5" font-weight="600" fill="#0F172A">stg_agents</text>
+<text x="383" y="154.0" font-size="11" fill="#475569">view · dp_staging · 3 tests</text>
+</g>
+<g><title>models/staging/stg_csat_responses.sql</title>
+<rect x="372" y="180.0" width="236" height="46" rx="7" fill="#E3F2F4" stroke="#0E7490" stroke-width="1.3"/>
+<text x="383" y="199.0" font-size="13.5" font-weight="600" fill="#0F172A">stg_csat_responses</text>
+<text x="383" y="216.0" font-size="11" fill="#475569">view · dp_staging · 3 tests</text>
+</g>
+<g><title>models/staging/stg_customers.sql</title>
+<rect x="372" y="242.0" width="236" height="46" rx="7" fill="#E3F2F4" stroke="#0E7490" stroke-width="1.3"/>
+<text x="383" y="261.0" font-size="13.5" font-weight="600" fill="#0F172A">stg_customers</text>
+<text x="383" y="278.0" font-size="11" fill="#475569">view · dp_staging · 4 tests</text>
+</g>
+<g><title>models/staging/stg_public_holidays.sql</title>
+<rect x="372" y="304.0" width="236" height="46" rx="7" fill="#E3F2F4" stroke="#0E7490" stroke-width="1.3"/>
+<text x="383" y="323.0" font-size="13.5" font-weight="600" fill="#0F172A">stg_public_holidays</text>
+<text x="383" y="340.0" font-size="11" fill="#475569">view · dp_staging · 2 tests</text>
+</g>
+<g><title>models/staging/stg_sla_policies.sql</title>
+<rect x="372" y="428.0" width="236" height="46" rx="7" fill="#E3F2F4" stroke="#0E7490" stroke-width="1.3"/>
+<text x="383" y="447.0" font-size="13.5" font-weight="600" fill="#0F172A">stg_sla_policies</text>
+<text x="383" y="464.0" font-size="11" fill="#475569">view · dp_staging · 4 tests</text>
+</g>
+<g><title>models/staging/stg_tickets.sql</title>
+<rect x="372" y="552.0" width="236" height="46" rx="7" fill="#E3F2F4" stroke="#0E7490" stroke-width="1.3"/>
+<text x="383" y="571.0" font-size="13.5" font-weight="600" fill="#0F172A">stg_tickets</text>
+<text x="383" y="588.0" font-size="11" fill="#475569">view · dp_staging · 10 tests</text>
+</g>
+<g><title>models/staging/stg_ticket_events.sql</title>
+<rect x="372" y="366.0" width="236" height="46" rx="7" fill="#E3F2F4" stroke="#0E7490" stroke-width="1.3"/>
+<text x="383" y="385.0" font-size="13.5" font-weight="600" fill="#0F172A">stg_ticket_events</text>
+<text x="383" y="402.0" font-size="11" fill="#475569">view · dp_staging · 8 tests</text>
+</g>
+<g><title>models/staging/stg_ticket_locations.sql</title>
+<rect x="372" y="490.0" width="236" height="46" rx="7" fill="#E3F2F4" stroke="#0E7490" stroke-width="1.3"/>
+<text x="383" y="509.0" font-size="13.5" font-weight="600" fill="#0F172A">stg_ticket_locations</text>
+<text x="383" y="526.0" font-size="11" fill="#475569">view · dp_staging · 7 tests</text>
+</g>
+<g><title>models/apps/app_service_desk.py</title>
+<rect x="2032" y="335.0" width="236" height="46" rx="7" fill="#F1E8FA" stroke="#7A3DB8" stroke-width="2.4"/>
+<text x="2043" y="354.0" font-size="13.5" font-weight="600" fill="#0F172A">app_service_desk</text>
+<text x="2043" y="371.0" font-size="11" fill="#475569">streamlit · python · dp</text>
+</g>
+<g><title>seeds/raw/raw_agents.csv</title>
+<rect x="40" y="118.0" width="236" height="46" rx="7" fill="#EEF0F3" stroke="#8A94A6" stroke-width="1.3"/>
+<text x="51" y="137.0" font-size="13.5" font-weight="600" fill="#0F172A">raw_agents</text>
+<text x="51" y="154.0" font-size="11" fill="#475569">seed · raw</text>
+</g>
+<g><title>seeds/raw/raw_csat_responses.csv</title>
+<rect x="40" y="180.0" width="236" height="46" rx="7" fill="#EEF0F3" stroke="#8A94A6" stroke-width="1.3"/>
+<text x="51" y="199.0" font-size="13.5" font-weight="600" fill="#0F172A">raw_csat_responses</text>
+<text x="51" y="216.0" font-size="11" fill="#475569">seed · raw</text>
+</g>
+<g><title>seeds/raw/raw_customers.csv</title>
+<rect x="40" y="242.0" width="236" height="46" rx="7" fill="#EEF0F3" stroke="#8A94A6" stroke-width="1.3"/>
+<text x="51" y="261.0" font-size="13.5" font-weight="600" fill="#0F172A">raw_customers</text>
+<text x="51" y="278.0" font-size="11" fill="#475569">seed · raw</text>
+</g>
+<g><title>seeds/raw/raw_public_holidays.csv</title>
+<rect x="40" y="304.0" width="236" height="46" rx="7" fill="#EEF0F3" stroke="#8A94A6" stroke-width="1.3"/>
+<text x="51" y="323.0" font-size="13.5" font-weight="600" fill="#0F172A">raw_public_holidays</text>
+<text x="51" y="340.0" font-size="11" fill="#475569">seed · raw</text>
+</g>
+<g><title>seeds/raw/raw_sla_policies.csv</title>
+<rect x="40" y="428.0" width="236" height="46" rx="7" fill="#EEF0F3" stroke="#8A94A6" stroke-width="1.3"/>
+<text x="51" y="447.0" font-size="13.5" font-weight="600" fill="#0F172A">raw_sla_policies</text>
+<text x="51" y="464.0" font-size="11" fill="#475569">seed · raw</text>
+</g>
+<g><title>seeds/raw/raw_tickets.csv</title>
+<rect x="40" y="552.0" width="236" height="46" rx="7" fill="#EEF0F3" stroke="#8A94A6" stroke-width="1.3"/>
+<text x="51" y="571.0" font-size="13.5" font-weight="600" fill="#0F172A">raw_tickets</text>
+<text x="51" y="588.0" font-size="11" fill="#475569">seed · raw</text>
+</g>
+<g><title>seeds/raw/raw_ticket_events.csv</title>
+<rect x="40" y="366.0" width="236" height="46" rx="7" fill="#EEF0F3" stroke="#8A94A6" stroke-width="1.3"/>
+<text x="51" y="385.0" font-size="13.5" font-weight="600" fill="#0F172A">raw_ticket_events</text>
+<text x="51" y="402.0" font-size="11" fill="#475569">seed · raw</text>
+</g>
+<g><title>seeds/raw/raw_ticket_locations.csv</title>
+<rect x="40" y="490.0" width="236" height="46" rx="7" fill="#EEF0F3" stroke="#8A94A6" stroke-width="1.3"/>
+<text x="51" y="509.0" font-size="13.5" font-weight="600" fill="#0F172A">raw_ticket_locations</text>
+<text x="51" y="526.0" font-size="11" fill="#475569">seed · raw</text>
+</g>
+<text x="40" y="642" font-size="11.5" fill="#64748B">Drawn by scripts/draw_lineage.py from target/manifest.json (dbt 1.11.17, adapter fabric, generated 2026-12-11T08:28:20Z). Schemas are those of that target; the graph is the same on every target.</text>
+</svg>

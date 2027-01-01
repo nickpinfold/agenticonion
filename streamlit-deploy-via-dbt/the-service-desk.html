@@ -23,7 +23,7 @@
         "url": "https://agenticonion.com/about.html"
       },
       "datePublished": "2026-12-31",
-      "dateModified": "2026-12-31",
+      "dateModified": "2027-01-01",
       "mainEntityOfPage": "https://agenticonion.com/streamlit-deploy-via-dbt/the-service-desk.html",
       "creativeWorkStatus": "Draft",
       "copyrightHolder": {
@@ -233,12 +233,12 @@ customer does not count towards resolution.</p>
 <code>type_double</code>, so the same SQL runs on DuckDB, Snowflake, Databricks and BigQuery. Fabric adds
 <code>bool_expr</code>, <code>is_true</code>, <code>is_false</code>, <code>bool_literal</code>, <code>type_ts</code>, <code>calendar_spine</code> and <code>week_start</code>
 (see <a href="what-the-hosts-taught.html">What the hosts taught</a>); their default branches compile to the SQL the other hosts ran before.</p>
-<p>The dbt docs lineage graph shows the app as an
+<p>The lineage graph, drawn from the dbt manifest, shows the app as an
 ordinary node downstream of the marts. <code>dbt build --select +app_service_desk</code> builds the data
 and then deploys the app.</p>
 <figure>
-<a href="../images/sdbt-lineage.png"><img src="../images/sdbt-lineage.png" alt="The dbt docs lineage graph: seeds, staging, intermediate and mart models flow into the node app_service_desk on the right."></a>
-<figcaption>The dbt docs lineage graph. The app, <code>app_service_desk</code>, is the last node on the right.</figcaption>
+<a href="../images/sdbt-lineage.svg"><img src="../images/sdbt-lineage.svg" alt="Service desk lineage, from RAW seeds to the Streamlit app, in six columns: eight RAW seeds, eight staging views, four intermediate views, the dimensions and fact (dim_agent, dim_customer, dim_date, fct_ticket), four app-facing marts (mart_agent_monthly, mart_sla_daily, mart_ticket_location_monthly, mart_backlog_daily) and the Streamlit app, app_service_desk, on the right. The four app-facing marts and fct_ticket flow into the app. Each box shows the model name, its materialisation, its schema and its tests."></a>
+<figcaption>The service desk lineage, drawn from the dbt manifest. The app, <code>app_service_desk</code>, is the last node on the right.</figcaption>
 </figure>
 
 <h2 id="the-app">The app</h2>
@@ -274,7 +274,7 @@ raised an exception.</p>
     <nav class="prevnext">Previous: <a rel="prev" href="index.html">Streamlit deploy via dbt Core/Fusion</a> · Next: <a rel="next" href="how-an-app-becomes-a-dbt-model.html">How an app becomes a dbt model</a></nav>
   </main>
   <footer>
-    <p>© Nick Pinfold published 31Dec26. Licensed under <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International (CC BY 4.0)</a>. You may share, reuse and adapt this work, including in AI systems, as long as you credit Nick Pinfold. <a href="../licence.html">Licence details</a>.</p>
+    <p>© Nick Pinfold published 31Dec26, Updated 01Jan27. Licensed under <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International (CC BY 4.0)</a>. You may share, reuse and adapt this work, including in AI systems, as long as you credit Nick Pinfold. <a href="../licence.html">Licence details</a>.</p>
   </footer>
 </body>
 </html>
