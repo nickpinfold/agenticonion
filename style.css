@@ -32,3 +32,6 @@ header a[rel], .prevnext a { text-decoration: revert; color: revert; }
 pre { background: #f4f4f4; border: 1px solid #ddd; padding: 0.6rem 0.8rem; overflow-x: auto; line-height: 1.4; font-size: 0.85rem; }
 pre code { background: none; padding: 0; font-size: 1em; overflow-wrap: normal; white-space: pre; }
 blockquote { margin: 1rem 0; padding: 0.1rem 1rem; border-left: 3px solid #ccc; color: #333; }
+.orient { font-size: 0.9rem; color: #555; margin-top: -0.5rem; }
+dt { font-weight: bold; margin-top: 0.8rem; }
+dd { margin-left: 0; }

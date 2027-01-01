@@ -10,7 +10,7 @@ Licence: © 2026 Nick Pinfold, Creative Commons Attribution 4.0 International (C
 
 The journey. Start from problems and opportunities, put a working app in front of the business on day one, iterate, decide, then model.
 
-- [Flipping the Data Team](https://agenticonion.com/flipping-the-data-team/): The talk write-up, starting with the foreword and the problem, then one page per part: working top down from the business problem, capturing context in a self-documenting application.
+- [Flipping the Data Team](https://agenticonion.com/flipping-the-data-team/): Flipping the Data Team is a way of working that starts from the business problem and opportunity, puts a working app in front of the business first, and builds the models from it. The talk write-up, starting with the foreword and the problem, then one page per part: working top down from the business problem, capturing context in a self-documenting application.
 - [The data flip: outcome down, model as you go](https://agenticonion.com/flipping-the-data-team/the-data-flip.html): The data flip is about direction. Stop working bottom-up — ingestion, modelling, build, and slow delivery. Work top down.
 - [Agentic Product Canvas: the step the agent can't do](https://agenticonion.com/flipping-the-data-team/agentic-product-canvas.html): Step one is our Product Canvas. It's thirty minutes, in person, with the business in the room. We tried a fill-in-the-document version, and that was one of our failures.
 - [The Data Fly-through: build the first app](https://agenticonion.com/flipping-the-data-team/the-data-fly-through.html): Step two is the key one: the Data Fly-through. We build the first app on the data that already exists — or on synthetic data if it doesn't — generated in minutes and in front of the business the next day.
@@ -23,6 +23,7 @@ The journey. Start from problems and opportunities, put a working app in front o
 - [The agentic way of working](https://agenticonion.com/flipping-the-data-team/the-agentic-way-of-working.html): Here's the way of working on one page. The onion shows what each step adds; this shows who and what does the work.
 - [A year of the data flip](https://agenticonion.com/flipping-the-data-team/a-year-of-the-data-flip.html): A year on, the outer rings keep growing. Post-production, a product has become fluid.
 - [Future of the data flip](https://agenticonion.com/flipping-the-data-team/future-of-the-data-flip.html): Three things: keyboard to agent, agents in the database, and share patterns, not skills.
+- [Terms used](https://agenticonion.com/flipping-the-data-team/glossary.html): Short definitions of the terms used across Flipping the Data Team, each linked to the page that explains it.
 
 ## Streamlit deploy via dbt Core/Fusion
 
