@@ -113,7 +113,7 @@
 <p>When the SME is not available, the work stops. No context means no ability to continue with agentic work.</p>
 <p>The SME does not have to be in the same room. We have run iteration sessions remotely, over Teams.</p>
 <p>We do not use this way of working for the technical components of a build.</p>
-<p>The duplicate business rules hurt when tracing back to the source: the same transformation is generated in more than one place, and it is not clear which columns it should come from.</p>
+<p>The core principle of data is that a business rule or transformation should be defined once and reused, so any future change is made in one place. This also reduces compute cost: the rule is calculated in a low-level intermediate model, and can then be used without calculating it again.</p>
 <p>On another vendor's stack, the session handling and the data governance would change. <a href="../streamlit-deploy-via-dbt/index.html">Streamlit deploy via dbt Core/Fusion</a> runs the same app on five hosts.</p>
       <h2 id="what-we-learned">What we learned running CoCo</h2>
       <ul>
